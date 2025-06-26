@@ -1,7 +1,13 @@
+import { useAuth } from "../../contexts/authContext";
 import { Redirect, Stack } from "expo-router";
 
 export default function ProtectedLayout() {
-    const user = false;
+    const { user, isReady } = useAuth();
+
+    if (!isReady) {
+        return null; // loading
+    }
+
     if (!user) {
         return <Redirect href="/login" />;
     }
