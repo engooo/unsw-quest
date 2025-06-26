@@ -12,7 +12,7 @@ const Login = () => {
         try {
             const user = await signInWithEmailAndPassword(auth, email, password)
             if (user) { 
-                router.replace('/login')
+                router.replace('/(tabs)')
             }
         } catch (error: any) {
             alert('Sign in failed: ' + error.message)
