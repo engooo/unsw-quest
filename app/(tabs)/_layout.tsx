@@ -44,7 +44,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="tasks"
         options={{
-          title: 'tasks',
+          title: 'Tasks',
           tabBarIcon: ({ color }) => <Ionicons name="clipboard-outline" size={28} color={color} />,
         }}
       />
