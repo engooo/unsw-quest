@@ -1,6 +1,7 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from "firebase/storage";
 import Constants from 'expo-constants';
 
 const expoConfig = (Constants as any).expoConfig;
@@ -25,5 +26,6 @@ if (getApps().length === 0) {
 
 const auth = getAuth(firebaseApp);
 const firestore = getFirestore(firebaseApp);
+const storage = getStorage(firebaseApp);
 
-export { firebaseApp, auth, firestore };
+export { firebaseApp, auth, firestore, storage };
