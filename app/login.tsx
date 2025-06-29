@@ -46,6 +46,10 @@ export default function LoginScreen() {
         setTimeout(() => setIsLoading(false), 2000);
     }
 
+    const createAccountRedirect = () => {
+      router.navigate('createAccount')
+    }
+
   return (
     <LinearGradient
       colors={['#B0AF67', '#FFFDC2']}
@@ -192,7 +196,7 @@ export default function LoginScreen() {
             <Button
                 size="md"
                 variant="outline"
-                onPress={signUp}
+                onPress={createAccountRedirect}
                 isDisabled={isLoading}
                 style={{
                     borderColor: '#d1d5db',
