@@ -8,6 +8,7 @@ export interface User {
   id: Id;
   name: string;
   email: string;
+  avatar: string;
   college: College;
   rewards: Reward[];
   points: number;
@@ -18,7 +19,29 @@ export const exampleUser: User = {
   id: exampleId,
   name: 'johndoe0',
   email: 'john.doe@example.com',
+  avatar: '',
   college: exampleCollege,
-  rewards: [exampleReward],
-  points: 1000
+  points: 1000,
+  rewards: [
+    {
+        icon: 1,
+        value: 'Welcome Reward'
+    },
+    {
+        icon: 2,
+        value: 'Destinction Reward'
+    },
+    {
+        icon: 3,
+        value: 'Clean Reward'
+    },
+    {
+        icon: 4,
+        value: 'QuestMate Reward'
+    },
+    {
+        icon: 5,
+        value: 'Random Reward'
+    },
+    ]
 };
