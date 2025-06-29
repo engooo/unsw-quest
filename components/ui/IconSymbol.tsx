@@ -19,6 +19,7 @@ const MAPPING = {
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
   'book.closed': 'menu-book',
+  'magnifyingglass': 'search',
 } as IconMapping;
 
 /**
