@@ -4,7 +4,7 @@
 export enum ResourceCategory {
   Study = 'study',
   Wellbeing = 'wellbeing',
-  // TODO: ADD MORE RESOUCE CATEGORIES
+  // TODO: ADD MORE RESOURCE CATEGORIES
 }
 
 export interface ResourceCardProps {
@@ -13,6 +13,15 @@ export interface ResourceCardProps {
   link: string;
   phone: string;
   category: ResourceCategory;
+}
+
+// Example Resource Card
+export const exampleResourceCard: ResourceCardProps = {
+  title: 'Example Resource',
+  description: 'This is an example description that I am intentionally dragging out to demonstrate the truncated functionality we have for long desriptions',
+  link: 'https://www.unsw.edu.au/study/help',
+  phone: '0412345678',
+  category: ResourceCategory.Wellbeing
 }
 
 export const selectResourceCategory = (category: ResourceCategory) => {
