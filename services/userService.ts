@@ -1,5 +1,6 @@
 import { auth, firestore } from "@/firebaseConfig";
 import { doc, getDoc, setDoc } from "firebase/firestore";
+import { uploadUserAvatar } from "@/services/storageService";
 
 /**
  * Retrieves the current user's avatar URL from Firestore.
@@ -39,4 +40,16 @@ export const setCurrentUserAvatarUrl = async (path: string): Promise<void> => {
     { avatarPath: path },
     { merge: true }
   );
+}
+
+/**
+ * Updates the current user's avatar by uploading a new image and setting the avatar URL.
+ * 
+ * @param {Blob} blob - The Blob object representing the new avatar image.
+ * @returns {Promise<void>} A promise that resolves when the avatar is updated.
+ * @throws {Error} If there is an error uploading the avatar or setting the URL.
+ */
+export const updateUserAvatar = async (blob: Blob) => {
+  const path = await uploadUserAvatar(blob);
+  await setCurrentUserAvatarUrl(path);
 }

@@ -6,11 +6,11 @@ import { auth } from "@/firebaseConfig";
 /**
  * Uploads a user avatar to Firebase Storage.
  * 
- * @param {File} file - The file object representing the avatar image.
+ * @param {Blob} file - The Blob object representing the avatar image to upload.
  * @returns {Promise<string>} The URL of the uploaded avatar.
  * @throws {Error} If the user is not authenticated or if the upload fails.
  */
-export const uploadUserAvatar = async (file: File): Promise<string> => {
+export const uploadUserAvatar = async (file: Blob): Promise<string> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("Could not retrieve current user. User is not authenticated.");
