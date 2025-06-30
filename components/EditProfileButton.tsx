@@ -10,8 +10,8 @@ import { HStack } from "@/components/ui/hstack"
 import { Image } from "@/components/ui/image";
 import * as ImagePicker from "expo-image-picker";
 import { ChevronDownIcon } from "@/components/ui/icon";
-import { Button, ButtonText } from "@/components/ui/button";
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { Button, ButtonText, ButtonIcon } from "@/components/ui/button";
+import { KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
 import { Input, InputField } from "@/components/ui/input";
 import {
   Modal,
@@ -89,21 +89,17 @@ export const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, se
 
   return (
     <>
-      <Box className="w-full items-center p-3 bg-blue-200 rounded-xl">
-        <Pressable
-          className="w-full items-center"
-          onPress={() => {
-            setShowModal(true)
-          }}
-        >
-          <HStack space="sm" className="items-center">
-            <Icon color="black" as={Pencil} size="sm"/>
-            <Text size="md" className="font-bold text-black">
-              Edit Profile
-            </Text>
-          </HStack>
-        </Pressable> 
-      </Box>
+      {/* Edit Button */}
+      <Button
+        className="w-full rounded-xl items-center bg-blue-200"
+        action="secondary"
+        onPress={() => {
+          setShowModal(true)
+        }}
+      >
+        <ButtonIcon as={Pencil} size="sm" color="black"/>
+        <ButtonText className="text-black">Edit Profile</ButtonText>
+      </Button> 
       
 
       {/* Editing Modal */}
