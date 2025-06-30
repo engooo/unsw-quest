@@ -6,7 +6,6 @@ import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
 import LoginCharacters from '@/assets/images/login-characters.svg';
 
-
 export default function LoginHeader() {
     return (
         <>

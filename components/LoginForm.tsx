@@ -6,7 +6,6 @@ import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Pressable } from '@/components/ui/pressable';
 
-
 type LoginFormProps = {
     email: string;
     setEmail: (email: string) => void;
@@ -18,8 +17,6 @@ type LoginFormProps = {
     onLogin: () => void
     onSignUp: () => void;
 };
-
-
 
 export default function LoginForm({
     email,
@@ -156,5 +153,4 @@ export default function LoginForm({
             </Button>
           </VStack>
     )
-    
 }
