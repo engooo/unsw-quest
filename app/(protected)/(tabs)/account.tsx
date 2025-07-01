@@ -43,7 +43,7 @@ export const AccountScreen: React.FC = () => {
                 <Ionicons name="person-outline" size={35} color={'white'} />
               )}
             </Avatar>
-
+            
             {/* Name */}
             <Text className="text-3xl text-typography-900 font-bold">{student.name}</Text>
 
@@ -93,7 +93,7 @@ export const AccountScreen: React.FC = () => {
                 onPress={() => console.log("Logout pressed")}
                 className="bg-blue-500 rounded-md px-4 py-2 flex-row items-center justify-center"
               >
-                <Icon as={ExternalLinkIcon} size="md" className="text-typography-0 m-2 w-6 h-6"/>
+                <Icon as={ExternalLinkIcon} size="md" color="white" className="text-typography-0 m-2 w-6 h-6"/>
                 <Text className="text-xl text-white font-extrabold">Logout</Text>
               </Pressable>
             </VStack>

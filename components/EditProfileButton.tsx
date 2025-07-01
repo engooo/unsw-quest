@@ -93,6 +93,7 @@ export const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, se
         variant="outline"
         onPress={() => {
           setShowModal(true)
+          //console.log('Pressed')
         }}
       >
         <ButtonIcon as={SquarePen} size="sm" color="black"/>
