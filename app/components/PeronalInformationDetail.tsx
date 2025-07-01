@@ -17,7 +17,7 @@ export interface PersonalInformationDetailProps {
   detail: string;
 }
 
-export const PersonalInformationDetail: React.FC<PersonalInformationDetailProps> = ({ 
+const PersonalInformationDetail: React.FC<PersonalInformationDetailProps> = ({ 
   icon, 
   text,
   detail
@@ -37,3 +37,5 @@ export const PersonalInformationDetail: React.FC<PersonalInformationDetailProps>
   </HStack>
   );
 };
+
+export default PersonalInformationDetail;

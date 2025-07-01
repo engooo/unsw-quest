@@ -3,7 +3,7 @@ import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 
 
-export const RewardCard: React.FC<Reward> = ({ 
+const RewardCard: React.FC<Reward> = ({ 
   icon, 
   value
 }) => (
@@ -14,3 +14,5 @@ export const RewardCard: React.FC<Reward> = ({
     <Text className="text-xs text-gray-500 mt-1 text-center">{value}</Text>
   </Box>
 );
+
+export default RewardCard;

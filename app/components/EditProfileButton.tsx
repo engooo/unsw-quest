@@ -40,7 +40,7 @@ interface EditProfileButtonProps {
   setStudent: React.Dispatch<React.SetStateAction<User>>;
 }
 
-export const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStudent}) => {
+const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStudent}) => {
    const [showModal, setShowModal] = React.useState(false);
    const [avatar, setAvatar] = useState<string | null > (null);
    const [newName, setNewName] = useState('');
@@ -204,3 +204,5 @@ export const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, se
 
   );
 }
+
+export default EditProfileButton;

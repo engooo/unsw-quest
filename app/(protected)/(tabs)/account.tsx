@@ -13,8 +13,8 @@ import { HStack } from "@/components/ui/hstack";
 import { ExternalLinkIcon } from "@/components/ui/icon";
 import { exampleUser, User } from "@/types/User";
 import { Reward } from "@/types/Reward";
-import { RewardCard } from "@/components/RewardCard";
-import { EditProfileButton } from "@/components/EditProfileButton";
+import RewardCard from "@/app/components/RewardCard";
+import EditProfileButton from "@/app/components/EditProfileButton";
 import { Ionicons } from "@expo/vector-icons";
 import {
   Avatar,
@@ -22,10 +22,10 @@ import {
   AvatarFallbackText,
   AvatarImage,
 } from "@/components/ui/avatar";
-import { PersonalInformationDetail } from "@/components/PeronalInformationDetail";
+import PersonalInformationDetail from "@/app/components/PeronalInformationDetail";
 
 export const AccountScreen: React.FC = () => {
-  const router = useRouter();
+  //const router = useRouter();
 
   const [student, setStudent] = React.useState<User>(exampleUser);
 
