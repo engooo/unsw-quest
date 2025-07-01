@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut, User } from "firebase/auth";
-import { auth } from "@/firebaseConfig";
-import { useRouter } from "expo-router";
+import { createContext, useContext, useEffect, useState } from 'react';
+import { onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { auth } from '@/firebaseConfig';
+import { useRouter } from 'expo-router';
 
 type AuthContextType = {
   user: User | null;
@@ -25,23 +25,22 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(firebaseUser);
       setIsReady(true);
 
-      if (!firebaseUser) router.replace("/login");
-      else router.replace("/(tabs)/"); // TODO: replace with dashboard
+      if (!firebaseUser) {
+        router.replace('/login');
+      } else {
+        router.replace('/(tabs)/'); // TODO: replace with dashboard
+      }
     });
 
     return unsubscribe;
-  }, []);
+  }, [router]);
 
   const logOut = async () => {
     await signOut(auth);
-    router.replace("/login");
+    router.replace('/login');
   };
 
-  return (
-    <AuthContext.Provider value={{ user, isReady, logOut }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, isReady, logOut }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => useContext(AuthContext);
