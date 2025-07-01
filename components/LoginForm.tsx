@@ -30,7 +30,7 @@ export default function LoginForm({
   onSignUp,
 }: LoginFormProps) {
   return (
-    <VStack space="md" style={{ margin: -10 }}>
+    <VStack space="md" className="-m-2.5">
       <Text size="sm" className="text-gray-700 font-medium text-left">
         Enter your zID and zPassword
       </Text>
@@ -39,21 +39,10 @@ export default function LoginForm({
       <Input
         variant="outline"
         size="md"
-        style={{
-          borderColor: '#d1d5db',
-          borderWidth: 1,
-          borderRadius: 12,
-          backgroundColor: '#ffffff',
-          minHeight: 48,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.05,
-          shadowRadius: 2,
-          elevation: 1,
-        }}
+        className="border border-gray-300 rounded-xl bg-white min-h-12 shadow-sm"
       >
-        <InputSlot style={{ paddingLeft: 14 }}>
-          <InputIcon as={Mail} style={{ color: '#9ca3af' }} />
+        <InputSlot className="pl-3.5">
+          <InputIcon as={Mail} className="text-gray-400" />
         </InputSlot>
         <InputField
           placeholder="Email"
@@ -61,12 +50,7 @@ export default function LoginForm({
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
-          style={{
-            fontSize: 15,
-            color: '#374151',
-            paddingLeft: 10,
-            fontWeight: '400',
-          }}
+          className="text-[15px] text-gray-700 font-normal pl-2"
         />
       </Input>
 
@@ -74,38 +58,21 @@ export default function LoginForm({
       <Input
         variant="outline"
         size="md"
-        style={{
-          borderColor: '#d1d5db',
-          borderWidth: 1,
-          borderRadius: 12,
-          backgroundColor: '#ffffff',
-          minHeight: 48,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.05,
-          shadowRadius: 2,
-          elevation: 1,
-        }}
+        className="border border-gray-300 rounded-xl bg-white min-h-12 shadow-sm"
       >
-        <InputSlot style={{ paddingLeft: 14 }}>
-          <InputIcon as={Lock} style={{ color: '#9ca3af' }} />
+        <InputSlot className="pl-3.5">
+          <InputIcon as={Lock} className="text-gray-400" />
         </InputSlot>
         <InputField
           placeholder="Password"
           value={password}
           onChangeText={setPassword}
           secureTextEntry={!showPassword}
-          style={{
-            fontSize: 15,
-            color: '#374151',
-            paddingLeft: 10,
-            paddingRight: 40,
-            fontWeight: '400',
-          }}
+          className="text-[15px] text-gray-700 font-normal pl-2 pr-10"
         />
-        <InputSlot style={{ paddingRight: 14 }}>
+        <InputSlot className="pr-3.5">
           <Pressable onPress={() => setShowPassword(!showPassword)}>
-            <InputIcon as={showPassword ? EyeOff : Eye} style={{ color: '#9ca3af' }} />
+            <InputIcon as={showPassword ? EyeOff : Eye} className="text-gray-400" />
           </Pressable>
         </InputSlot>
       </Input>
@@ -117,14 +84,9 @@ export default function LoginForm({
         action="primary"
         onPress={onLogin}
         isDisabled={isLoading}
-        style={{
-          backgroundColor: '#000000',
-          borderRadius: 12,
-          marginTop: 8,
-          minHeight: 48,
-        }}
+        className="bg-black rounded-xl mt-2 min-h-12"
       >
-        <ButtonText style={{ fontSize: 16, fontWeight: '600', color: 'white' }}>
+        <ButtonText className="text-[16px] font-semibold text-white">
           {isLoading ? 'Logging in...' : 'Login'}
         </ButtonText>
       </Button>
@@ -135,17 +97,10 @@ export default function LoginForm({
         variant="outline"
         onPress={onSignUp}
         isDisabled={isLoading}
-        style={{
-          borderColor: '#d1d5db',
-          borderWidth: 1,
-          borderRadius: 12,
-          backgroundColor: 'transparent',
-          minHeight: 48,
-          marginBottom: 42,
-        }}
+        className="border border-gray-300 rounded-xl bg-transparent min-h-12 mb-10"
       >
-        <ButtonText style={{ fontSize: 16, fontWeight: '600', color: '#374151' }}>
-          {'Create an account'}
+        <ButtonText className="text-[16px] font-semibold text-gray-700">
+          Create an account
         </ButtonText>
       </Button>
     </VStack>
