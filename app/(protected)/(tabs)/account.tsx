@@ -6,7 +6,7 @@ import { Pressable } from "@/components/ui/pressable";
 import { Box } from "@/components/ui/box";
 import { Icon, ExternalLinkIcon } from "@/components/ui/icon";
 
-export default function LogOut() {
+const AccountsTab = () => {
   const { logOut } = useAuth();
   const [showModal, setShowModal] = useState(false);
 
@@ -38,3 +38,6 @@ export default function LogOut() {
     </View>
   );
 }
+
+export default AccountsTab;
+
