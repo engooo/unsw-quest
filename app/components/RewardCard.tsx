@@ -11,7 +11,7 @@ const RewardCard: React.FC<Reward> = ({
     <Text className="text-3xl font-bold text-primary-600 dark:text-primary-400">
       {icon}
     </Text>
-    <Text className="text-xs text-gray-500 mt-1 text-center">{value}</Text>
+    <Text className="text-sm text-typography-700 mt-1 text-center">{value}</Text>
   </Box>
 );
 

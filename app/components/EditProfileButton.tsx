@@ -1,12 +1,9 @@
-import React, { useState } from "react";
-import { Box } from "@/components/ui/box";
+import React, { useEffect, useState } from "react";
 import { Text } from "@/components/ui/text";
 import { CloseIcon, Icon } from "@/components/ui/icon"
 import { SquarePen} from "lucide-react-native";
 import { Heading } from "@/components/ui/heading"
 import { VStack } from "@/components/ui/vstack"
-import { Image } from "@/components/ui/image";
-import * as ImagePicker from "expo-image-picker";
 import { ChevronDownIcon } from "@/components/ui/icon";
 import { Button, ButtonText, ButtonIcon } from "@/components/ui/button";
 import { Input, InputField } from "@/components/ui/input";
@@ -31,57 +28,42 @@ import {
   SelectDragIndicatorWrapper,
   SelectItem,
 } from "@/components/ui/select";
-import { User } from "@/types/User";
 import { collegeList } from "@/constants/CollegeList";
+import { auth, firestore } from "@/firebaseConfig";
+import { doc, getDoc } from "firebase/firestore";
+import { setCurrentUserCollege, setCurrentUserName } from "@/services/userService";
+import UploadAvatarButton from "./UploadAvatarButton";
 
-
-interface EditProfileButtonProps {
-  student: User
-  setStudent: React.Dispatch<React.SetStateAction<User>>;
-}
-
-const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStudent}) => {
+const EditProfileButton: React.FC = () => {
    const [showModal, setShowModal] = React.useState(false);
-   const [avatar, setAvatar] = useState<string | null > (null);
    const [newName, setNewName] = useState('');
    const [selectedCollege, setSelectedCollege] = useState('');
 
-   React.useEffect(() => {
-     if (showModal) {
-       setAvatar(student.avatar);
-       setNewName(student.name);
-       setSelectedCollege(student.college.name);
-     }
-   }, [showModal, student]);
+   useEffect(() => {
+    const loadCurrentUserData = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
 
-   const pickImage = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      const docRef = doc(firestore, 'users', user.uid);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        setNewName(data.name || '');
+        setSelectedCollege(data.college || '');
+      }
+    };
+    if (showModal) loadCurrentUserData();
+   }, [showModal]);
 
-    if (!permission.granted) {
-      alert("You must grant permission to access media library!");
-      return;
+  const handleSave = async () => {
+    try {
+      if (newName.trim()) await setCurrentUserName(newName);
+      if(selectedCollege.trim()) await setCurrentUserCollege(selectedCollege);
+
+      setShowModal(false);
+    } catch (error) {
+      console.error("Failed to save user data:", error);
     }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'], 
-      allowsEditing: true, 
-      aspect: [1, 1],
-      quality: 1,
-    });
-
-    if (!result.canceled) {
-      setAvatar(result.assets[0].uri);
-    }
-  };
-
-  const handleSave = () => {
-    setStudent(prev => ({
-      ...prev,
-      avatar: avatar || prev.avatar,
-      name: newName || prev.name,
-      college: { ...prev.college, name: selectedCollege || prev.college.name },
-    }));
-    setShowModal(false);
   };
 
   return (
@@ -93,7 +75,6 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStuden
         variant="outline"
         onPress={() => {
           setShowModal(true)
-          //console.log('Pressed')
         }}
       >
         <ButtonIcon as={SquarePen} size="sm" color="black"/>
@@ -121,22 +102,10 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStuden
               
               <VStack space="lg">
                 {/* Change Avatar */}
-                <VStack space="md">
-                  {avatar && (
-                    <Box className="mt-2 items-center">
-                      <Image
-                        size="lg"
-                        borderRadius={100}
-                        className="shadow-sm"
-                        source={{ uri: avatar}}
-                        alt="avatar image"
-                      />
-                    </Box>
-                  )}
-                  <Button onPress={pickImage}>
-                    <ButtonText>Select New Avatar</ButtonText>
-                  </Button>
-                </VStack>
+                <UploadAvatarButton 
+                  label="Select New Avatar"
+                />
+            
                 {/* Change Name */}
                 <VStack space="xs">
                   <Text className="font-bold">Change Name</Text>
@@ -149,6 +118,7 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, setStuden
                     />
                   </Input>
                 </VStack>
+
                 {/* Change College */}
                 <VStack space="xs">
                   <Text className="font-bold">Change College</Text>
