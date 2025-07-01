@@ -25,11 +25,11 @@ export const getCurrentUserAvatarUrl = async (): Promise<string | null> => {
 /**
  * Sets the current user's avatar URL in Firestore.
  * 
- * @param {string} path - The path to the avatar image in Firebase Storage.
+ * @param {string} url - The URL of the avatar image.
  * @returns {Promise<void>} A promise that resolves when the avatar URL is set.
  * @throws {Error} If the user is not authenticated or if there is an error setting the user document.
  */
-export const setCurrentUserAvatarUrl = async (path: string): Promise<void> => {
+export const setCurrentUserAvatarUrl = async (url: string): Promise<void> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("No user is logged in");
@@ -37,7 +37,7 @@ export const setCurrentUserAvatarUrl = async (path: string): Promise<void> => {
 
   await setDoc(
     doc(firestore, "users", user.uid),
-    { avatarPath: path },
+    { avatarUrl: url },
     { merge: true }
   );
 }
