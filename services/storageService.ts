@@ -1,8 +1,6 @@
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import { auth } from "@/firebaseConfig";
 
-// TODO: add storage rules to allow only authenticated users to upload avatars in firebase
-
 /**
  * Uploads a user avatar to Firebase Storage.
  * 
