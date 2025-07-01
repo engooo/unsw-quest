@@ -33,7 +33,7 @@ interface UploadAvatarButtonProps {
   className?: string
 }
 
-export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
+const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   label = "Upload Avatar",
   uploadingIndicator,
   children,
@@ -89,3 +89,5 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
     </Button>
   )
 }
+
+export default UploadAvatarButton;
