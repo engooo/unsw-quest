@@ -125,6 +125,20 @@ export const DashboardScreen: React.FC = () => {
                 ))}
               </HStack>
             </VStack>
+            <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
+              <HStack className="justify-between items-center">
+                <Text className="text-lg font-semibold dark:text-gray-100">Upcoming Events</Text>
+                <Pressable onPress={() => router.push('/events')}>
+                  <HStack className="items-center gap-1">
+                    <Text className="text-sm text-gray-500">View All</Text>
+                    <Ionicons name="arrow-forward" size={14} color="gray" />
+                  </HStack>
+                </Pressable>
+              </HStack>
+              <Box className="w-full h-14 bg-gray-100 rounded-xl items-center justify-center">
+                <Text className="text-sm text-gray-500 italic">No upcoming events</Text>
+              </Box>
+            </VStack>
           </VStack>
         </ScrollView>
       </SafeAreaView>
