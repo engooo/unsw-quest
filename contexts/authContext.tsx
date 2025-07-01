@@ -25,8 +25,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(firebaseUser);
       setIsReady(true);
 
-      if (!firebaseUser) router.replace("/login");
-      else router.replace("/(tabs)/"); // TODO: replace with dashboard
+      if (!firebaseUser) {
+        router.replace("/login");
+      } else {
+        router.replace("/(tabs)/"); // TODO: replace with dashboard
+      }
     });
 
     return unsubscribe;
