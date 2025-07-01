@@ -18,7 +18,7 @@ const firebaseConfig = {
   storageBucket: expoConfig?.extra?.firebaseStorageBucket,
   messagingSenderId: expoConfig?.extra?.firebaseMessagingSenderId,
   appId: expoConfig?.extra?.firebaseAppId,
-  measurementId: expoConfig?.extra?.firebaseMeasurementId
+  measurementId: expoConfig?.extra?.firebaseMeasurementId,
 };
 
 let firebaseApp;
@@ -30,7 +30,7 @@ if (getApps().length === 0) {
 }
 
 const auth = initializeAuth(firebaseApp, {
-  persistence: getReactNativePersistence(ReactNativeAsyncStorage)
+  persistence: getReactNativePersistence(ReactNativeAsyncStorage),
 });
 const firestore = getFirestore(firebaseApp);
 const storage = getStorage(firebaseApp);
