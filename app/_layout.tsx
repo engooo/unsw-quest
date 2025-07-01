@@ -1,8 +1,8 @@
-import { Stack } from "expo-router";
-import "../global.css";
-import React from "react";
-import { StatusBar } from "expo-status-bar";
-import { AuthProvider } from "../contexts/authContext";
+import { Stack } from 'expo-router';
+import '../global.css';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { AuthProvider } from '../contexts/authContext';
 
 export default function RootLayout() {
   return (
@@ -13,14 +13,14 @@ export default function RootLayout() {
           name="(protected)"
           options={{
             headerShown: false,
-            animation: "none",
+            animation: 'none',
           }}
         />
         <Stack.Screen
           name="login"
           options={{
             headerShown: false,
-            animation: "none",
+            animation: 'none',
           }}
         />
       </Stack>
