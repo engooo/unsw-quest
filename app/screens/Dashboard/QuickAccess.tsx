@@ -11,7 +11,7 @@ export interface QuickAccessItem {
 
 type QuickCardProps = QuickAccessItem & { onPress: () => void };
 
-export const QuickAccessCard: React.FC<QuickCardProps> = ({
+const QuickAccessCard: React.FC<QuickCardProps> = ({
   label,
   description,
   icon,
@@ -28,3 +28,5 @@ export const QuickAccessCard: React.FC<QuickCardProps> = ({
     <Text className="text-xs text-gray-500 text-center mt-1">{description}</Text>
   </Pressable>
 );
+
+export default QuickAccessCard;

@@ -3,6 +3,66 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { uploadUserAvatar } from "@/services/storageService";
 
 /**
+ * Retrieves the current user's subscribed events from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserSubscribedEvents = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.events ?? [];
+};
+
+/**
+ * Retrieves the current user's subscribed tasks from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of task IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserSubscribedTasks = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.tasks ?? [];
+};
+
+/**
+ * Retrieves the current user's quest points from Firestore.
+ * 
+ * @returns {Promise<number>} A promise that resolves to the user's quest points.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserQuestPoints = async (): Promise<number> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return 0;
+  }
+
+  return userDoc.data()?.questPoints ?? 0;
+};
+
+/**
  * Retrieves the current user's avatar URL from Firestore.
  * 
  * @returns {Promise<string | null>} The avatar URL of the current user, or null if not found.
