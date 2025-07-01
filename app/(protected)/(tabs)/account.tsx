@@ -48,7 +48,7 @@ export const AccountScreen: React.FC = () => {
             <Text className="text-3xl text-typography-900 font-bold">{student.name}</Text>
 
             {/* Personal Information */}
-            <VStack space='sm' className="w-full bg-white rounded-lg p-4 shadow-sm gap-4">
+            <Box className="w-full bg-white rounded-lg p-4 shadow-sm gap-4">
               <HStack space="sm" className="justify-between">
                 <HStack space="sm" className="items-center">
                   <Icon as={UserIcon} size="lg" className="black"/>
@@ -64,7 +64,7 @@ export const AccountScreen: React.FC = () => {
                 <PersonalInformationDetail icon='MapPin' text={student.college.name} detail="College"/>
                 <PersonalInformationDetail icon='Calendar' text={student.join_date.toLocaleDateString()} detail="Member Since"/>
               </VStack>
-            </VStack>
+            </Box>
         
             {/* Quest Card */}
             <VStack className="bg-white rounded-lg p-4 shadow-sm gap-4">
@@ -87,7 +87,7 @@ export const AccountScreen: React.FC = () => {
             </VStack>
             
             {/* Logout Button */}
-            <VStack className="w-full bg-white rounded-2xl p-4 shadow-sm gap-4">
+            <Box className="w-full bg-white rounded-xl p-4 shadow-sm gap-4">
               <Text className="text-lg font-extrabold">Account Settings</Text>
               <Pressable
                 onPress={() => console.log("Logout pressed")}
@@ -96,7 +96,7 @@ export const AccountScreen: React.FC = () => {
                 <Icon as={ExternalLinkIcon} size="md" color="white" className="text-typography-0 m-2 w-6 h-6"/>
                 <Text className="text-xl text-white font-extrabold">Logout</Text>
               </Pressable>
-            </VStack>
+            </Box>
 
           </VStack>
         </ScrollView>
