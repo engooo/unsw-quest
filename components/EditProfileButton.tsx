@@ -1,17 +1,14 @@
 import React, { useState } from "react";
-import { Pressable } from "@/components/ui/pressable";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { CloseIcon, Icon } from "@/components/ui/icon"
-import { Pencil} from "lucide-react-native";
+import { SquarePen} from "lucide-react-native";
 import { Heading } from "@/components/ui/heading"
 import { VStack } from "@/components/ui/vstack"
-import { HStack } from "@/components/ui/hstack"
 import { Image } from "@/components/ui/image";
 import * as ImagePicker from "expo-image-picker";
 import { ChevronDownIcon } from "@/components/ui/icon";
 import { Button, ButtonText, ButtonIcon } from "@/components/ui/button";
-import { KeyboardAvoidingView, Platform, TouchableOpacity } from 'react-native';
 import { Input, InputField } from "@/components/ui/input";
 import {
   Modal,
@@ -91,14 +88,15 @@ export const EditProfileButton: React.FC<EditProfileButtonProps> = ({student, se
     <>
       {/* Edit Button */}
       <Button
-        className="w-full rounded-xl items-center bg-blue-200"
-        action="secondary"
+        className="rounded-md items-center"
+        size="xs"
+        variant="outline"
         onPress={() => {
           setShowModal(true)
         }}
       >
-        <ButtonIcon as={Pencil} size="sm" color="black"/>
-        <ButtonText className="text-black">Edit Profile</ButtonText>
+        <ButtonIcon as={SquarePen} size="sm" color="black"/>
+        <ButtonText size='md' className="text-black">Edit</ButtonText>
       </Button> 
       
 

@@ -12,16 +12,18 @@ export interface User {
   college: College;
   rewards: Reward[];
   points: number;
+  join_date: Date;
   // icon: TODO
 }
 
 export const exampleUser: User = {
   id: exampleId,
-  name: 'johndoe0',
-  email: 'john.doe@example.com',
+  name: 'tempUser',
+  email: 'z1234567@unsw.edu.au',
   avatar: '',
   college: exampleCollege,
   points: 1000,
+  join_date: new Date('2025-11-01'),
   rewards: [
     {
         icon: 1,

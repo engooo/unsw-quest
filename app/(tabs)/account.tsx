@@ -15,12 +15,14 @@ import { exampleUser, User } from "@/types/User";
 import { Reward } from "@/types/Reward";
 import { RewardCard } from "@/components/RewardCard";
 import { EditProfileButton } from "@/components/EditProfileButton";
+import { Ionicons } from "@expo/vector-icons";
 import {
   Avatar,
   AvatarBadge,
   AvatarFallbackText,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { PersonalInformationDetail } from "@/components/PeronalInformationDetail";
 
 export const AccountScreen: React.FC = () => {
   const router = useRouter();
@@ -38,21 +40,34 @@ export const AccountScreen: React.FC = () => {
               {student.avatar ? (
                 <AvatarImage source={{ uri: student.avatar }} alt="User Avatar"/>
               ) : (
-                <Icon as={UserIcon} size="lg" className="stroke-white"/>
+                <Ionicons name="person-outline" size={35} color={'white'} />
               )}
             </Avatar>
 
-            {/* Name and College Text */}
-            <VStack space="lg" className="p-2 gap-2 items-center">
-              <Text className="text-3xl font-extrabold">{student.name}</Text>
-              <Text className="text-lg font-bold">🏛️ {student.college.name}</Text>
-            </VStack>
+            {/* Name */}
+            <Text className="text-3xl text-typography-900 font-bold">{student.name}</Text>
 
-            {/* Edit Button */}
-            <EditProfileButton student={student} setStudent={setStudent}/>
+            {/* Personal Information */}
+            <VStack space='sm' className="w-full bg-white rounded-lg p-4 shadow-sm gap-4">
+              <HStack space="sm" className="justify-between">
+                <HStack space="sm" className="items-center">
+                  <Icon as={UserIcon} size="lg" className="black"/>
+                <Text className="text-xl text-typography-900 font-extrabold dark:text-gray-100">Personal Information</Text>
+                </HStack>
+                {/* Edit Button */}
+                <EditProfileButton student={student} setStudent={setStudent}/>
+              </HStack>
+
+              <VStack space="sm">
+                <PersonalInformationDetail icon='UserIcon' text={student.name} detail="Name"/>
+                <PersonalInformationDetail icon='MailIcon' text={student.email} detail="Email"/>
+                <PersonalInformationDetail icon='MapPin' text={student.college.name} detail="College"/>
+                <PersonalInformationDetail icon='Calendar' text={student.join_date.toLocaleDateString()} detail="Member Since"/>
+              </VStack>
+            </VStack>
         
             {/* Quest Card */}
-            <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
+            <VStack className="bg-white rounded-lg p-4 shadow-sm gap-4">
               {/* Quest Points */}
               <Text className="text-lg font-semibold dark:text-gray-100">Quest Points</Text>
               <HStack space="md" className="items-center">
@@ -76,7 +91,7 @@ export const AccountScreen: React.FC = () => {
               <Text className="text-lg font-extrabold">Account Settings</Text>
               <Pressable
                 onPress={() => console.log("Logout pressed")}
-                className="bg-red-500 rounded-md px-4 py-2 flex-row items-center justify-center"
+                className="bg-blue-500 rounded-md px-4 py-2 flex-row items-center justify-center"
               >
                 <Icon as={ExternalLinkIcon} size="md" className="text-typography-0 m-2 w-6 h-6"/>
                 <Text className="text-xl text-white font-extrabold">Logout</Text>
