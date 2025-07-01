@@ -1,9 +1,9 @@
 import { View, Text } from 'react-native';
 
-const AccountsScreen = () => (
+const AccountsTab = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
     <Text>Accounts Page</Text>
   </View>
 );
 
-export default AccountsScreen;
+export default AccountsTab;

@@ -1,56 +1,15 @@
 import React from "react";
+import { StatCard } from "./StatCard";
+import { QuickAccessCard, QuickAccessItem } from "./QuickAccess";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Pressable } from "@/components/ui/pressable";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Ionicons } from "@expo/vector-icons";
-
-interface StatCardProps {
-  label: string;
-  value: number | string;
-}
-
-const StatCard: React.FC<StatCardProps> = ({ label, value }) => (
-  <Box className="flex-1 bg-white rounded-2xl p-4 shadow-sm items-center justify-center">
-    <Text className="text-3xl font-bold text-primary-600 dark:text-primary-400">
-      {value}
-    </Text>
-    <Text className="text-xs text-gray-500 mt-1 text-center">{label}</Text>
-  </Box>
-);
-
-interface QuickAccessItem {
-  label: string;
-  description: string;
-  icon: React.ReactNode;
-  /** Route name or path of the file inside app/(tabs) */
-  route: string;
-}
-
-type QuickCardProps = QuickAccessItem & { onPress: () => void };
-
-const QuickAccessCard: React.FC<QuickCardProps> = ({
-  label,
-  description,
-  icon,
-  onPress,
-}) => (
-  <Pressable
-    className="flex-1 bg-white rounded-2xl p-4 items-center justify-center shadow-sm"
-    onPress={onPress}
-  >
-    {icon}
-    <Text className="mt-2 font-semibold text-sm text-center dark:text-gray-100">
-      {label}
-    </Text>
-    <Text className="text-xs text-gray-500 text-center mt-1">{description}</Text>
-  </Pressable>
-);
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
@@ -94,7 +53,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="trophy" size={24} color="black" />
         </Box>
       ),
-      route: "/leaderboard",
+      route: "/Leaderboard",
     },
   ];
 
