@@ -122,6 +122,7 @@ const CreateAccountScreen = () => {
         join_date: new Date(),
         tasks: [],
         events: [],
+        avatarUrl: `gs://unsw-quest.firebasestorage.app/avatars/${uid}`
       }
 
       console.log(uid)

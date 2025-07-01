@@ -14,7 +14,7 @@ export interface User {
   join_date: Date;
   tasks: TaskId[];
   events: EventId[];
-  // icon: TODO
+  avatarUrl?:  string
 }
 
 export const exampleUser: User = {
@@ -25,5 +25,5 @@ export const exampleUser: User = {
   points: 1000,
   join_date: new Date(),
   tasks: [exampleTaskId],
-  events: [exampleEventId]
+  events: [exampleEventId],
 };
