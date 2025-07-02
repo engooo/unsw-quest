@@ -1,9 +1,9 @@
 import { View, Text } from 'react-native';
 
-const TasksScreen = () => (
+const EventsTab = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Tasks Page</Text>
+    <Text>Events Page</Text>
   </View>
 );
 
-export default TasksScreen;
+export default EventsTab;
