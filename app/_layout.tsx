@@ -21,27 +21,34 @@ export default function RootLayout() {
 
   return (
     <GluestackUIProvider mode="light">
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AuthProvider>
-          <StatusBar style="auto" />
-          <Stack>
-            <Stack.Screen
-              name="(protected)"
-              options={{
-                headerShown: false,
-                animation: 'none',
-              }}
-            />
-            <Stack.Screen
-              name="login"
-              options={{
-                headerShown: false,
-                animation: 'none',
-              }}
-            />
-          </Stack>
-          </AuthProvider>
-        </ThemeProvider>
+      {/* <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}> */}
+      <AuthProvider>
+        <StatusBar style="auto" />
+        <Stack>
+          <Stack.Screen
+            name="(protected)"
+            options={{
+              headerShown: false,
+              animation: 'none',
+            }}
+          />
+          <Stack.Screen
+            name="login"
+            options={{
+              headerShown: false,
+              animation: 'none',
+            }}
+          />
+          <Stack.Screen
+            name="finishAccount"
+            options={{
+              headerShown: false,
+              animation: 'none',
+            }}
+          />
+        </Stack>
+      </AuthProvider>
+      {/* </ThemeProvider> */}
     </GluestackUIProvider>
   );
 }

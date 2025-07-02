@@ -3,27 +3,29 @@
 import { Task } from "react-native";
 import { Badge, exampleBadge } from "./Badge";
 import { College, exampleCollege } from "./College";
-import { exampleId, Id } from "./Id";
 import { SubscribedQuestChallenge } from "./QuestChallenge";
+import { Timestamp } from "firebase/firestore";
+import { exampleTask } from "./Task";
 
 export interface User {
-  id: Id;
   name: string;
   email: string;
+  avatar?: string;
   college: College;
   badges: Badge[];
   points: number;
   tasks?: Task[]; // this should be a subcollection of user tasks
   questChallenges?: SubscribedQuestChallenge[]; // this should be a subcollection of user quest challenges
-
-  // icon: TODO
+  join_date: Timestamp;
+  avatarUrl?:  string
 }
 
-export const exampleUser: User = {
-  id: exampleId,
-  name: 'johndoe0',
-  email: 'john.doe@example.com',
-  college: exampleCollege,
-  badges: [exampleBadge],
-  points: 1000
-};
+// export const exampleUser: User = {
+//   name: 'johndoe0',
+//   email: 'john.doe@example.com',
+//   college: exampleCollege,
+//   badges: [exampleBadge],
+//   points: 1000,
+//   join_date: Timestamp.fromDate(new Date()),
+//   tasks: [exampleTask]
+// };
