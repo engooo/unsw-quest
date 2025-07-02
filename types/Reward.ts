@@ -2,8 +2,8 @@
 
 // TODO: revisit this interface
 export interface Reward {
-  icon: React.ReactNode | number;
-  value: number | string;
+  icon: React.ReactNode | number; // Number is just placeholder until we create badges
+  value: string;
 }
 
 export const exampleReward: Reward = {

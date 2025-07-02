@@ -1,6 +1,243 @@
 import { auth, firestore } from "@/firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc, Timestamp } from "firebase/firestore";
 import { uploadUserAvatar } from "@/services/storageService";
+import { format } from 'date-fns'
+import { Reward } from "@/types/Reward";
+
+/**
+ * Retrieves the current user's name from Firestore.
+ * 
+ * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserName = async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return '';
+  }
+
+  return userDoc.data()?.name ?? '';
+};
+
+/**
+ * Sets the current user's name in Firestore.
+ * 
+ * @param {string} name - The new name of the user.
+ * @returns {Promise<void>} A promise that resolves when the new name is set.
+ * @throws {Error} If the user is not authenticated or if there is an error setting the user document.
+ */
+export const setCurrentUserName = async (name: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  await setDoc(
+    doc(firestore, "users", user.uid),
+    { name },
+    { merge: true }
+  );
+}
+
+/**
+ * Retrieves the current user's email from Firestore.
+ * 
+ * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserEmail = async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return '';
+  }
+
+  return userDoc.data()?.email ?? '';
+};
+
+/**
+ * Retrieves the current user's College from Firestore.
+ * 
+ * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserCollege = async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return '';
+  }
+
+  return userDoc.data()?.college ?? '';
+};
+
+/**
+ * Sets the current user's college in Firestore.
+ * 
+ * @param {string} namcollegee - The new college of the user.
+ * @returns {Promise<void>} A promise that resolves when the new college is set.
+ * @throws {Error} If the user is not authenticated or if there is an error setting the user document.
+ */
+export const setCurrentUserCollege = async (college: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  await setDoc(
+    doc(firestore, "users", user.uid),
+    { college },
+    { merge: true }
+  );
+}
+
+/**
+ * Retrieves the current user's College from Firestore.
+ * 
+ * @returns {Promise<Reward[]>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserRewards = async (): Promise<Reward[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  const data = userDoc.data();
+  const rewardsData = data.rewards as {icon: number; value: string}[];
+
+  const rewards: Reward[] = rewardsData.map((r) => ({
+    icon: r.icon, // Later, you can map this number to a React component in the UI
+    value: r.value,
+  }));
+
+  return rewards;
+};
+
+/**
+ * Retrieves the current user's Points from Firestore.
+ * 
+ * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserPoints= async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return '';
+  }
+
+  return userDoc.data()?.points ?? '';
+};
+
+/**
+ * Retrieves the current user's join date from Firestore.
+ * 
+ * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserJoinDate = async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return '';
+  }
+
+  const data = userDoc.data();
+  const timestamp: Timestamp | undefined = data.join_date;
+
+  if (!timestamp || !(timestamp instanceof Timestamp)) return '';
+
+  const date = timestamp.toDate();
+
+  return format(date, 'dd/MM/yyyy');
+};
+
+/**
+ * Retrieves the current user's subscribed events from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserSubscribedEvents = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.events ?? [];
+};
+
+/**
+ * Retrieves the current user's subscribed tasks from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of task IDs the user is subscribed to.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserSubscribedTasks = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.tasks ?? [];
+};
+
+/**
+ * Retrieves the current user's quest points from Firestore.
+ * 
+ * @returns {Promise<number>} A promise that resolves to the user's quest points.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserQuestPoints = async (): Promise<number> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return 0;
+  }
+
+  return userDoc.data()?.questPoints ?? 0;
+};
 
 /**
  * Retrieves the current user's avatar URL from Firestore.

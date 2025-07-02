@@ -8,6 +8,7 @@ import { EventId, exampleEventId } from "./EventId";
 export interface User {
   name: string;
   email: string;
+  avatar?: string;
   college: College;
   rewards: Reward[];
   points: number;

@@ -1,8 +1,12 @@
 // List of all UNSW Kensigton Colleges
 
+<<<<<<< HEAD
 import { College } from "@/types/College";
 
 export const collegeList: College[] = [
+=======
+export const collegeList = [
+>>>>>>> 28131a2f97a3964a609400940146fdda59863b70
   "Basser College",
   "Colombo House",
   "Creston College",

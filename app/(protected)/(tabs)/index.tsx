@@ -1,9 +1,7 @@
-import { View, Text } from 'react-native';
+import { DashboardScreen } from '@/app/screens/Dashboard/DashboardScreen';
 
-const DashboardScreen = () => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Dashboard Page</Text>
-  </View>
+const DashboardTab = () => (
+  <DashboardScreen />
 );
 
-export default DashboardScreen;
+export default DashboardTab;
