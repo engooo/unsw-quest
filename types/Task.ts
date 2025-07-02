@@ -1,5 +1,6 @@
 // Task template for UNSW Quest
 
+import { Timestamp } from "firebase/firestore";
 import { Id } from "./Id"
 import { Reward } from "./Reward";
 import { exampleTag, Tag } from "./Tag";
@@ -8,7 +9,7 @@ import { exampleUser } from "./User";
 export interface Task {
   title: string;
   description: string;
-  timestamp: Date;
+  timestamp: Timestamp;
   complete: boolean;
   creator: Id;
   assignees: Id[];
@@ -19,8 +20,8 @@ export interface Task {
 
 export const exampleTask: Task = {
   title: "Example Task",
-  description: "Description of example task",
-  timestamp: new Date(),
+  description: "Descripyion of example task",
+  timestamp: Timestamp.fromDate(new Date()),
   complete: false,
   creator: exampleUser.id,
   assignees: [],

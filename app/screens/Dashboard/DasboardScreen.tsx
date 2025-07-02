@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import StatCard from "./StatCard";
 import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
-import { ScrollView } from "react-native";
+import { Pressable, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -10,25 +10,32 @@ import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Ionicons } from "@expo/vector-icons";
+import { Icon } from "@/components/ui/icon";
 import { 
   getCurrentUserQuestPoints, 
   getCurrentUserSubscribedEvents, 
   getCurrentUserSubscribedTasks 
 } from "@/services/userService";
+import { ArrowRight } from "lucide-react-native";
+import { TaskCard } from "@/app/screens/Dashboard/PendingTasksProps";
+import { Task } from "@/types/Task";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
   const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
+  const [pendingTasks, setPendingTasks] = useState<Task[]>();
 
   useEffect(() => {
     (async () => {
       try {
         const events = (await getCurrentUserSubscribedEvents()).length;
         setUpcomingEventsCount(events);
-        const tasks = (await getCurrentUserSubscribedTasks()).length;
-        setPendingTasksCount(tasks);
+        const tasksCount = (await getCurrentUserSubscribedTasks()).length;
+        setPendingTasksCount(tasksCount);
+        const tasks = (await getCurrentUserSubscribedTasks());
+        setPendingTasks(tasks);
         const points = await getCurrentUserQuestPoints();
         setQuestPoints(points);
       } catch (error) {
@@ -87,12 +94,14 @@ export const DashboardScreen: React.FC = () => {
           <VStack className="px-4 pt-4 pb-20 gap-6">
             <Text className="text-3xl font-extrabold">UNSW Quest</Text>
 
+            {/* StatCards */}
             <HStack className="gap-3">
               <StatCard label="Upcoming Events" value={upcomingEventsCount} onPress={() => router.push("events")} />
               <StatCard label="Pending Tasks" value={pendingTasksCount} onPress={() => router.push("tasks")} />
               <StatCard label="Quest Points" value={questPoints} onPress={() => router.push("account")} />
             </HStack>
 
+            {/* Quick Access Card */}
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
               <Text className="text-lg font-semibold dark:text-gray-100">Quick Access</Text>
               <HStack className="flex-wrap justify-center" style={{ rowGap: 16, columnGap: 16 }}>
@@ -106,6 +115,34 @@ export const DashboardScreen: React.FC = () => {
                 ))}
               </HStack>
             </VStack>
+            
+            {/* Pending Tasks */}
+            <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
+
+              <HStack space="sm" className="justify-between">
+                <Text className="text-lg font-semibold dark:text-gray-100">Pending Tasks</Text>
+                <Pressable
+                  onPress={() => router.push("tasks")}
+                >
+                  <Text size="md">View All →</Text>
+                </Pressable>
+              </HStack>
+
+              {pendingTasks
+                ?.sort((a, b) => a.timestamp.toDate().getTime() - b.timestamp.toDate().getTime())
+                .slice(0, 3)
+                .map((task: Task, index: number) => (
+                <TaskCard 
+                  key={index} 
+                  title={task.title}
+                  points={task.points}
+                  tags={task.tags}
+                  timeStamp={task.timestamp}
+                />
+              ))}
+              
+            </VStack>
+
           </VStack>
         </ScrollView>
       </SafeAreaView>
