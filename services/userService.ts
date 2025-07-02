@@ -81,17 +81,23 @@ export const getCurrentUserAllTasks = async (): Promise<Task[]> => {
 
   const qcCol = collection(firestore, "users", user.uid, "questChallenges");
   const qcSnap = await getDocs(qcCol);
-  const subs = qcSnap.docs.map(doc => ({ id: doc.id }));
+  const subs = qcSnap.docs.map(doc => ({ id: doc.id, ...(doc.data() as Omit<SubscribedQuestChallenge, "id">) }));
 
   /* We take the IDs from the subscribed quest challenges
-   * and fetch the full Task objects for each one.
-   * This allows us to include all relevant data in the final Task array.
-   * We filter out any null results to ensure we only include valid Tasks.
+   * and fetch the full Task objects for each one, mapping `completed`
+   * into the Task’s `complete` flag, and dropping anything null.
    */
   const questTasks = (
-    await Promise.all(subs.map(ref => getQuestChallenge(ref.id)))
-  ).filter((t): t is Task => Boolean(t));
-
+    await Promise.all(
+      subs.map(async ref => {
+        const qc = await getQuestChallenge(ref.id);
+        return qc
+          ? { ...qc, complete: ref.completed ?? false }
+          : null;
+      })
+    )
+  ).filter((t) => t !== null) as Task[];
+  
   return [...individualTasks, ...questTasks].sort(
     (a, b) =>
       Number(a.dueDate?.toMillis() ?? 0) - Number(b.dueDate?.toMillis() ?? 0)
