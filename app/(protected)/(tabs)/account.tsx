@@ -25,6 +25,7 @@ import PersonalInformationDetail from "@/app/components/PeronalInformationDetail
 import { auth, firestore } from "@/firebaseConfig";
 import { doc, onSnapshot } from "firebase/firestore";
 import { format } from "date-fns";
+import LogoutButton from "@/app/components/LogoutButton";
 
 export const AccountScreen: React.FC = () => {
   //const router = useRouter();
@@ -126,16 +127,7 @@ export const AccountScreen: React.FC = () => {
             </VStack>
             
             {/* Logout Button */}
-            <Box className="w-full bg-white rounded-xl p-4 shadow-sm gap-4">
-              <Text className="text-lg font-extrabold">Account Settings</Text>
-              <Pressable
-                onPress={() => console.log("Logout pressed")}
-                className="bg-blue-500 rounded-md px-4 py-2 flex-row items-center justify-center"
-              >
-                <Icon as={ExternalLinkIcon} size="md" color="white" className="text-typography-0 m-2 w-6 h-6"/>
-                <Text className="text-xl text-white font-extrabold">Logout</Text>
-              </Pressable>
-            </Box>
+            <LogoutButton/>
 
           </VStack>
         </ScrollView>
