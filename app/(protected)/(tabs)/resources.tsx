@@ -2,12 +2,30 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import { ResourceCard } from '@/components/ResourceCard';
+import { exampleResourceCard, ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchText, setSearchText] = useState('');
 
   const filters = ['All', 'Study Help', 'Wellbeing Support'];
+
+  const sampleResources: ResourceCardProps[] = [
+    exampleResourceCard,
+  ];
+
+  const filteredResources = sampleResources.filter(resource => {
+    const matchesFilter = activeFilter === 'All' || 
+      (activeFilter === 'Study Help' && resource.category === ResourceCategory.Study) ||
+      (activeFilter === 'Wellbeing Support' && resource.category === ResourceCategory.Wellbeing);
+    
+    const matchesSearch = searchText === '' || 
+      resource.title.toLowerCase().includes(searchText.toLowerCase()) ||
+      resource.description.toLowerCase().includes(searchText.toLowerCase());
+    
+    return matchesFilter && matchesSearch;
+  });
 
   return (
     <SafeAreaView style={styles.container}>
@@ -51,25 +69,17 @@ export default function ResourcesScreen() {
           </ScrollView>
         </View>
 
-        <View style={styles.resourceCard}>
-          <View style={styles.resourceContent}>
-            <Text style={styles.resourceTitle}>UNSW Learning Centre</Text>
-            <Text style={styles.resourceDescription}>Academic writing support, study skill workshops</Text>
-            
-            <View style={styles.tagContainer}>
-              <View style={styles.tag}>
-                <Text style={styles.tagText}>Shared</Text>
-              </View>
-              <View style={styles.tag}>
-                <Text style={styles.tagText}>Daily</Text>
-              </View>
-            </View>
+        {filteredResources.map((resource, index) => (
+          <View key={index} style={styles.resourceCardContainer}>
+            <ResourceCard
+              title={resource.title}
+              description={resource.description}
+              link={resource.link}
+              phone={resource.phone}
+              category={resource.category}
+            />
           </View>
-          
-          <TouchableOpacity style={styles.accessButton}>
-            <Text style={styles.accessButtonText}>Access Resource</Text>
-          </TouchableOpacity>
-        </View>
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -151,60 +161,7 @@ const styles = StyleSheet.create({
   activeFilterText: {
     color: '#fff',
   },
-  resourceCard: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
+  resourceCardContainer: {
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  resourceContent: {
-    marginBottom: 12,
-  },
-  resourceTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#000',
-    marginBottom: 8,
-  },
-  resourceDescription: {
-    fontSize: 14,
-    color: '#000',
-    marginBottom: 12,
-  },
-  tagContainer: {
-    flexDirection: 'row',
-  },
-  tag: {
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderColor: '#5E5E5E',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-    marginRight: 8,
-  },
-  tagText: {
-    fontSize: 12,
-    color: '#5E5E5E',
-  },
-  accessButton: {
-    backgroundColor: '#000',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 6,
-    alignSelf: 'flex-end',
-  },
-  accessButtonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '500',
   },
 });
