@@ -1,30 +1,25 @@
 // Task template for UNSW Quest
 
-import { Id } from "./Id"
-import { Reward } from "./Reward";
-import { exampleTag, Tag } from "./Tag";
-import { exampleUser } from "./User";
+import { Timestamp } from "firebase/firestore";
+import { Tag } from "./Tag";
+import { Badge } from "./Badge";
 
 export interface Task {
+  id: string;
   title: string;
   description: string;
-  timestamp: Date;
-  complete: boolean;
-  creator: Id;
-  assignees: Id[];
-  tags: Tag[]
-  reward?: Reward;
+  dueDate: Timestamp;
+  tags: Tag[];
+  badges?: Badge[];
   points?: number;
+  complete?: boolean;
 }
 
 export const exampleTask: Task = {
+  id: "example-task-1",
   title: "Example Task",
-  description: "Description of example task",
-  timestamp: new Date(),
+  description: "This is an example task description.",
+  dueDate: Timestamp.fromDate(new Date("2023-12-31")),
   complete: false,
-  creator: exampleUser.id,
-  assignees: [],
-  tags: [exampleTag],
-  reward: undefined,
-  points: 100
-}
+  tags: ["Quest Challenge", "O-Week"]
+}; 

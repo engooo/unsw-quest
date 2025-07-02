@@ -13,7 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { 
   getCurrentUserQuestPoints, 
   getCurrentUserSubscribedEvents, 
-  getCurrentUserSubscribedTasks 
+  getCurrentUserAllTasks 
 } from "@/services/userService";
 
 export const DashboardScreen: React.FC = () => {
@@ -27,7 +27,7 @@ export const DashboardScreen: React.FC = () => {
       try {
         const events = (await getCurrentUserSubscribedEvents()).length;
         setUpcomingEventsCount(events);
-        const tasks = (await getCurrentUserSubscribedTasks()).length;
+        const tasks = (await getCurrentUserAllTasks()).length;
         setPendingTasksCount(tasks);
         const points = await getCurrentUserQuestPoints();
         setQuestPoints(points);

@@ -4,17 +4,18 @@ import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { Ionicons } from "@expo/vector-icons";
+import { Timestamp } from "firebase/firestore";
 import React from "react";
 import RewardRow from "./RewardRow";
 
 interface QuestTaskCardProps {
   title: string;
-  dueDate: string;
+  dueDate: Timestamp;
   tags?: string[];
   onComplete?: () => void;
   completeIconName?: keyof typeof Ionicons.glyphMap;
-  rewardBadges?: string[];
-  rewardPoints?: number;
+  badges?: string[];
+  points?: number;
   active?: boolean;
 }
 
@@ -24,8 +25,8 @@ const QuestTaskCard: React.FC<QuestTaskCardProps> = ({
   tags = [],
   onComplete,
   completeIconName = "checkmark",
-  rewardBadges,
-  rewardPoints,
+  badges,
+  points,
   active = true,
 }) => {
     const containerOpacityClass = active ? "" : "opacity-40";
@@ -33,7 +34,7 @@ const QuestTaskCard: React.FC<QuestTaskCardProps> = ({
         <HStack className={`bg-white rounded-2xl p-4 shadow-sm items-center justify-between w-full ${containerOpacityClass}`}>
             <VStack className="gap-y-2 flex-shrink">
                 <Text className="font-semibold">{title}</Text>
-                <Text className="text-xs text-gray-500">Due {dueDate}</Text>
+                <Text className="text-xs text-gray-500">Due {dueDate.toDate().toDateString()}</Text>
                 {tags.length ? (
                     <HStack className="gap-x-1 flex-wrap">
                         {tags.map((t) => (
@@ -41,7 +42,7 @@ const QuestTaskCard: React.FC<QuestTaskCardProps> = ({
                         ))}
                     </HStack>
                 ) : null}
-                <RewardRow badges={rewardBadges} points={rewardPoints} />
+                <RewardRow badges={badges} points={points} />
             </VStack>
 
             <Pressable
