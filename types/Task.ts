@@ -9,7 +9,7 @@ import { exampleUser } from "./User";
 export interface Task {
   title: string;
   description: string;
-  timestamp: Timestamp;
+  timestamp: Date;
   complete: boolean;
   creator: Id;
   assignees: Id[];
@@ -21,7 +21,7 @@ export interface Task {
 export const exampleTask: Task = {
   title: "Example Task",
   description: "Descripyion of example task",
-  timestamp: Timestamp.fromDate(new Date()),
+  timestamp: new Date,
   complete: false,
   creator: exampleUser.id,
   assignees: [],
