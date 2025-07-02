@@ -28,6 +28,9 @@ export const getCurrentUserSubscribedEvents = async (): Promise<string[]> => {
 /**
  * Retrieves the current user's individual tasks from Firestore,
  * and injects an `id` property into each Task.
+ * 
+ * @returns {Promise<Task[]>} A promise that resolves to an array of Task objects.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the tasks.
  */
 export const getCurrentUserIndividualTasks = async (): Promise<Task[]> => {
   const user = auth.currentUser;
@@ -46,6 +49,9 @@ export const getCurrentUserIndividualTasks = async (): Promise<Task[]> => {
 /**
  * Retrieves the current user's subscribed quest challenges from Firestore,
  * and injects an `id` property into each SubscribedQuestChallenge.
+ * 
+ * @returns {Promise<SubscribedQuestChallenge[]>} A promise that resolves to an array of SubscribedQuestChallenge objects.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the quest challenges.
  */
 export const getCurrentUserSubscribedQuestChallenges = async (): Promise<SubscribedQuestChallenge[]> => {
   const user = auth.currentUser;
@@ -62,9 +68,10 @@ export const getCurrentUserSubscribedQuestChallenges = async (): Promise<Subscri
 };
 
 /**
- * Retrieves all tasks (individual and quest challenges) for the current user,
- * injecting `id` into each individual Task and using the IDs
- * on the quest‐challenge‐derived Tasks, then sorting by due date.
+ * Retrieves all tasks for the current user, including individual tasks and subscribed quest challenges.
+ * 
+ * @returns {Promise<Task[]>} A promise that resolves to an array of Task objects, sorted by due date.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the tasks.
  */
 export const getCurrentUserAllTasks = async (): Promise<Task[]> => {
   const user = auth.currentUser;
@@ -97,7 +104,7 @@ export const getCurrentUserAllTasks = async (): Promise<Task[]> => {
       })
     )
   ).filter((t) => t !== null) as Task[];
-  
+
   return [...individualTasks, ...questTasks].sort(
     (a, b) =>
       Number(a.dueDate?.toMillis() ?? 0) - Number(b.dueDate?.toMillis() ?? 0)
