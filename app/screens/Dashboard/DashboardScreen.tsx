@@ -19,7 +19,7 @@ import StatCard from "./StatCard";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
-  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
+  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(3);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
 
@@ -27,8 +27,8 @@ export const DashboardScreen: React.FC = () => {
     useCallback(() => {
       (async () => {
         try {
-          const events = (await getCurrentUserSubscribedEvents()).length;
-          setUpcomingEventsCount(events);
+          // const events = (await getCurrentUserSubscribedEvents()).length;
+          // setUpcomingEventsCount(events);
           const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
           setPendingTasksCount(tasks.length);
           const points = await getCurrentUserQuestPoints();

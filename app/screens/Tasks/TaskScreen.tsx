@@ -9,7 +9,7 @@ import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { getAllQuestChallenges } from '@/services/questChallengeService';
-import { getCurrentUserAllTasks, getCurrentUserSubscribedQuestChallenges } from '@/services/userService';
+import { addTaskForCurrentUser, getCurrentUserAllTasks, getCurrentUserSubscribedQuestChallenges } from '@/services/userService';
 import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
 import { Task } from '@/types/Task';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -68,6 +68,8 @@ const TaskScreen = () => {
       tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
       dueDate: Timestamp.fromDate(dueDate),
     };
+    await addTaskForCurrentUser(newIndividualTask);
+
     setShowModal(false);
 
     setTitle('');

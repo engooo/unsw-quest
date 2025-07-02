@@ -4,7 +4,7 @@ import { Badge } from "@/types/Badge";
 import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
 import { Task } from "@/types/Task";
 import { format } from 'date-fns';
-import { collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
 
 /**
@@ -462,4 +462,31 @@ export const addCurrentUserBadges = async (badges: Badge[]) => {
   const currentBadges = userDoc.data()?.badges ?? [];
   const updatedBadges = [...new Set([...currentBadges, ...badges])];
   await updateDoc(userDocRef, { badges: updatedBadges });
-}
+};
+
+/**
+ * Adds a task to the current user's subscribed tasks in Firestore.
+ * 
+ * @param {Task} taskData - The task data to be added.
+ * @returns {Promise<void>} A promise that resolves when the task is added.
+ * @throws {Error} If the user is not authenticated or if there is an error updating the user document.   
+ */
+export const addTaskForCurrentUser = async (
+  taskData: Omit<Task, "id">
+): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in");
+  }
+
+  const tasksCollectionRef = collection(firestore, "users", user.uid, "tasks");
+  const formattedTask = {
+    ...taskData,
+    complete: false,
+    dueDate: taskData.dueDate ?? Timestamp.fromDate(new Date()),
+  };
+
+  await addDoc(tasksCollectionRef, formattedTask);
+};
+
+
