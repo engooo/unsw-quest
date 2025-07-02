@@ -9,7 +9,7 @@ export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchText, setSearchText] = useState('');
 
-  const filters = ['All', 'Study Help', 'Wellbeing Support'];
+  const filters = ['All', 'Study Help', 'Wellbeing Support', 'Career Advice'];
 
   const sampleResources: ResourceCardProps[] = [
     exampleResourceCard,
@@ -18,7 +18,8 @@ export default function ResourcesScreen() {
   const filteredResources = sampleResources.filter(resource => {
     const matchesFilter = activeFilter === 'All' || 
       (activeFilter === 'Study Help' && resource.category === ResourceCategory.Study) ||
-      (activeFilter === 'Wellbeing Support' && resource.category === ResourceCategory.Wellbeing);
+      (activeFilter === 'Wellbeing Support' && resource.category === ResourceCategory.Wellbeing) ||
+      (activeFilter === 'Career Advice' && resource.category === ResourceCategory.Career);
     
     const matchesSearch = searchText === '' || 
       resource.title.toLowerCase().includes(searchText.toLowerCase()) ||
