@@ -28,9 +28,6 @@ import { format } from "date-fns";
 import LogoutButton from "@/app/components/LogoutButton";
 
 export const AccountScreen: React.FC = () => {
-  //const router = useRouter();
-
-  //const [student, setStudent] = React.useState<User>(exampleUser);
   const [avatarUrl, setAvatarUrl] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
