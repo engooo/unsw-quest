@@ -1,6 +1,7 @@
 import { auth, firestore } from "@/firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc, collection, getDocs } from "firebase/firestore";
 import { uploadUserAvatar } from "@/services/storageService";
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
 /**
  * Retrieves the current user's subscribed events from Firestore.
@@ -113,3 +114,73 @@ export const updateUserAvatar = async (blob: Blob) => {
   const path = await uploadUserAvatar(blob);
   await setCurrentUserAvatarUrl(path);
 }
+
+export const getUserName = async (userId: any): Promise<string | null> => {
+  return getDoc(doc(firestore, "users", userId))
+    .then((doc) => {
+      if (!doc.exists()) {
+        throw new Error("User not found");
+      }
+      return doc.data().name ?? null;
+    })
+    .catch((error) => {
+      console.error("Error getting user:", error);
+      throw error;
+    });
+}
+
+export const getUserAvatarUrl = async (userId: any): Promise<string | null> => {
+  return getDoc(doc(firestore, "users", userId))
+    .then((doc) => {
+      if (!doc.exists()) {
+        throw new Error("User not found");
+      }
+      return doc.data().avatarUrl ?? null;
+    })
+    .catch((error) => {
+      console.error("Error getting user avatar URL:", error);
+      throw error;
+    });
+}
+
+export const getAllUsers = async (): Promise<string[]> => {
+  try {
+    const usersCollection = collection(firestore, "users");
+    const querySnapshot = await getDocs(usersCollection);
+    
+    const userIds: string[] = [];
+    querySnapshot.forEach((doc) => {
+      userIds.push(doc.id);
+    });
+    
+    return userIds;
+  } catch (error) {
+    console.error("Error getting all users:", error);
+    throw error;
+  }
+}
+
+export const searchUsersByName = async (searchQuery: string): Promise<string[]> => {
+  console.log("Searching users by name:", searchQuery);
+  try {
+    const usersCollection = collection(firestore, "users");
+    const querySnapshot = await getDocs(usersCollection);
+    
+    const matchingUserIds: string[] = [];
+    
+    // Get all users and filter client-side
+    for (const doc of querySnapshot.docs) {
+      const userData = doc.data();
+      const userName = userData.name?.toLowerCase() || '';
+      
+      if (userName.includes(searchQuery.toLowerCase())) {
+        matchingUserIds.push(doc.id);
+      }
+    }
+    
+    return matchingUserIds;
+  } catch (error) {
+    console.error("Error searching users by name:", error);
+    throw error;
+  }
+};

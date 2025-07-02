@@ -1,3 +1,4 @@
+import ShareTaskButton from '@/app/components/ShareOptions';
 import { View, Text } from 'react-native';
 
 const TasksTab = () => (
