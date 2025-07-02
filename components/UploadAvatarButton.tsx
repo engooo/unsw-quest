@@ -6,6 +6,11 @@ import { updateUserAvatar } from "@/services/userService";
 
 interface UploadAvatarButtonProps {
   /**
+   * Function to receive the avatar URL after upload.
+   */
+  setAvatarUrl?: (url: string) => void;
+
+  /**
    * Text to display when not uploading.
    * If you pass `children`, this is ignored.
    * @default "Upload Avatar"
@@ -34,6 +39,7 @@ interface UploadAvatarButtonProps {
 }
 
 export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
+  setAvatarUrl,
   label = "Upload Avatar",
   uploadingIndicator,
   children,
@@ -67,7 +73,8 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
 
       const resp = await fetch(uri)
       const blob = await resp.blob()
-      await updateUserAvatar(blob)
+      const url = await updateUserAvatar(blob)
+      if (setAvatarUrl) setAvatarUrl(url)
     } catch (err) {
       console.error(err)
       Alert.alert("Error", "Failed to upload avatar.")
