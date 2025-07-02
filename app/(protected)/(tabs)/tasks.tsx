@@ -1,9 +1,9 @@
 import { View, Text } from 'react-native';
 
-const DashboardScreen = () => (
+const TasksTab = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Dashboard Page</Text>
+    <Text>Tasks Page</Text>
   </View>
 );
 
-export default DashboardScreen;
+export default TasksTab;

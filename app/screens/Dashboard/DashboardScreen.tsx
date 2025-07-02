@@ -1,59 +1,42 @@
-import React from "react";
-import { ScrollView } from "react-native";
+import React, { useEffect, useState } from "react";
+import StatCard from "./StatCard";
+import EventTile from "./EventTile";
+import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
+import { ScrollView, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Pressable } from "@/components/ui/pressable";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Ionicons } from "@expo/vector-icons";
-
-interface StatCardProps {
-  label: string;
-  value: number | string;
-}
-
-const StatCard: React.FC<StatCardProps> = ({ label, value }) => (
-  <Box className="flex-1 bg-white rounded-2xl p-4 shadow-sm items-center justify-center">
-    <Text className="text-3xl font-bold text-primary-600 dark:text-primary-400">
-      {value}
-    </Text>
-    <Text className="text-xs text-gray-500 mt-1 text-center">{label}</Text>
-  </Box>
-);
-
-interface QuickAccessItem {
-  label: string;
-  description: string;
-  icon: React.ReactNode;
-  /** Route name or path of the file inside app/(tabs) */
-  route: string;
-}
-
-type QuickCardProps = QuickAccessItem & { onPress: () => void };
-
-const QuickAccessCard: React.FC<QuickCardProps> = ({
-  label,
-  description,
-  icon,
-  onPress,
-}) => (
-  <Pressable
-    className="flex-1 bg-white rounded-2xl p-4 items-center justify-center shadow-sm"
-    onPress={onPress}
-  >
-    {icon}
-    <Text className="mt-2 font-semibold text-sm text-center dark:text-gray-100">
-      {label}
-    </Text>
-    <Text className="text-xs text-gray-500 text-center mt-1">{description}</Text>
-  </Pressable>
-);
+import { 
+  getCurrentUserQuestPoints, 
+  getCurrentUserSubscribedEvents, 
+  getCurrentUserSubscribedTasks 
+} from "@/services/userService";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
+  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
+  const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
+  const [questPoints, setQuestPoints] = useState<number>(0);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const events = (await getCurrentUserSubscribedEvents()).length;
+        setUpcomingEventsCount(events);
+        const tasks = (await getCurrentUserSubscribedTasks()).length;
+        setPendingTasksCount(tasks);
+        const points = await getCurrentUserQuestPoints();
+        setQuestPoints(points);
+      } catch (error) {
+        console.error("Error fetching dashboard data:", error);
+      }
+    })();
+  }, []);
 
   const quickAccessData: QuickAccessItem[] = [
     {
@@ -64,7 +47,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="game-controller" size={24} color="black" />
         </Box>
       ),
-      route: "/games",
+      route: "games",
     },
     {
       label: "Map",
@@ -74,7 +57,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="map" size={24} color="black" />
         </Box>
       ),
-      route: "/map",
+      route: "map",
     },
     {
       label: "Resources",
@@ -84,7 +67,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="book" size={24} color="black" />
         </Box>
       ),
-      route: "/resources",
+      route: "resources",
     },
     {
       label: "Leaderboard",
@@ -94,7 +77,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="trophy" size={24} color="black" />
         </Box>
       ),
-      route: "/leaderboard",
+      route: "leaderboard",
     },
   ];
 
@@ -106,10 +89,9 @@ export const DashboardScreen: React.FC = () => {
             <Text className="text-3xl font-extrabold">UNSW Quest</Text>
 
             <HStack className="gap-3">
-              {/* TODO: Replace with actual user data */}
-              <StatCard label="Upcoming Events" value={2} />
-              <StatCard label="Pending Tasks" value={4} />
-              <StatCard label="Quest Points" value={3900} />
+              <StatCard label="Upcoming Events" value={upcomingEventsCount} onPress={() => router.push("events")} />
+              <StatCard label="Pending Tasks" value={pendingTasksCount} onPress={() => router.push("tasks")} />
+              <StatCard label="Quest Points" value={questPoints} onPress={() => router.push("account")} />
             </HStack>
 
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
@@ -128,17 +110,14 @@ export const DashboardScreen: React.FC = () => {
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
               <HStack className="justify-between items-center">
                 <Text className="text-lg font-semibold dark:text-gray-100">Upcoming Events</Text>
-                <Pressable onPress={() => router.push('/events')}>
-                  <HStack className="items-center gap-1">
-                    <Text className="text-sm text-gray-500">View All</Text>
-                    <Ionicons name="arrow-forward" size={14} color="gray" />
-                  </HStack>
+                <Pressable onPress={() => router.push("events")}>
+                  <Text className="text-sm text-gray-400 font-medium">View All →</Text>
                 </Pressable>
               </HStack>
-              <Box className="w-full h-14 bg-gray-100 rounded-xl items-center justify-center">
-                <Text className="text-sm text-gray-500 italic">No upcoming events</Text>
-              </Box>
-            </VStack>
+              <EventTile title="Welcome BBQ" time="Thu, 18 July • 5:00 PM" />
+              <EventTile title="Trivia Night" time="Fri, 19 July • 7:30 PM" />
+              <EventTile title="Beach Day Outing" time="Sat, 20 July • 10:00 AM" />
+          </VStack>
           </VStack>
         </ScrollView>
       </SafeAreaView>

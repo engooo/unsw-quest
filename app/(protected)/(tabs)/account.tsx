@@ -1,9 +1,9 @@
 import { View, Text } from 'react-native';
 
-const LeaderboardScreen = () => (
+const AccountsTab = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Leaderboard Page</Text>
+    <Text>Accounts Page</Text>
   </View>
 );
 
-export default LeaderboardScreen;
+export default AccountsTab;
