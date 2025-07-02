@@ -105,17 +105,23 @@ export default function ResourcesScreen() {
           </ScrollView>
         </View>
 
-        {filteredResources.map((resource, index) => (
-          <View key={index} style={styles.resourceCardContainer}>
-            <ResourceCard
-              title={resource.title}
-              description={resource.description}
-              link={resource.link}
-              phone={resource.phone}
-              category={resource.category}
-            />
+        {filteredResources.length === 0 ? (
+          <View style={styles.noResourcesContainer}>
+            <Text style={styles.noResourcesText}>No resources available</Text>
           </View>
-        ))}
+        ) : (
+          filteredResources.map((resource, index) => (
+            <View key={index} style={styles.resourceCardContainer}>
+              <ResourceCard
+                title={resource.title}
+                description={resource.description}
+                link={resource.link}
+                phone={resource.phone}
+                category={resource.category}
+              />
+            </View>
+          ))
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -199,5 +205,16 @@ const styles = StyleSheet.create({
   },
   resourceCardContainer: {
     marginBottom: 16,
+  },
+  noResourcesContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  noResourcesText: {
+    fontSize: 16,
+    color: '#666',
+    textAlign: 'center',
   },
 });
