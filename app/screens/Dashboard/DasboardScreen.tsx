@@ -32,7 +32,8 @@ export const DashboardScreen: React.FC = () => {
       try {
         const events = (await getCurrentUserSubscribedEvents()).length;
         setUpcomingEventsCount(events);
-        const tasksCount = (await getCurrentUserSubscribedTasks()).length;
+        const tasksCount = (await getCurrentUserSubscribedTasks())
+                            .filter((task: Task) => task.complete === false).length;
         setPendingTasksCount(tasksCount);
         const tasks = (await getCurrentUserSubscribedTasks());
         setPendingTasks(tasks);
@@ -130,6 +131,7 @@ export const DashboardScreen: React.FC = () => {
 
               {pendingTasks && pendingTasks.length > 0 ? (
                 pendingTasks
+                  .filter((task: Task) => task.complete === false)
                   .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
                   .slice(0, 3)
                   .map((task: Task, index: number) => (
