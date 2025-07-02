@@ -1,10 +1,11 @@
 import { VStack } from "@/components/ui/vstack";
 import QuestTaskCard from "./TaskCard/QuestTaskCard";
 import { useEffect, useState } from "react";
-import { getCurrentUserSubscribedQuestChallenges } from "@/services/userService";
+import { getCurrentUserSubscribedQuestChallenges, subscribUserToQuestChallenge } from "@/services/userService";
 import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
 import { getAllQuestChallenges } from "@/services/questChallengeService";
 import { Task } from "@/types/Task";
+import { Text } from "@/components/ui/text";
 
 export const QuestChallengesList = () => {
   const [subscribedQuestChallenges, setSubscribedQuestChallenges] = useState<SubscribedQuestChallenge[]>([]);
@@ -33,6 +34,14 @@ export const QuestChallengesList = () => {
         active={!subscribedQuestChallenges.some(
           (sc) => sc.id === challenge.id
         )}
+        taskButton={<Text className="bg-black rounded-full text-white font-semibold py-2 px-5">Accept</Text>}
+        onComplete={() => {
+          subscribUserToQuestChallenge(challenge.id);
+          setSubscribedQuestChallenges((prev) => [
+            ...prev,
+            { id: challenge.id, completed: false },
+          ]);
+        }}
       />
     ))}
     </VStack>

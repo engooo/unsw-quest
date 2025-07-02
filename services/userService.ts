@@ -68,6 +68,25 @@ export const getCurrentUserSubscribedQuestChallenges = async (): Promise<Subscri
 };
 
 /**
+ * Subscribes the current user to a quest challenge.
+ * 
+ * @param {string} questId - The ID of the quest challenge to subscribe to.
+ * @returns {Promise<void>}
+ * @throws {Error} If the user is not authenticated or if there is an error subscribing to the quest challenge.
+ */
+export const subscribUserToQuestChallenge = async (questId: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  await setDoc(
+    doc(firestore, "users", user.uid, "questChallenges", questId),
+    {completed: false }
+  );
+}
+
+/**
  * Retrieves all tasks for the current user, including individual tasks and subscribed quest challenges.
  * 
  * @returns {Promise<Task[]>} A promise that resolves to an array of Task objects, sorted by due date.

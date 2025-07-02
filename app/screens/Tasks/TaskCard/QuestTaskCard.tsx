@@ -13,7 +13,7 @@ interface QuestTaskCardProps {
   dueDate: Timestamp;
   tags?: string[];
   onComplete?: () => void;
-  completeIconName?: keyof typeof Ionicons.glyphMap;
+  taskButton?: React.ReactElement;
   badges?: string[];
   points?: number;
   active?: boolean;
@@ -24,7 +24,7 @@ const QuestTaskCard: React.FC<QuestTaskCardProps> = ({
   dueDate,
   tags = [],
   onComplete,
-  completeIconName = "checkmark",
+  taskButton,
   badges,
   points,
   active = true,
@@ -51,7 +51,9 @@ const QuestTaskCard: React.FC<QuestTaskCardProps> = ({
                 onPress={active ? onComplete : undefined}
                 disabled={!active}
             >
-                <Ionicons name={completeIconName} size={28} color="black" />
+                {taskButton ? (
+                    taskButton
+                ) : (<Ionicons name={"checkmark"} size={28} color="black" />)}
             </Pressable>
         </HStack>
     );
