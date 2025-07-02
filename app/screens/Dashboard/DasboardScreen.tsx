@@ -129,7 +129,7 @@ export const DashboardScreen: React.FC = () => {
               </HStack>
 
               {pendingTasks
-                ?.sort((a, b) => a.timestamp.toDate().getTime() - b.timestamp.toDate().getTime())
+                ?.sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
                 .slice(0, 3)
                 .map((task: Task, index: number) => (
                 <TaskCard 

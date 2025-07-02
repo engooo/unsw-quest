@@ -12,24 +12,23 @@ import { isToday, isTomorrow, format } from 'date-fns';
 import { Timestamp } from "firebase/firestore";
 
 
-const getDueDate = (dueDate: Date | Timestamp): string => {
-  const date = dueDate instanceof Timestamp ? dueDate.toDate() : dueDate;
+const getDueDate = (dueDate: Date): string => {
 
-  if (isToday(date)) {
-    return `Today at ${format(date, 'hh:mm a')}`;
+  if (isToday(dueDate)) {
+    return `Today, ${format(dueDate, 'hh:mma')}`;
   }
 
-  if (isTomorrow(date)) {
-    return `Tomorrow at ${format(date, 'hh:mm a')}`;
+  if (isTomorrow(dueDate)) {
+    return `Tomorrow, ${format(dueDate, 'hh:mma')}`;
   }
 
-  return `${format(date, 'dd/MM/yyyy')} at ${format(date, 'hh:mm a')}`;
+  return `${format(dueDate, 'dd/MM/yyyy')}, ${format(dueDate, 'hh:mma')}`;
 };
 
 export interface PendingTasksProps {
   title: string;
   tags: string[];
-  timeStamp: Timestamp;
+  timeStamp: Date;
   points: number | undefined;
 }
 

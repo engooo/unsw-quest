@@ -1,5 +1,5 @@
 import { auth, firestore } from "@/firebaseConfig";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc, Timestamp } from "firebase/firestore";
 import { uploadUserAvatar } from "@/services/storageService";
 import { Task } from "@/types/Task";
 
@@ -39,8 +39,15 @@ export const getCurrentUserSubscribedTasks = async (): Promise<Task[]> => {
   if (!userDoc.exists()) {
     return [];
   }
+  const data = userDoc.data();
+  const tasksRaw = data?.tasks ?? [];
 
-  return userDoc.data()?.tasks ?? [];
+  const tasks: Task[] = tasksRaw.map((task: any) => ({
+    ...task,
+    timestamp: task.timestamp instanceof Timestamp ? task.timestamp.toDate() : new Date(task.timestamp),
+  }));
+
+  return tasks;
 };
 
 /**
