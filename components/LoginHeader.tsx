@@ -17,7 +17,6 @@ export default function LoginHeader() {
           resizeMode="contain"
         />
       </Box>
-
       {/* Welcome Section  */}
       <VStack space="xs" className="items-center">
         <Heading size="xl" className="text-black text-center font-bold">
@@ -26,18 +25,14 @@ export default function LoginHeader() {
         <Text size="md" className="text-black font-semibold text-center">
           Your College Life —Levelled up!
         </Text>
-        <Text
-          size="xs"
-          className="text-gray-600 text-left leading-4"
-          style={{ marginBottom: -10, marginLeft: -10, marginRight: -15 }}
-        >
+        <Text size="xs" className="text-gray-600 text-left leading-4 -mb-2.5 -ml-2.5 -mr-3.5">
           Track your academic progress, complete College tasks, and explore campus to earn badges.
           Compete with friends and climb the leaderboard — all while staying on top of your events!
         </Text>
       </VStack>
 
       {/* Illustration */}
-      <Box className="items-center" style={{ zIndex: 1 }}>
+      <Box className="items-center z-10">
         <LoginCharacters className="w-30 h-25" />
       </Box>
     </>
