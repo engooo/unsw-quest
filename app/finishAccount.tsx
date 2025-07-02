@@ -1,5 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { View, TextInput, Text, TouchableOpacity, Alert, Image, KeyboardAvoidingView, TouchableWithoutFeedback, Platform, Keyboard } from 'react-native';
+import {
+  View,
+  TextInput,
+  Text,
+  TouchableOpacity,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  Platform,
+  Keyboard
+} from 'react-native';
 import { auth } from '@/firebaseConfig';
 import { useRouter } from 'expo-router';
 import { collegeList } from '@/constants/CollegeList';
@@ -18,8 +29,7 @@ import {
   SelectPortal,
   SelectTrigger
 } from '@/components/ui/select';
-import { ButtonText } from '@/components/ui/button';
-import LogOut from './(protected)/(tabs)/logout';
+import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
 
 const db = getFirestore();
 
@@ -174,15 +184,14 @@ const CreateAccountScreen = () => {
             {step === 3 && (
               <>
                 <View className="items-center mb-3">
-                  <Image
-                    source={avatarUrl ? { uri: avatarUrl } : require('@/assets/images/no_profile.png')}
-                    style={{
-                      width: 160,
-                      height: 160,
-                      borderRadius: '50%',
-                    }} // TODO: get working with nativewind classnames
-                    resizeMode="cover"
-                  />
+                  <Avatar size="2xl">
+                    <AvatarFallbackText>{username}</AvatarFallbackText>
+                    <AvatarImage
+                      source={{
+                        uri: avatarUrl,
+                      }}
+                    />
+                  </Avatar>
                 </View>
                 <Text className="text-base">Optionally, upload a profile picture</Text>
                 <UploadAvatarButton setAvatarUrl={setAvatarUrl} />
