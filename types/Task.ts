@@ -19,7 +19,7 @@ export interface Task {
 
 export const exampleTask: Task = {
   title: "Example Task",
-  description: "Descripyion of example task",
+  description: "Description of example task",
   timestamp: new Date,
   complete: false,
   creator: exampleUser.id,
