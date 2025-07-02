@@ -11,7 +11,7 @@ export default function ResourcesScreen() {
 
   const filters = ['All', 'Study Help', 'Wellbeing Support', 'Career Advice'];
 
-  const sampleResources: ResourceCardProps[] = [
+  const resourcesList: ResourceCardProps[] = [
     {
       title: 'The Nucleus: Student Hub',
       description: 'Our central student service. Student Hub is here as your first go-to point for anything you need throughout your student journey. This includes enrolments, graduation, official document requests and much other student admin requests. They\'ll also direct you to the right place if you\'re not sure where to go about an enquiry.',
@@ -23,14 +23,14 @@ export default function ResourcesScreen() {
       title: 'Campus Security',
       description: 'Here for the campus community. To keep our campus and community safe, the Campus Protective Services are available 24/7 to assist with safety escorts, reporting crimes, lost property or emergencies on campus. Plus, download SafeZone app for safety alerts.',
       link: 'https://www.estate.unsw.edu.au/protective-services/your-safety',
-      phone: '',
+      phone: '02 9385 6000',
       category: ResourceCategory.Wellbeing
     },
     {
       title: 'Feelings and Mental Health',
       description: 'Need some help navigating your thoughts? Psychology and Wellness is here to connect you to the care you need. Get free one-on-one or group counselling or attend wellness workshops.',
       link: 'https://www.student.unsw.edu.au/mhc',
-      phone: '',
+      phone: '02 9385 5418',
       category: ResourceCategory.Wellbeing
     },
     {
@@ -38,6 +38,13 @@ export default function ResourcesScreen() {
       description: 'Speak to a GP. The Health Service is here to help you as your first point of contact for your health and wellbeing concerns. They provide non-judgemental, quality health services for our students, staff and visitors.',
       link: 'https://www.student.unsw.edu.au/hsu',
       phone: '',
+      category: ResourceCategory.Wellbeing
+    },
+    {
+      title: 'Accommodation',
+      description: 'Need help with housing and accommodation? Our accommodation services can assist you with finding suitable housing options, resolving accommodation issues, and providing support for your living arrangements.',
+      link: 'https://www.student.unsw.edu.au/accommodation',
+      phone: '02 9385 4346',
       category: ResourceCategory.Wellbeing
     },
     {
@@ -112,7 +119,7 @@ export default function ResourcesScreen() {
     },
   ];
 
-  const filteredResources = sampleResources.filter(resource => {
+  const filteredResources = resourcesList.filter(resource => {
     const matchesFilter = activeFilter === 'All' || 
       (activeFilter === 'Study Help' && resource.category === ResourceCategory.Study) ||
       (activeFilter === 'Wellbeing Support' && resource.category === ResourceCategory.Wellbeing) ||
