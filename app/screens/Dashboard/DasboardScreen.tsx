@@ -128,18 +128,22 @@ export const DashboardScreen: React.FC = () => {
                 </Pressable>
               </HStack>
 
-              {pendingTasks
-                ?.sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
-                .slice(0, 3)
-                .map((task: Task, index: number) => (
-                <TaskCard 
-                  key={index} 
-                  title={task.title}
-                  points={task.points}
-                  tags={task.tags}
-                  timeStamp={task.timestamp}
-                />
-              ))}
+              {pendingTasks && pendingTasks.length > 0 ? (
+                pendingTasks
+                  .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
+                  .slice(0, 3)
+                  .map((task: Task, index: number) => (
+                    <TaskCard 
+                      key={index} 
+                      title={task.title}
+                      points={task.points}
+                      tags={task.tags}
+                      timeStamp={task.timestamp}
+                    />
+                  ))
+              ) : (
+                <Text size='md' className="text-center text-gray-500 mt-4">No pending tasks</Text>
+              )}
               
             </VStack>
 
