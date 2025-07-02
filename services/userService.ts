@@ -6,10 +6,10 @@ import { Task } from "@/types/Task";
 /**
  * Retrieves the current user's subscribed events from Firestore.
  * 
- * @returns {Promise<Task[]>} A promise that resolves to an array of event IDs the user is subscribed to.
+ * @returns {Promise<string[]>} A promise that resolves to an array of event IDs the user is subscribed to.
  * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
  */
-export const getCurrentUserSubscribedEvents = async (): Promise<Task[]> => {
+export const getCurrentUserSubscribedEvents = async (): Promise<string[]> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("Could not retrieve current user. User is not authenticated.");
@@ -26,10 +26,10 @@ export const getCurrentUserSubscribedEvents = async (): Promise<Task[]> => {
 /**
  * Retrieves the current user's subscribed tasks from Firestore.
  * 
- * @returns {Promise<string[]>} A promise that resolves to an array of task IDs the user is subscribed to.
+ * @returns {Promise<Task[]>} A promise that resolves to an array of task IDs the user is subscribed to.
  * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
  */
-export const getCurrentUserSubscribedTasks = async (): Promise<string[]> => {
+export const getCurrentUserSubscribedTasks = async (): Promise<Task[]> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("Could not retrieve current user. User is not authenticated.");
