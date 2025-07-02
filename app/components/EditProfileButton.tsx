@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Text } from "@/components/ui/text";
-import { CloseIcon, Icon } from "@/components/ui/icon"
+import { CloseIcon, Icon , ChevronDownIcon } from "@/components/ui/icon"
 import { SquarePen} from "lucide-react-native";
 import { Heading } from "@/components/ui/heading"
 import { VStack } from "@/components/ui/vstack"
-import { ChevronDownIcon } from "@/components/ui/icon";
 import { Button, ButtonText, ButtonIcon } from "@/components/ui/button";
 import { Input, InputField } from "@/components/ui/input";
 import {

@@ -2,23 +2,18 @@ import React, { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
-import { Pressable } from "@/components/ui/pressable";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { Icon } from "@/components/ui/icon";
 import { UserIcon } from "lucide-react-native";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
-import { ExternalLinkIcon } from "@/components/ui/icon";
 import { Reward } from "@/types/Reward";
 import RewardCard from "@/app/components/RewardCard";
 import EditProfileButton from "@/app/components/EditProfileButton";
 import { Ionicons } from "@expo/vector-icons";
 import {
   Avatar,
-  AvatarBadge,
-  AvatarFallbackText,
   AvatarImage,
 } from "@/components/ui/avatar";
 import PersonalInformationDetail from "@/app/components/PeronalInformationDetail";
@@ -91,7 +86,6 @@ export const AccountScreen: React.FC = () => {
                   <Icon as={UserIcon} size="lg" className="black"/>
                 <Text className="text-xl text-typography-900 font-extrabold dark:text-gray-100">Personal Information</Text>
                 </HStack>
-                {/* Edit Button */}
                 <EditProfileButton/>
               </HStack>
 
@@ -123,7 +117,6 @@ export const AccountScreen: React.FC = () => {
               </HStack>
             </VStack>
             
-            {/* Logout Button */}
             <LogoutButton/>
 
           </VStack>

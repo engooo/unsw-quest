@@ -2,7 +2,7 @@
 
 import { College, exampleCollege } from "./College";
 import { exampleId, Id } from "./Id";
-import { exampleReward, Reward } from "./Reward";
+import {  Reward } from "./Reward";
 
 export interface User {
   id: Id;
