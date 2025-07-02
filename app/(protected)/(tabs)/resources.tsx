@@ -13,6 +13,41 @@ export default function ResourcesScreen() {
 
   const sampleResources: ResourceCardProps[] = [
     exampleResourceCard,
+    {
+      title: 'Mental Health Support',
+      description: '24/7 mental health support hotline and after-hours SMS service for students in need of immediate assistance.',
+      link: '',
+      phone: '0293855418',
+      category: ResourceCategory.Wellbeing
+    },
+    {
+      title: 'Student Accommodation',
+      description: 'Support and assistance with student accommodation matters. Available 8AM-6PM weekdays.',
+      link: '',
+      phone: '0293854346',
+      category: ResourceCategory.Wellbeing
+    },
+    {
+      title: 'UNSW Security Services',
+      description: 'Campus security services including general inquiries, emergency response, night shuttle service (10:15pm-11:30pm), and safety escorts on request.',
+      link: '',
+      phone: '0293856000',
+      category: ResourceCategory.Wellbeing
+    },
+    {
+      title: 'UNSW Emergency Security',
+      description: '24/7 emergency security hotline for urgent campus security matters. Available around the clock for immediate response.',
+      link: '',
+      phone: '0293856666',
+      category: ResourceCategory.Wellbeing
+    },
+    {
+      title: 'Life-Threatening Emergency',
+      description: 'For life-threatening emergencies: DIAL 000 FIRST, then contact UNSW Security. This is for immediate medical, fire, or police emergencies.',
+      link: '',
+      phone: '000',
+      category: ResourceCategory.Wellbeing
+    },
   ];
 
   const filteredResources = sampleResources.filter(resource => {
