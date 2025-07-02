@@ -10,13 +10,11 @@ import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Ionicons } from "@expo/vector-icons";
-import { Icon } from "@/components/ui/icon";
 import { 
   getCurrentUserQuestPoints, 
   getCurrentUserSubscribedEvents, 
   getCurrentUserSubscribedTasks 
 } from "@/services/userService";
-import { ArrowRight } from "lucide-react-native";
 import { TaskCard } from "@/app/screens/Dashboard/PendingTasksProps";
 import { Task } from "@/types/Task";
 

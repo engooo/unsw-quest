@@ -1,6 +1,5 @@
 // Task template for UNSW Quest
 
-import { Timestamp } from "firebase/firestore";
 import { Id } from "./Id"
 import { Reward } from "./Reward";
 import { exampleTag, Tag } from "./Tag";

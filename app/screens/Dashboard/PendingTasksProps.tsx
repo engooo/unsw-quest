@@ -1,29 +1,10 @@
-import React, { useState } from "react";
-import { Linking} from "react-native";
+import React from "react";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Button, ButtonText } from "@/components/ui/button";
-import { Task } from "@/types/Task";
-import { exampleUser } from "@/types/User";
-import { exampleTag } from "@/types/Tag";
-import { isToday, isTomorrow, format } from 'date-fns';
-import { Timestamp } from "firebase/firestore";
-
-
-const getDueDate = (dueDate: Date): string => {
-
-  if (isToday(dueDate)) {
-    return `Today, ${format(dueDate, 'hh:mma')}`;
-  }
-
-  if (isTomorrow(dueDate)) {
-    return `Tomorrow, ${format(dueDate, 'hh:mma')}`;
-  }
-
-  return `${format(dueDate, 'dd/MM/yyyy')}, ${format(dueDate, 'hh:mma')}`;
-};
+import { getDueDate } from "@/app/components/FormatDueDate";
 
 export interface PendingTasksProps {
   title: string;
