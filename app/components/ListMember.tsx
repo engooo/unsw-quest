@@ -35,7 +35,6 @@ const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, type }) => 
   if (!name) return null;
 
   const determineLabel = (type: ListMemberType) => {
-    console.log("hello")
     switch (type) {
       case ListMemberType.ADD:
         return <Text size="sm">Select</Text>;

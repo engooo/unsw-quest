@@ -12,7 +12,11 @@ export interface Task {
   badges?: string[];
   points?: number;
   complete?: boolean;
+  shared?: boolean;
+  participants?: string[];
+  ownerId?: string;
 }
+
 export const exampleTask: Task = {
   id: "example-task-1",
   title: "Example Task",
