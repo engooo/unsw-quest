@@ -1,30 +1,31 @@
 // User template for UNSW Quest
 
+import { Task } from "react-native";
+import { Badge, exampleBadge } from "./Badge";
 import { College, exampleCollege } from "./College";
-import { exampleReward, Reward } from "./Reward";
-import { exampleTaskId, TaskId } from "./TaskId";
-import { EventId, exampleEventId } from "./EventId";
+import { SubscribedQuestChallenge } from "./QuestChallenge";
+import { Timestamp } from "firebase/firestore";
+import { exampleTask } from "./Task";
 
 export interface User {
   name: string;
   email: string;
   avatar?: string;
   college: College;
-  rewards: Reward[];
+  badges: Badge[];
   points: number;
-  join_date: Date;
-  tasks: TaskId[];
-  events: EventId[];
+  tasks?: Task[]; // this should be a subcollection of user tasks
+  questChallenges?: SubscribedQuestChallenge[]; // this should be a subcollection of user quest challenges
+  join_date: Timestamp;
   avatarUrl?:  string
 }
 
-export const exampleUser: User = {
-  name: 'johndoe0',
-  email: 'john.doe@example.com',
-  college: exampleCollege,
-  rewards: [exampleReward],
-  points: 1000,
-  join_date: new Date(),
-  tasks: [exampleTaskId],
-  events: [exampleEventId],
-};
+// export const exampleUser: User = {
+//   name: 'johndoe0',
+//   email: 'john.doe@example.com',
+//   college: exampleCollege,
+//   badges: [exampleBadge],
+//   points: 1000,
+//   join_date: Timestamp.fromDate(new Date()),
+//   tasks: [exampleTask]
+// };
