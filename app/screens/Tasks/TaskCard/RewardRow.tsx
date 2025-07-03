@@ -20,7 +20,7 @@ const RewardRow: React.FC<{ badges?: string[]; points?: number }> = ({
         </Box>
       ))}
       {points ? (
-        <HStack className="items-center gap-x-1">
+        <HStack key="points" className="items-center gap-x-1">
           <Ionicons name="star" size={12} color="#f59e0b" />
           <Text className="text-[11px] font-medium">{points} QP</Text>
         </HStack>

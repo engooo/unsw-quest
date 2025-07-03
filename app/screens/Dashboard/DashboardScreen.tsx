@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react";
-import StatCard from "./StatCard";
-import EventTile from "./EventTile";
-import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
-import { ScrollView, Pressable } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
 import { Box } from "@/components/ui/box";
+import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Ionicons } from "@expo/vector-icons";
-import { 
-  getCurrentUserQuestPoints, 
-  getCurrentUserSubscribedEvents, 
-  getCurrentUserAllTasks 
+import {
+  getCurrentUserAllTasks,
+  getCurrentUserQuestPoints,
+  getCurrentUserSubscribedEvents
 } from "@/services/userService";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { Pressable, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import EventTile from "./EventTile";
+import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
+import StatCard from "./StatCard";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
@@ -23,20 +23,22 @@ export const DashboardScreen: React.FC = () => {
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const events = (await getCurrentUserSubscribedEvents()).length;
-        setUpcomingEventsCount(events);
-        const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
-        setPendingTasksCount(tasks.length);
-        const points = await getCurrentUserQuestPoints();
-        setQuestPoints(points);
-      } catch (error) {
-        console.error("Error fetching dashboard data:", error);
-      }
-    })();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        try {
+          const events = (await getCurrentUserSubscribedEvents()).length;
+          setUpcomingEventsCount(events);
+          const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
+          setPendingTasksCount(tasks.length);
+          const points = await getCurrentUserQuestPoints();
+          setQuestPoints(points);
+        } catch (error) {
+          console.error("Error fetching dashboard data:", error);
+        }
+      })();
+    }, [])
+  );
 
   const quickAccessData: QuickAccessItem[] = [
     {
