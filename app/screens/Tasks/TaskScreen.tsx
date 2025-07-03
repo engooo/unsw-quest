@@ -1,15 +1,16 @@
 import { Box } from '@/components/ui/box';
 import { Button, ButtonText } from '@/components/ui/button';
+import { Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel } from '@/components/ui/checkbox';
 import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
-import { AddIcon, Icon } from '@/components/ui/icon';
+import { AddIcon, CheckIcon, Icon } from '@/components/ui/icon';
 import { Input, InputField } from '@/components/ui/input';
 import { Modal, ModalBackdrop, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader } from '@/components/ui/modal';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { getAllQuestChallenges } from '@/services/questChallengeService';
-import { addTaskForCurrentUser, getCurrentUserAllTasks, getCurrentUserSubscribedQuestChallenges } from '@/services/userService';
+import { addTaskForCurrentUser, getCurrentUserAllTasks, getCurrentUserSubscribedQuestChallenges, getUserId } from '@/services/userService';
 import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
 import { Task } from '@/types/Task';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -17,11 +18,13 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from 'expo-router';
 import { Timestamp } from 'firebase/firestore';
 import React, { useCallback, useState } from 'react';
-import { ScrollView, Platform } from 'react-native';
+import { Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CompletedTasksList } from './CompletedTasksList';
 import { QuestChallengesList } from './QuestChallenges';
 import { UpcomingTasksList } from './UpcomingTasksList';
+import { TaskState } from 'firebase/storage';
+import { addSharedTask } from '@/services/sharedTaskService';
 
 const TaskScreen = () => {
   const [activeTab, setActiveTab] = useState('Upcoming');
@@ -30,12 +33,14 @@ const TaskScreen = () => {
   const [allQuestChallenges, setAllQuestChallenges] = useState<Task[]>([]);
   const [showModal, setShowModal] = useState(false);
 
+  // Form state
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [points, setPoints] = useState('');
   const [tags, setTags] = useState('');
   const [dueDate, setDueDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [isShared, setIsShared] = useState(false);
 
   const fetchTasks = useCallback(() => {
     getCurrentUserAllTasks().then(setAllTasks);
@@ -61,14 +66,22 @@ const TaskScreen = () => {
       alert('Please fill name and description fields.');
       return;
     }
-    const newIndividualTask = {
+    const newIndividualTask: Omit<Task, "id"> = {
       title,
       description,
       points: parseInt(points, 10),
       tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
       dueDate: Timestamp.fromDate(dueDate),
+      shared: isShared,
     };
-    await addTaskForCurrentUser(newIndividualTask);
+    if (newIndividualTask.shared) {
+      const userId = await getUserId();
+      newIndividualTask.participants = [userId];
+      await addSharedTask(newIndividualTask);
+    } else {
+      await addTaskForCurrentUser(newIndividualTask);
+
+    }
 
     setShowModal(false);
 
@@ -77,6 +90,7 @@ const TaskScreen = () => {
     setPoints('');
     setTags('');
     setDueDate(new Date());
+    setIsShared(false);
     fetchTasks();
   };
 
@@ -127,6 +141,12 @@ const TaskScreen = () => {
                   <Input>
                     <InputField placeholder="Tags (comma-separated)" value={tags} onChangeText={setTags} />
                   </Input>
+                  <Checkbox size="md" isInvalid={false} isDisabled={false} value="isShared" aria-label="Share task" isChecked={isShared} onChange={setIsShared}>
+                    <CheckboxIndicator>
+                      <CheckboxIcon as={CheckIcon} />
+                    </CheckboxIndicator>
+                    <CheckboxLabel>Share with Friends</CheckboxLabel>
+                  </Checkbox>
                   <Pressable onPress={() => setShowDatePicker(true)}>
                     <Input pointerEvents="none" isReadOnly>
                       <InputField value={dueDate.toLocaleString()} editable={false} />
