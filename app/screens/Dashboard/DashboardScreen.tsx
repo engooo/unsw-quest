@@ -1,48 +1,49 @@
-import React, { useEffect, useState } from "react";
-import StatCard from "./StatCard";
-import EventTile from "./EventTile";
-import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
-import { ScrollView, Pressable } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
 import { Box } from "@/components/ui/box";
+import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Ionicons } from "@expo/vector-icons";
-import { 
-  getCurrentUserQuestPoints, 
-  getCurrentUserSubscribedEvents, 
-  getCurrentUserSubscribedTasks 
+import {
+  getCurrentUserAllTasks,
+  getCurrentUserQuestPoints,
+  getCurrentUserSubscribedEvents
 } from "@/services/userService";
-import { TaskCard } from "@/app/screens/Dashboard/PendingTasksProps";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
+import { Pressable, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import EventTile from "./EventTile";
+import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
+import StatCard from "./StatCard";
 import { Task } from "@/types/Task";
+import TaskCard from "./PendingTasksProps";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
-  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
+  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(3);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
   const [pendingTasks, setPendingTasks] = useState<Task[]>();
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const events = (await getCurrentUserSubscribedEvents()).length;
-        setUpcomingEventsCount(events);
-        const tasksCount = (await getCurrentUserSubscribedTasks())
-                            .filter((task: Task) => task.complete === false).length;
-        setPendingTasksCount(tasksCount);
-        const tasks = (await getCurrentUserSubscribedTasks());
-        setPendingTasks(tasks);
-        const points = await getCurrentUserQuestPoints();
-        setQuestPoints(points);
-      } catch (error) {
-        console.error("Error fetching dashboard data:", error);
-      }
-    })();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        try {
+          // const events = (await getCurrentUserSubscribedEvents()).length;
+          // setUpcomingEventsCount(events);
+          
+          const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
+          setPendingTasksCount(tasks.length);
+          setPendingTasks(tasks);
+          const points = await getCurrentUserQuestPoints();
+          setQuestPoints(points);
+        } catch (error) {
+          console.error("Error fetching dashboard data:", error);
+        }
+      })();
+    }, [])
+  );
 
   const quickAccessData: QuickAccessItem[] = [
     {
@@ -136,21 +137,19 @@ export const DashboardScreen: React.FC = () => {
                 <Pressable
                   onPress={() => router.push("tasks")}
                 >
-                  <Text size="md">View All →</Text>
+                  <Text className="text-sm text-gray-400 font-medium">View All →</Text>
                 </Pressable>
               </HStack>
 
               {pendingTasks && pendingTasks.length > 0 ? (
                 pendingTasks
-                  .filter((task: Task) => task.complete === false)
-                  .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
                   .slice(0, 3)
                   .map((task: Task, index: number) => (
                     <TaskCard 
                       key={index} 
                       title={task.title}
+                      dueDate={task.dueDate}
                       points={task.points}
-                      timeStamp={task.timestamp}
                     />
                   ))
               ) : (

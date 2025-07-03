@@ -63,6 +63,12 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <Ionicons name="person-outline" size={28} color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="resources"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }

@@ -8,7 +8,6 @@ import { Icon } from "@/components/ui/icon";
 import { UserIcon } from "lucide-react-native";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
-import { Reward } from "@/types/Reward";
 import RewardCard from "@/app/components/RewardCard";
 import EditProfileButton from "@/app/components/EditProfileButton";
 import { Ionicons } from "@expo/vector-icons";
@@ -21,6 +20,7 @@ import { auth, firestore } from "@/firebaseConfig";
 import { doc, onSnapshot } from "firebase/firestore";
 import { format } from "date-fns";
 import LogoutButton from "@/app/components/LogoutButton";
+import { Badge } from "@/types/Badge";
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -29,7 +29,7 @@ export const AccountScreen: React.FC = () => {
   const [college, setCollege] = useState('');
   const [joinDate, setJoinDate] = useState('');
   const [points, setPoints] = useState('');
-  const [rewards, setRewards] = useState<Reward[]>([]);
+  const [badges, setBadges] = useState<Badge[]>([]);
 
   useEffect(() => {
     const user = auth.currentUser;
@@ -49,7 +49,7 @@ export const AccountScreen: React.FC = () => {
           : ''
         );
         setPoints(data.points ?? 0);
-        setRewards(data.rewards ?? []);
+        setBadges(data.badges ?? []);
       }
     });
     return () => unsubscribe();
@@ -103,15 +103,14 @@ export const AccountScreen: React.FC = () => {
               <Text className="text-lg font-semibold dark:text-gray-100">Quest Points</Text>
               <HStack space="md" className="items-center">
                 <Text size="6xl" className="">{points}</Text>
-                <Text size="2xl" className="">XP</Text>
               </HStack>
 
               {/* Quest Rewards */}
-              <Text className="text-lg font-semibold dark:text-gray-100">Quest Rewards</Text>
+              <Text className="text-lg font-semibold dark:text-gray-100">Quest Badges</Text>
               <HStack className="flex-wrap justify-center" style={{ rowGap: 16, columnGap: 16 }}>
-                {rewards.map((reward: Reward, index: number) => (
+                {badges.map((badge: Badge, index: number) => (
                   <Box key={index} style={{ width: "45%" }}>
-                    <RewardCard key={index} icon={reward.icon} value={reward.value} />
+                    <RewardCard key={index} icon={<Ionicons name={"shield"} size={24} color={'gold'} />} name={badge} />
                   </Box>
                 ))}
               </HStack>

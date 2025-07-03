@@ -3,17 +3,19 @@ import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
-import { getDueDate } from "@/app/components/FormatDueDate";
+
+import { Timestamp } from "firebase/firestore";
+import getDueDate from "@/app/components/FormatDueDate";
 
 export interface PendingTasksProps {
   title: string;
-  timeStamp: Date;
+  dueDate: Timestamp;
   points: number | undefined;
 }
 
-export const TaskCard: React.FC<PendingTasksProps> = ({
+const TaskCard: React.FC<PendingTasksProps> = ({
   title,
-  timeStamp,
+  dueDate,
   points
 }) => {
   
@@ -29,13 +31,15 @@ export const TaskCard: React.FC<PendingTasksProps> = ({
         <Text 
           size="sm"
           className={`${
-            timeStamp.getTime() < Date.now() ? "text-red-500" : ""
+            dueDate.toDate().getTime() < Date.now() ? "text-red-500" : ""
           }`}
         >
-          {getDueDate(timeStamp)}
+          {getDueDate(dueDate.toDate())}
         </Text>
 
       </VStack>
     </Box>
   );
 }
+
+export default TaskCard;

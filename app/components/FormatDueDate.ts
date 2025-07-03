@@ -5,7 +5,7 @@ import { isYesterday, isToday, isTomorrow, format } from 'date-fns';
 //  today XX:XX AM/PM if due today
 //  tomorrow XX:XX AM/PM if due tomorrow
 //  dd/MM/yyyy XX:XX AM/PM otherwise
-export const getDueDate = (dueDate: Date): string => {
+const getDueDate = (dueDate: Date): string => {
   if (isYesterday(dueDate)) {
     return `Yesterday • ${format(dueDate, 'hh:mma')}`;
   }
@@ -20,3 +20,5 @@ export const getDueDate = (dueDate: Date): string => {
 
   return `${format(dueDate, 'dd/MM/yyyy')} • ${format(dueDate, 'hh:mma')}`;
 };
+
+export default getDueDate;

@@ -1,0 +1,45 @@
+import { VStack } from "@/components/ui/vstack";
+import QuestTaskCard from "./TaskCard/QuestTaskCard";
+import { Task } from "@/types/Task";
+import { Text } from "@/components/ui/text";
+import { subscribUserToQuestChallenge } from "@/services/userService";
+import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
+
+interface QuestChallengesListProps {
+  allQuests: Task[];
+  subscribedQuestChallenges: SubscribedQuestChallenge[];
+  onRefresh: () => void;
+}
+
+export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({ allQuests, subscribedQuestChallenges, onRefresh }) => {
+  if (allQuests.length === 0) {
+    return <Text>No quest challenges available.</Text>;
+  }
+
+  return (
+    <VStack className="gap-4">
+      {allQuests.map((challenge) => (
+        <QuestTaskCard
+          key={challenge.id}
+          {...challenge}
+          badges={challenge.badges ?? []}
+          active={!subscribedQuestChallenges.some(
+          (sc) => sc.id === challenge.id
+          )}
+          taskButton={
+            <Text className="bg-black rounded-full text-white font-semibold py-2 px-5">
+              {!subscribedQuestChallenges.some(
+              (sc) => sc.id === challenge.id
+              ) ? <>Accept</> : <>Accepted</>
+              }
+            </Text>
+            }
+          onComplete={async () => {
+            await subscribUserToQuestChallenge(challenge.id);
+            onRefresh();
+          }}
+        />
+      ))}
+    </VStack>
+  );
+};
