@@ -18,6 +18,7 @@ export interface User {
   questChallenges?: SubscribedQuestChallenge[]; // this should be a subcollection of user quest challenges
   join_date: Timestamp;
   avatarUrl?:  string
+  events?: string[];
 }
 
 // export const exampleUser: User = {

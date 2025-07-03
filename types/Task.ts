@@ -2,7 +2,6 @@
 
 import { Timestamp } from "firebase/firestore";
 import { Tag } from "./Tag";
-import { Badge } from "./Badge";
 
 export interface Task {
   id: string;
@@ -10,11 +9,10 @@ export interface Task {
   description: string;
   dueDate: Timestamp;
   tags: Tag[];
-  badges?: Badge[];
+  badges?: string[];
   points?: number;
   complete?: boolean;
 }
-
 export const exampleTask: Task = {
   id: "example-task-1",
   title: "Example Task",
@@ -22,4 +20,4 @@ export const exampleTask: Task = {
   dueDate: Timestamp.fromDate(new Date("2023-12-31")),
   complete: false,
   tags: ["Quest Challenge", "O-Week"]
-}; 
+};

@@ -5,7 +5,6 @@ import {
   Text,
   TouchableOpacity,
   Alert,
-  Image,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Platform,
@@ -18,7 +17,7 @@ import { User } from '@/types/User';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HStack } from '@/components/ui/hstack';
 import { UploadAvatarButton } from '@/components/UploadAvatarButton';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, Timestamp } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 
 import {
@@ -62,8 +61,8 @@ const CreateAccountScreen = () => {
 
   const validateStep = () => {
     return (
-      (step == 1 && !usernameError) ||
-      (step == 2 && !collegeError)
+      (step === 1 && !usernameError) ||
+      (step === 2 && !collegeError)
     )
   }
 
@@ -90,9 +89,9 @@ const CreateAccountScreen = () => {
         name: username,
         email: email,
         college: college,
-        rewards: [],
+        badges: [],
         points: 0,
-        join_date: new Date(),
+        join_date: Timestamp.fromDate(new Date()),
         tasks: [],
         events: [],
       }
@@ -136,7 +135,7 @@ const CreateAccountScreen = () => {
               </TouchableOpacity>
             </View>
             <Text className="text-4xl font-semibold mb-5">Welcome to Quest!</Text>
-            <Text className="text-lg font-semibold mb-10">Let's finish making your account</Text>
+            <Text className="text-lg font-semibold mb-10">Let&apos;s finish making your account</Text>
             {step === 1 && (
               <>
                 <Text className="text-base">Please choose a display name</Text>
