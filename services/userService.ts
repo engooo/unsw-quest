@@ -291,10 +291,11 @@ export const setCurrentUserAvatarUrl = async (url: string): Promise<void> => {
  * Updates the current user's avatar by uploading a new image and setting the avatar URL.
  * 
  * @param {Blob} blob - The Blob object representing the new avatar image.
- * @returns {Promise<void>} A promise that resolves when the avatar is updated.
+ * @returns {Promise<string>} A promise that resolves when the avatar is updated.
  * @throws {Error} If there is an error uploading the avatar or setting the URL.
  */
 export const updateUserAvatar = async (blob: Blob) => {
   const path = await uploadUserAvatar(blob);
   await setCurrentUserAvatarUrl(path);
+  return path
 }

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import StatCard from "./StatCard";
+import EventTile from "./EventTile";
 import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
-import { Pressable, ScrollView } from "react-native";
+import { ScrollView, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -114,10 +115,22 @@ export const DashboardScreen: React.FC = () => {
                 ))}
               </HStack>
             </VStack>
+
+            {/* Upcoming Events */}
+            <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
+              <HStack className="justify-between items-center">
+                <Text className="text-lg font-semibold dark:text-gray-100">Upcoming Events</Text>
+                <Pressable onPress={() => router.push("events")}>
+                  <Text className="text-sm text-gray-400 font-medium">View All →</Text>
+                </Pressable>
+              </HStack>
+              <EventTile title="Welcome BBQ" time="Thu, 18 July • 5:00 PM" />
+              <EventTile title="Trivia Night" time="Fri, 19 July • 7:30 PM" />
+              <EventTile title="Beach Day Outing" time="Sat, 20 July • 10:00 AM" />
+            </VStack>
             
             {/* Pending Tasks */}
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
-
               <HStack space="sm" className="justify-between">
                 <Text className="text-lg font-semibold dark:text-gray-100">Pending Tasks</Text>
                 <Pressable
@@ -137,14 +150,12 @@ export const DashboardScreen: React.FC = () => {
                       key={index} 
                       title={task.title}
                       points={task.points}
-                      tags={task.tags}
                       timeStamp={task.timestamp}
                     />
                   ))
               ) : (
                 <Text size='md' className="text-center text-gray-500 mt-4">No pending tasks</Text>
               )}
-              
             </VStack>
 
           </VStack>

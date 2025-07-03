@@ -44,7 +44,7 @@ export const AccountScreen: React.FC = () => {
         setEmail(data.email ?? '');
         setCollege(data.college ?? '');
         setJoinDate(
-          data.join_date.toDate() instanceof Date
+          data.join_date?.toDate() instanceof Date
           ? format(data.join_date.toDate(), 'dd/MM/yyyy')
           : ''
         );

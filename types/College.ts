@@ -1,10 +1,5 @@
 // College template for UNSW Quest
 
-export interface College {
-  name: string;
-  // icon: TODO
-}
+export type College = string;
 
-export const exampleCollege: College = {
-  name: "example_college"
-}
+export const exampleCollege: College = "exampleCollege"
