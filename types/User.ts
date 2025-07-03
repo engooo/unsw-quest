@@ -1,24 +1,30 @@
 // User template for UNSW Quest
 
 import { College, exampleCollege } from "./College";
-import { exampleId, Id } from "./Id";
 import { exampleReward, Reward } from "./Reward";
+import { exampleTaskId, TaskId } from "./TaskId";
+import { EventId, exampleEventId } from "./EventId";
 
 export interface User {
-  id: Id;
   name: string;
   email: string;
+  avatar?: string;
   college: College;
   rewards: Reward[];
   points: number;
-  // icon: TODO
+  join_date: Date;
+  tasks: TaskId[];
+  events: EventId[];
+  avatarUrl?:  string
 }
 
 export const exampleUser: User = {
-  id: exampleId,
   name: 'johndoe0',
   email: 'john.doe@example.com',
   college: exampleCollege,
   rewards: [exampleReward],
-  points: 1000
+  points: 1000,
+  join_date: new Date(),
+  tasks: [exampleTaskId],
+  events: [exampleEventId],
 };

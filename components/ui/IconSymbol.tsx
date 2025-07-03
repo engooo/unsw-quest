@@ -20,6 +20,7 @@ const MAPPING = {
   'chevron.right': 'chevron-right',
   'book.closed': 'menu-book',
   'magnifyingglass': 'search',
+  'a': 'account-circle',
 } as IconMapping;
 
 /**
