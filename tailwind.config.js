@@ -11,7 +11,11 @@ module.exports = {
         /(bg|border|text|stroke|fill)-(primary|secondary|tertiary|error|success|warning|info|typography|outline|background|indicator)-(0|50|100|200|300|400|500|600|700|800|900|950|white|gray|black|error|warning|muted|success|info|light|dark|primary)/,
     },
     "bg-yellow-300",
-    "bg-yellow-200"
+    "bg-yellow-200",
+    {
+      pattern:
+        /(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)/,
+    },
   ],
   theme: {
     extend: {
