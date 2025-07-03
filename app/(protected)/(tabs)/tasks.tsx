@@ -1,9 +1,7 @@
-import { View, Text } from 'react-native';
+import TaskScreen from '@/app/screens/Tasks/TaskScreen';
 
 const TasksTab = () => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Tasks Page</Text>
-  </View>
+  <TaskScreen />
 );
 
 export default TasksTab;

@@ -4,7 +4,7 @@
 export enum ResourceCategory {
   Study = 'study',
   Wellbeing = 'wellbeing',
-  // TODO: ADD MORE RESOURCE CATEGORIES
+  Career = 'career',
 }
 
 export interface ResourceCardProps {
@@ -31,6 +31,8 @@ export const selectResourceCategory = (category: ResourceCategory) => {
       return 'bg-blue-100';
     case ResourceCategory.Wellbeing:
       return 'bg-green-100';
+    case ResourceCategory.Career:
+      return 'bg-purple-100';
     default:
       return 'bg-white';
   }
