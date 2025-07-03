@@ -20,13 +20,15 @@ import { VStack } from '@/components/ui/vstack';
 import { searchUsersByName } from '@/services/userService';
 import React, { useEffect, useState } from 'react';
 import { Pressable, TextInput } from 'react-native';
-import ListMember from './ListMember';
+import ListMember, { ListMemberType } from './ListMember';
+import { auth } from '@/firebaseConfig';
 
 const fetchInitialSharedUsers = async (): Promise<string[]> => {
   // For now, return a static list of user IDs
   return [
     '7DdHlgjIx7WMZ2sAfWVWpskPIUB3',
     'ERQ4VOvTqrYF0rUE8RinOosKAs93',
+    'FNQej81nbaSH75UCzOFLMlzHVbO2',
   ]
 };
 
@@ -94,6 +96,12 @@ const ShareTaskButton: React.FC = () => {
     return () => clearTimeout(timeoutId);
   }, [searchQuery, tempMembers]);
 
+  const isCurrentUser = (userId: string) => {
+    console.log(userId, auth.currentUser?.uid);
+    return auth.currentUser?.uid === userId;
+  }
+
+
   return (
     <>
       <Button onPress={() => setShowModal(true)}>
@@ -128,7 +136,7 @@ const ShareTaskButton: React.FC = () => {
                 <VStack className="max-h-32 overflow-y-auto">
                   {searchResults.map(id => (
                     <Pressable key={id} onPress={() => handleAddMember(id)}>
-                      <ListMember suggested={true} memberId={id} onRemove={() => { }} />
+                      <ListMember type={ListMemberType.ADD} memberId={id} onRemove={() => { }} />
                     </Pressable>
                   ))}
                 </VStack>
@@ -138,7 +146,12 @@ const ShareTaskButton: React.FC = () => {
             <Text className="text-xs text-typography-400 mb-1 flex-shrink-0">Selected Members:</Text>
             <VStack className="flex-1 overflow-y-auto">
               {tempMembers.map(memberId => (
-                <ListMember key={memberId} memberId={memberId} onRemove={() => handleRemove(memberId)} />
+                <ListMember
+                  type={isCurrentUser(memberId) ? ListMemberType.NONE : ListMemberType.REMOVE}
+                  key={memberId}
+                  memberId={memberId}
+                  onRemove={() => handleRemove(memberId)}
+                />
               ))}
             </VStack>
           </ModalBody>

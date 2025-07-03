@@ -14,10 +14,16 @@ import React, { useEffect, useState } from "react";
 interface ListMemberProps {
   memberId: string;
   onRemove: () => void;
-  suggested?: boolean;
+  type: ListMemberType;
 }
 
-const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, suggested = false }) => {
+export enum ListMemberType {
+  ADD,
+  REMOVE,
+  NONE
+}
+
+const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, type }) => {
   const [name, setName] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
@@ -28,6 +34,24 @@ const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, suggested =
 
   if (!name) return null;
 
+  const determineLabel = (type: ListMemberType) => {
+    console.log("hello")
+    switch (type) {
+      case ListMemberType.ADD:
+        return <Text size="sm">Select</Text>;
+      case ListMemberType.REMOVE:
+        return (
+          <Pressable onPress={onRemove}>
+            <Icon as={CloseIcon} size="md" className="stroke-background-400" />
+          </Pressable>
+        )
+      case ListMemberType.NONE:
+        <></>
+      default:
+        return null;
+    }
+  }
+
   return (
     <HStack className="items-center justify-between p-3 h-16 flex-shrink-0">
       <HStack className="items-center gap-2 flex-1">
@@ -37,13 +61,7 @@ const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, suggested =
           <AvatarImage source={{ uri: avatarUrl }} />
         </Avatar>
         <Text className="flex-1">{name}</Text>
-        {suggested ?
-          <Text size="sm">Select</Text>
-          :
-          <Pressable onPress={onRemove}>
-            <Icon as={CloseIcon} size="md" className="stroke-background-400" />
-          </Pressable>
-        }
+        {determineLabel(type)}
       </HStack>
     </HStack>
   );
