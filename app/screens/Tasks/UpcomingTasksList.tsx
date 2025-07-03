@@ -3,6 +3,8 @@ import { VStack } from "@/components/ui/vstack";
 import { addCurrentUserBadges, addCurrentUserPoints, completeUserIndividualTask } from "@/services/userService";
 import { Task } from "@/types/Task";
 import TaskCard from "./TaskCard/QuestTaskCard";
+import ShareTaskButton from "@/app/components/ShareOptions";
+import { completeSharedTask } from "@/services/sharedTaskService";
 
 interface UpcomingTasksListProps {
   tasks: Task[];
@@ -24,7 +26,11 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
           active={!task.complete}
           taskButton={<Text className="bg-black rounded-full text-white font-semibold py-2 px-5">Complete</Text>}
           onComplete={async () => {
-            await completeUserIndividualTask(task.id);
+            if (task.shared) {
+              await completeSharedTask(task.id);
+            } else {
+              await completeUserIndividualTask(task.id);
+            }
             if (task.points) {
               await addCurrentUserPoints(task.points);
               alert(`You have earned ${task.points} points!`);
@@ -35,7 +41,9 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
             }
             onRefresh();
           }}
-        />
+        >
+          {task.shared ? <ShareTaskButton taskId={task.id} ownerId={task.ownerId as string} /> : null}
+        </TaskCard>
       ))}
     </VStack>
   );

@@ -8,6 +8,19 @@ import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc 
 import { getQuestChallenge } from "./questChallengeService";
 
 /**
+ * Retrieves the current user's ID from Firebase Authentication.
+ * @returns {Promise<string>} A promise that resolves to the current user's ID.
+ * @throws {Error} If the user is not authenticated.
+ */
+export const getUserId = async (): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+  return user.uid;
+}
+
+/**
  * Retrieves the current user's name from Firestore.
  * 
  * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
@@ -461,7 +474,6 @@ export const getAllUsers = async (): Promise<string[]> => {
 }
 
 export const searchUsersByName = async (searchQuery: string): Promise<string[]> => {
-  console.log("Searching users by name:", searchQuery);
   try {
     const usersCollection = collection(firestore, "users");
     const querySnapshot = await getDocs(usersCollection);

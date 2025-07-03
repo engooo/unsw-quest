@@ -17,27 +17,14 @@ import {
 } from '@/components/ui/modal';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { addParticipantToSharedTask, getSharedTaskParticipants } from '@/services/sharedTaskService';
 import { searchUsersByName } from '@/services/userService';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, TextInput } from 'react-native';
 import ListMember, { ListMemberType } from './ListMember';
-import { auth } from '@/firebaseConfig';
 
-const fetchInitialSharedUsers = async (): Promise<string[]> => {
-  // For now, return a static list of user IDs
-  return [
-    '7DdHlgjIx7WMZ2sAfWVWpskPIUB3',
-    'ERQ4VOvTqrYF0rUE8RinOosKAs93',
-    'FNQej81nbaSH75UCzOFLMlzHVbO2',
-  ]
-};
 
-const saveSharedUsers = async (userIds: string[]) => {
-  // Stub for saving to datastore
-  console.log('Saving shared users:', userIds);
-};
-
-const ShareTaskButton: React.FC = () => {
+const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId, ownerId }) => {
   const [showModal, setShowModal] = useState(false);
   const [initialMembers, setInitialMembers] = useState<string[]>([]);
   const [tempMembers, setTempMembers] = useState<string[]>([]);
@@ -45,32 +32,32 @@ const ShareTaskButton: React.FC = () => {
   const [searchResults, setSearchResults] = useState<string[]>([]);
 
   useEffect(() => {
-    fetchInitialSharedUsers().then(data => {
+    getSharedTaskParticipants(taskId).then(data => {
       setInitialMembers(data);
       setTempMembers(data);
     });
+  }, [taskId]);
+
+  const handleRemove = useCallback((memberId: string) => {
+    setTempMembers(prev => prev.filter(id => id !== memberId));
   }, []);
 
-  const handleRemove = (memberId: string) => {
-    setTempMembers(prev => prev.filter(id => id !== memberId));
-  };
-
-  const handleAddMember = (memberId: string) => {
+  const handleAddMember = useCallback((memberId: string) => {
     if (!tempMembers.includes(memberId)) {
       setTempMembers(prev => [...prev, memberId]);
     }
-  };
+  }, [tempMembers]);
 
-  const handleSave = async () => {
+  const handleSave = useCallback(async () => {
     setInitialMembers(tempMembers);
-    await saveSharedUsers(tempMembers);
+    await addParticipantToSharedTask(taskId, tempMembers);
     setShowModal(false);
-  };
+  }, [tempMembers, taskId]);
 
-  const handleCancel = () => {
+  const handleCancel = useCallback(() => {
     setTempMembers(initialMembers);
     setShowModal(false);
-  };
+  }, [initialMembers]);
 
   // Search for users by name using Firebase
   useEffect(() => {
@@ -96,15 +83,21 @@ const ShareTaskButton: React.FC = () => {
     return () => clearTimeout(timeoutId);
   }, [searchQuery, tempMembers]);
 
-  const isCurrentUser = (userId: string) => {
-    console.log(userId, auth.currentUser?.uid);
-    return auth.currentUser?.uid === userId;
-  }
+  const memberList = useMemo(() => {
+    return tempMembers.map(memberId => (
+      <ListMember
+        type={ownerId === memberId ? ListMemberType.NONE : ListMemberType.REMOVE}
+        key={memberId}
+        memberId={memberId}
+        onRemove={() => handleRemove(memberId)}
+      />
+    ));
+  }, [tempMembers, ownerId, handleRemove]);
 
 
   return (
     <>
-      <Button onPress={() => setShowModal(true)}>
+      <Button onPress={() => setShowModal(true)} className="bg-black rounded-full text-white font-semibold py-2 px-5">
         <ButtonText>Sharing</ButtonText>
       </Button>
 
@@ -145,14 +138,7 @@ const ShareTaskButton: React.FC = () => {
 
             <Text className="text-xs text-typography-400 mb-1 flex-shrink-0">Selected Members:</Text>
             <VStack className="flex-1 overflow-y-auto">
-              {tempMembers.map(memberId => (
-                <ListMember
-                  type={isCurrentUser(memberId) ? ListMemberType.NONE : ListMemberType.REMOVE}
-                  key={memberId}
-                  memberId={memberId}
-                  onRemove={() => handleRemove(memberId)}
-                />
-              ))}
+              {memberList}
             </VStack>
           </ModalBody>
 
