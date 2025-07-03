@@ -25,7 +25,7 @@ const TaskCard: React.FC<PendingTasksProps> = ({
         <HStack className="justify-between">
           
           <Text size='md' className="text-typography-900 font-bold">{title}</Text>
-          {(points !== null && points !== undefined) && <Text>+{points} QP</Text>}
+          {(points !== null && points !== undefined && !isNaN(points)) && <Text>+{points} QP</Text>}
         </HStack>
 
         <Text 
