@@ -1,5 +1,5 @@
 import { auth, firestore } from "@/firebaseConfig";
-import { doc, getDoc, setDoc, Timestamp } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, setDoc, Timestamp } from "firebase/firestore";
 import { uploadUserAvatar } from "@/services/storageService";
 import { format } from 'date-fns'
 import { Reward } from "@/types/Reward";
