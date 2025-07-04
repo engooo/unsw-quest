@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ResourceCard } from '@/components/ResourceCard';
-import { exampleResourceCard, ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
+import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
