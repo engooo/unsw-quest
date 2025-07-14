@@ -3,6 +3,7 @@ import { uploadUserAvatar } from "@/services/storageService";
 import { Badge } from "@/types/Badge";
 import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
 import { Task } from "@/types/Task";
+import { User } from "@/types/User";
 import { format } from 'date-fns';
 import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
@@ -461,22 +462,34 @@ export const getUserAvatarUrl = async (userId: any): Promise<string | null> => {
     });
 }
 
-export const getAllUsers = async (): Promise<string[]> => {
+/**
+ * Retrieves all user IDs from Firestore.
+ * @returns {Promise<string[]>} A promise that resolves to an array of user IDs.
+ */
+export const getAllUserIds = async (): Promise<string[]> => {
+  const users = await getAllUsers();
+  return users.map(user => user.id);
+};
+
+/**
+ * Retrieves all users from Firestore.
+ * @returns {Promise<User[]>} A promise that resolves to an array of User objects.
+ */
+export const getAllUsers = async (): Promise<User[]> => {
   try {
     const usersCollection = collection(firestore, "users");
     const querySnapshot = await getDocs(usersCollection);
-    
-    const userIds: string[] = [];
+    const users: User[] = [];
     querySnapshot.forEach((doc) => {
-      userIds.push(doc.id);
+      const data = doc.data() as Omit<User, "id">;
+      users.push({ id: doc.id, ...data });
     });
-    
-    return userIds;
+    return users;
   } catch (error) {
     console.error("Error getting all users:", error);
     throw error;
   }
-}
+};
 
 export const searchUsersByName = async (searchQuery: string): Promise<string[]> => {
   try {
@@ -501,6 +514,7 @@ export const searchUsersByName = async (searchQuery: string): Promise<string[]> 
     throw error;
   }
 };
+
 /**
  * Adds points to the current user's account.
  * 
@@ -576,5 +590,4 @@ export const addTaskForCurrentUser = async (
 
   await addDoc(tasksCollectionRef, formattedTask);
 };
-
 

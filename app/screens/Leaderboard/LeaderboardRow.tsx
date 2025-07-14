@@ -6,21 +6,15 @@ import {
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { auth } from "@/firebaseConfig";
+import { User } from "@/types/User";
 import React from "react";
 
-export interface UserLeaderboardEntry {
-  id: string;
-  name: string;
-  avatarUrl?: string;
-  points: number;
-  isYou?: boolean;
-}
-
-const LeaderboardRow: React.FC<{ user: UserLeaderboardEntry, rank: number }> = ({ user, rank }) => {
+const LeaderboardRow: React.FC<{ user: User, rank: number }> = ({ user, rank }) => {
   return (
     <HStack
       className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between ${
-        user.isYou ? 'border-2 border-blue-500' : ''
+        user.id === auth.currentUser?.uid ? 'border-2 border-blue-500' : ''
       }`}
     >
       <HStack className="items-center flex-1">
