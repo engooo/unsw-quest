@@ -33,7 +33,7 @@ interface UploadAvatarButtonProps {
   className?: string
 
   /**
-   * Ensures 
+   * Added functionality to ensure the avatar renders in upon an edit instantly.
    */
   onUploadComplete?: () => void
 }
