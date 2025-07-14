@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
@@ -16,11 +16,10 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar";
 import PersonalInformationDetail from "@/app/components/PeronalInformationDetail";
-import { auth, firestore } from "@/firebaseConfig";
-import { doc, onSnapshot } from "firebase/firestore";
-import { format } from "date-fns";
 import LogoutButton from "@/app/components/LogoutButton";
 import { Badge } from "@/types/Badge";
+import { getCurrentUserAvatarUrl, getCurrentUserBadges, getCurrentUserCollege, getCurrentUserEmail, getCurrentUserJoinDate, getCurrentUserName, getCurrentUserPoints } from "@/services/userService";
+import { useFocusEffect } from "expo-router";
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -31,29 +30,31 @@ export const AccountScreen: React.FC = () => {
   const [points, setPoints] = useState('');
   const [badges, setBadges] = useState<Badge[]>([]);
 
-  useEffect(() => {
-    const user = auth.currentUser;
-    if (!user) return;
+  const refreshUserData = useCallback(async () => {
+    try {
+      const currentAvatarUrl = await getCurrentUserAvatarUrl() ?? '';
+      const clearCacheUrl = currentAvatarUrl
+      ? currentAvatarUrl + (currentAvatarUrl.includes('?') ? `&t=${Date.now()}` : `?t=${Date.now()}`)
+      : '';
 
-    const unsubscribe = onSnapshot(doc(firestore, 'users', user.uid), (docSnap) => {
-      if (docSnap.exists()) {
-        const data = docSnap.data();
+      setAvatarUrl(clearCacheUrl);
 
-        setAvatarUrl(data.avatarUrl ?? '');
-        setName(data.name ?? '');
-        setEmail(data.email ?? '');
-        setCollege(data.college ?? '');
-        setJoinDate(
-          data.join_date?.toDate() instanceof Date
-          ? format(data.join_date.toDate(), 'dd/MM/yyyy')
-          : ''
-        );
-        setPoints(data.points ?? 0);
-        setBadges(data.badges ?? []);
-      }
-    });
-    return () => unsubscribe();
-  })
+      setName(await getCurrentUserName());
+      setEmail(await getCurrentUserEmail());
+      setCollege(await getCurrentUserCollege());
+      setJoinDate(await getCurrentUserJoinDate());
+      setPoints(await getCurrentUserPoints());
+      setBadges(await getCurrentUserBadges());
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshUserData();
+    }, [refreshUserData])
+  );
 
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
@@ -86,7 +87,7 @@ export const AccountScreen: React.FC = () => {
                   <Icon as={UserIcon} size="lg" className="black"/>
                 <Text className="text-xl text-typography-900 font-extrabold dark:text-gray-100">Personal Information</Text>
                 </HStack>
-                <EditProfileButton/>
+                <EditProfileButton onSave={refreshUserData}/>
               </HStack>
 
               <VStack space="sm">

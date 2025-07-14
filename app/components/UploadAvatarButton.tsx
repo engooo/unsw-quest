@@ -31,6 +31,11 @@ interface UploadAvatarButtonProps {
    * @default "bg-blue-200 rounded-md px-4 py-2"
    */
   className?: string
+
+  /**
+   * Ensures 
+   */
+  onUploadComplete?: () => void
 }
 
 const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
@@ -39,6 +44,7 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   children,
   className = "bg-blue-200 rounded-md px-4 py-2",
   textClassName = "text-black ml-2",
+  onUploadComplete,
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false)
@@ -68,6 +74,7 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
       const resp = await fetch(uri)
       const blob = await resp.blob()
       await updateUserAvatar(blob)
+      onUploadComplete?.();
     } catch (err) {
       console.error(err)
       Alert.alert("Error", "Failed to upload avatar.")
