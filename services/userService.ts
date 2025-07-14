@@ -360,6 +360,7 @@ export const getCurrentUserAllTasks = async (): Promise<Task[]> => {
   );
 };
 
+
 /**
  * Retrieves the current user's quest points from Firestore.
  * 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Linking} from "react-native";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";

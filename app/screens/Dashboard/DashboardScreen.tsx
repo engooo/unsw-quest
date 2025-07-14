@@ -16,12 +16,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import EventTile from "./EventTile";
 import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
 import StatCard from "./StatCard";
+import { Task } from "@/types/Task";
+import PendingTaskCard from "../Tasks/PendingTaskCard/PendingTasksProps";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
   const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(3);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
+  const [pendingTasks, setPendingTasks] = useState<Task[]>();
 
   useFocusEffect(
     useCallback(() => {
@@ -29,8 +32,10 @@ export const DashboardScreen: React.FC = () => {
         try {
           // const events = (await getCurrentUserSubscribedEvents()).length;
           // setUpcomingEventsCount(events);
+          
           const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
           setPendingTasksCount(tasks.length);
+          setPendingTasks(tasks);
           const points = await getCurrentUserQuestPoints();
           setQuestPoints(points);
         } catch (error) {
@@ -90,12 +95,14 @@ export const DashboardScreen: React.FC = () => {
           <VStack className="px-4 pt-4 pb-20 gap-6">
             <Text className="text-3xl font-extrabold">UNSW Quest</Text>
 
+            {/* StatCards */}
             <HStack className="gap-3">
               <StatCard label="Upcoming Events" value={upcomingEventsCount} onPress={() => router.push("events")} />
               <StatCard label="Pending Tasks" value={pendingTasksCount} onPress={() => router.push("tasks")} />
               <StatCard label="Quest Points" value={questPoints} onPress={() => router.push("account")} />
             </HStack>
 
+            {/* Quick Access Card */}
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
               <Text className="text-lg font-semibold dark:text-gray-100">Quick Access</Text>
               <HStack className="flex-wrap justify-center" style={{ rowGap: 16, columnGap: 16 }}>
@@ -109,6 +116,8 @@ export const DashboardScreen: React.FC = () => {
                 ))}
               </HStack>
             </VStack>
+
+            {/* Upcoming Events */}
             <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
               <HStack className="justify-between items-center">
                 <Text className="text-lg font-semibold dark:text-gray-100">Upcoming Events</Text>
@@ -119,7 +128,35 @@ export const DashboardScreen: React.FC = () => {
               <EventTile title="Welcome BBQ" time="Thu, 18 July • 5:00 PM" />
               <EventTile title="Trivia Night" time="Fri, 19 July • 7:30 PM" />
               <EventTile title="Beach Day Outing" time="Sat, 20 July • 10:00 AM" />
-          </VStack>
+            </VStack>
+            
+            {/* Pending Tasks */}
+            <VStack className="bg-white rounded-2xl p-4 shadow-sm gap-4">
+              <HStack space="sm" className="justify-between">
+                <Text className="text-lg font-semibold dark:text-gray-100">Pending Tasks</Text>
+                <Pressable
+                  onPress={() => router.push("tasks")}
+                >
+                  <Text className="text-sm text-gray-400 font-medium">View All →</Text>
+                </Pressable>
+              </HStack>
+
+              {pendingTasks && pendingTasks.length > 0 ? (
+                pendingTasks
+                  .slice(0, 3)
+                  .map((task: Task, index: number) => (
+                    <PendingTaskCard 
+                      key={index} 
+                      title={task.title}
+                      dueDate={task.dueDate}
+                      points={task.points}
+                    />
+                  ))
+              ) : (
+                <Text size='md' className="text-center text-gray-500 mt-4">No pending tasks</Text>
+              )}
+            </VStack>
+
           </VStack>
         </ScrollView>
       </SafeAreaView>
