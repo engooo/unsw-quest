@@ -11,10 +11,16 @@ export interface Tab {
 
 interface TabsProps {
   tabs: Tab[];
+  defaultTab?: string;
 }
 
-const Tabs: React.FC<TabsProps> = ({ tabs }) => {
-  const [activeTab, setActiveTab] = useState(tabs.length > 0 ? tabs[0].title : '');
+const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab }) => {
+  const [activeTab, setActiveTab] = useState(() => {
+    if (defaultTab && tabs.some(tab => tab.title === defaultTab)) {
+      return defaultTab;
+    }
+    return tabs.length > 0 ? tabs[0].title : '';
+  });
 
   const activeContent = tabs.find(tab => tab.title === activeTab)?.content;
 

@@ -1,9 +1,7 @@
-import { View, Text } from 'react-native';
+import LeaderboardScreen from '@/app/screens/Leaderboard/LeaderboardScreen';
 
 const LeaderboardTab = () => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Leaderboard Page</Text>
-  </View>
+  <LeaderboardScreen />
 );
 
 export default LeaderboardTab;

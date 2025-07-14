@@ -174,7 +174,7 @@ const TaskScreen = () => {
             </ModalContent>
           </Modal>
 
-          <Tabs tabs={tabs} />
+          <Tabs tabs={tabs} defaultTab='Upcoming' />
           
         </VStack>
       </SafeAreaView>
