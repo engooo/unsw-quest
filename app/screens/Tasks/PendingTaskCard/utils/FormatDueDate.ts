@@ -1,10 +1,11 @@
 import { isYesterday, isToday, isTomorrow, format } from 'date-fns';
 
-// Returns a Date type as:
-//  yestoday XX:XX AM/PM if due yestoday
-//  today XX:XX AM/PM if due today
-//  tomorrow XX:XX AM/PM if due tomorrow
-//  dd/MM/yyyy XX:XX AM/PM otherwise
+/**
+ * Formats a given Date object into a readible string relative to the current date.
+ * 
+ * @param {Date} dueDate - The Date to format.
+ * @returns {string} A formatted string decribing the due date.
+ */
 const getDueDate = (dueDate: Date): string => {
   if (isYesterday(dueDate)) {
     return `Yesterday • ${format(dueDate, 'hh:mma')}`;
