@@ -2,7 +2,6 @@ import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import React, { useState } from 'react';
-import { ScrollView } from 'react-native';
 
 export interface Tab {
   title: string;
@@ -39,11 +38,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab }) => {
           </Pressable>
         ))}
       </Box>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <Box className="flex-1">
-          {activeContent}
-        </Box>
-      </ScrollView>
+      {activeContent}
     </>
   );
 };

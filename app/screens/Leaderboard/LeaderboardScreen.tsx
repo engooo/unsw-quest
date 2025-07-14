@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CollegeLeaderboard from "./HouseLeaderboard";
 import GlobalLeaderboard from "./OverallIndividualLeaderboard";
-import PerCollegeLeaderboard from "./PerHouseLeaderboard";
+import PerCollegeLeaderboard from "./PerCollegeLeaderboard";
 
 const LeaderboardScreen = () => {
     const [userCollege, setUserCollege] = useState<string>('');

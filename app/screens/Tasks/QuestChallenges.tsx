@@ -4,6 +4,8 @@ import { Task } from "@/types/Task";
 import { Text } from "@/components/ui/text";
 import { subscribUserToQuestChallenge } from "@/services/userService";
 import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
+import { ScrollView } from "react-native";
+import { Box } from "@/components/ui/box";
 
 interface QuestChallengesListProps {
   allQuests: Task[];
@@ -17,29 +19,33 @@ export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({ allQue
   }
 
   return (
-    <VStack className="gap-4">
-      {allQuests.map((challenge) => (
-        <QuestTaskCard
-          key={challenge.id}
-          {...challenge}
-          badges={challenge.badges ?? []}
-          active={!subscribedQuestChallenges.some(
-          (sc) => sc.id === challenge.id
-          )}
-          taskButton={
-            <Text className="bg-black rounded-full text-white font-semibold py-2 px-5">
-              {!subscribedQuestChallenges.some(
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <Box className="flex-1">
+        <VStack className="gap-4">
+          {allQuests.map((challenge) => (
+            <QuestTaskCard
+              key={challenge.id}
+              {...challenge}
+              badges={challenge.badges ?? []}
+              active={!subscribedQuestChallenges.some(
               (sc) => sc.id === challenge.id
-              ) ? <>Accept</> : <>Accepted</>
-              }
-            </Text>
-            }
-          onComplete={async () => {
-            await subscribUserToQuestChallenge(challenge.id);
-            onRefresh();
-          }}
-        />
-      ))}
-    </VStack>
+              )}
+              taskButton={
+                <Text className="bg-black rounded-full text-white font-semibold py-2 px-5">
+                  {!subscribedQuestChallenges.some(
+                  (sc) => sc.id === challenge.id
+                  ) ? <>Accept</> : <>Accepted</>
+                  }
+                </Text>
+                }
+              onComplete={async () => {
+                await subscribUserToQuestChallenge(challenge.id);
+                onRefresh();
+              }}
+            />
+          ))}
+        </VStack>
+      </Box>
+    </ScrollView>
   );
 };

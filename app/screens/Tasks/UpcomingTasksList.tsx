@@ -5,6 +5,8 @@ import { Task } from "@/types/Task";
 import TaskCard from "./TaskCard/QuestTaskCard";
 import ShareTaskButton from "@/app/components/ShareOptions";
 import { completeSharedTask } from "@/services/sharedTaskService";
+import { ScrollView } from "react-native";
+import { Box } from "@/components/ui/box";
 
 interface UpcomingTasksListProps {
   tasks: Task[];
@@ -17,34 +19,38 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
   }
 
   return (
-    <VStack className="gap-4">
-      {tasks.map((task) => (
-        <TaskCard
-          key={task.id}
-          {...task}
-          badges={task.badges ?? []}
-          active={!task.complete}
-          taskButton={<Text className="bg-black rounded-full text-white font-semibold py-2 px-5">Complete</Text>}
-          onComplete={async () => {
-            if (task.shared) {
-              await completeSharedTask(task.id);
-            } else {
-              await completeUserIndividualTask(task.id);
-            }
-            if (task.points) {
-              await addCurrentUserPoints(task.points);
-              alert(`You have earned ${task.points} points!`);
-            }
-            if (task.badges && task.badges.length > 0) {
-              await addCurrentUserBadges(task.badges);
-              alert(`You have collected the following badges: ${task.badges.join(', ')}!`);
-            }
-            onRefresh();
-          }}
-        >
-          {task.shared ? <ShareTaskButton taskId={task.id} ownerId={task.ownerId as string} /> : null}
-        </TaskCard>
-      ))}
-    </VStack>
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <Box className="flex-1">
+        <VStack className="gap-4">
+          {tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              {...task}
+              badges={task.badges ?? []}
+              active={!task.complete}
+              taskButton={<Text className="bg-black rounded-full text-white font-semibold py-2 px-5">Complete</Text>}
+              onComplete={async () => {
+                if (task.shared) {
+                  await completeSharedTask(task.id);
+                } else {
+                  await completeUserIndividualTask(task.id);
+                }
+                if (task.points) {
+                  await addCurrentUserPoints(task.points);
+                  alert(`You have earned ${task.points} points!`);
+                }
+                if (task.badges && task.badges.length > 0) {
+                  await addCurrentUserBadges(task.badges);
+                  alert(`You have collected the following badges: ${task.badges.join(', ')}!`);
+                }
+                onRefresh();
+              }}
+            >
+              {task.shared ? <ShareTaskButton taskId={task.id} ownerId={task.ownerId as string} /> : null}
+            </TaskCard>
+          ))}
+        </VStack>
+      </Box>
+    </ScrollView>
   );
 };
