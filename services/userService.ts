@@ -309,6 +309,12 @@ export const subscribUserToQuestChallenge = async (questId: string): Promise<voi
   );
 }
 
+/**
+ * Retrieves all tasks for the current user, including individual tasks and subscribed quest challenges.
+ * 
+ * @returns {Promise<Task[]>} A promise that resolves to an array of Task objects, sorted by due date.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the tasks.
+ */
 export const getCurrentUserAllTasks = async (): Promise<Task[]> => {
   const user = auth.currentUser;
   if (!user) {

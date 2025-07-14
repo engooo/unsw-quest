@@ -5,7 +5,7 @@ import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 
 import { Timestamp } from "firebase/firestore";
-import getDueDate from "@/app/components/FormatDueDate";
+import getDueDate from "@/app/screens/Tasks/PendingTaskCard/utils/FormatDueDate";
 
 export interface PendingTasksProps {
   title: string;
@@ -13,7 +13,7 @@ export interface PendingTasksProps {
   points: number | undefined;
 }
 
-const TaskCard: React.FC<PendingTasksProps> = ({
+const PendingTaskCard: React.FC<PendingTasksProps> = ({
   title,
   dueDate,
   points
@@ -42,4 +42,4 @@ const TaskCard: React.FC<PendingTasksProps> = ({
   );
 }
 
-export default TaskCard;
+export default PendingTaskCard;

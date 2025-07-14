@@ -17,7 +17,7 @@ import EventTile from "./EventTile";
 import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
 import StatCard from "./StatCard";
 import { Task } from "@/types/Task";
-import TaskCard from "./PendingTasksProps";
+import PendingTaskCard from "../Tasks/PendingTaskCard/PendingTasksProps";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
@@ -145,7 +145,7 @@ export const DashboardScreen: React.FC = () => {
                 pendingTasks
                   .slice(0, 3)
                   .map((task: Task, index: number) => (
-                    <TaskCard 
+                    <PendingTaskCard 
                       key={index} 
                       title={task.title}
                       dueDate={task.dueDate}
