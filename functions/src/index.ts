@@ -15,6 +15,8 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import tz from "dayjs/plugin/timezone";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
+import weekOfYear from "dayjs/plugin/weekOfYear";
+import isoWeek from "dayjs/plugin/isoWeek";
 
 // Initialize Firebase Admin
 initializeApp();
@@ -70,6 +72,8 @@ setGlobalOptions({
 dayjs.extend(utc);
 dayjs.extend(tz);
 dayjs.extend(isSameOrAfter);
+dayjs.extend(weekOfYear);
+dayjs.extend(isoWeek);
 
 /**
  * Trigger to handle time buckets for point events.
@@ -94,7 +98,7 @@ export const onPointEvent = onDocumentCreated(
 
     const now   = dayjs().tz("Australia/Sydney");
     const daily = `daily_${now.format("YYYYMMDD")}`;
-    const week  = `weekly_${now.format("GGGG[W]WW")}`;
+    const week  = `weekly_${now.format("YYYY")}W${now.isoWeek().toString().padStart(2, '0')}`;
     const currentTerm = getCurrentTerm(now);
     const term  = `term_${now.year()}_${currentTerm}`;
 
