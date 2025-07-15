@@ -8,11 +8,11 @@ import { Timestamp } from "firebase/firestore";
 import { exampleTask } from "./Task";
 
 export interface User {
+  id: string
   name: string;
   email: string;
-  avatar?: string;
   college: College;
-  badges: Badge[];
+  badges?: Badge[];
   points: number;
   tasks?: Task[]; // this should be a subcollection of user tasks
   questChallenges?: SubscribedQuestChallenge[]; // this should be a subcollection of user quest challenges
