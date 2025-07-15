@@ -10,11 +10,21 @@ import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CollegeLeaderboard from "./HouseLeaderboard";
 import UserLeaderBoard from "./UserLeaderboard";
+import { getUserDailyPoints, getUserTermPoints, getUserWeeklyPoints } from "@/services/leaderboardService";
 
 const LeaderboardScreen = () => {
     const [userCollege, setUserCollege] = useState<string>('');
     const [users, setUsers] = useState<User[]>([]);
     const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
+
+    const fetchUsers = async () => {
+        try {
+            const allUsers = await getAllUsers();
+            setUsers(allUsers.sort((a, b) => b.points - a.points));
+        } catch (error) {
+            console.error('Error fetching users:', error);
+        }
+    };
 
     useEffect(() => {
         const fetchUserCollege = async () => {
@@ -28,23 +38,33 @@ const LeaderboardScreen = () => {
             }
         };
 
-        const fetchUsers = async () => {
-            try {
-                const allUsers = await getAllUsers();
-                setUsers(allUsers.sort((a, b) => b.points - a.points));
-            } catch (error) {
-                console.error('Error fetching users:', error);
-            }
-        };
+        
 
         fetchUserCollege();
         fetchUsers();
     }, []);
 
-    const handleFilterChange = (filter: TimeFilter) => {
+    const handleFilterChange = async (filter: TimeFilter) => {
         setTimeFilter(filter);
-        // TODO: Implement your filter logic here
-        console.log('Filter changed to:', filter);
+        if (filter === 'All-Time') {
+            // This should reset to the original users list
+            await fetchUsers();
+        } else {
+            let getNewPoints: (uid: string) => any;
+            if (filter === 'Daily') {
+                getNewPoints = getUserDailyPoints;
+            } else if (filter === 'Weekly') {
+                getNewPoints = getUserWeeklyPoints;
+            } else if (filter === 'Term') {
+                getNewPoints = getUserTermPoints;
+            }
+
+            const newUsers = await Promise.all(users.map(async user => ({
+                ...user,
+                points: await getNewPoints(user.id)
+            })));
+            setUsers(newUsers);
+        }
     };
 
     const tabs = [
