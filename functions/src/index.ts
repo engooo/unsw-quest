@@ -10,7 +10,7 @@
 import {setGlobalOptions} from "firebase-functions";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import { initializeApp } from "firebase-admin/app";
-import { FieldValue, getFirestore } from "firebase-admin/firestore";
+import { getDatabase, ServerValue } from "firebase-admin/database";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import tz from "dayjs/plugin/timezone";
@@ -94,36 +94,18 @@ export const onPointEvent = onDocumentCreated(
       return;
     }
     const { uid, points } = data as { uid: string; points: number };
-    const db = getFirestore();
-
     const now   = dayjs().tz("Australia/Sydney");
     const daily = `daily_${now.format("YYYYMMDD")}`;
     const week  = `weekly_${now.format("YYYY")}W${now.isoWeek().toString().padStart(2, '0')}`;
     const currentTerm = getCurrentTerm(now);
     const term  = `term_${now.year()}_${currentTerm}`;
 
-    await db.runTransaction(async (tx) => {
-      tx.update(db.doc(`users/${uid}`), {
-        points: FieldValue.increment(points),
-      });
-
-      tx.set(
-        db.doc(`leaderboards/${daily}/users/${uid}`),
-        { points: FieldValue.increment(points) },
-        { merge: true },
-      );
-
-      tx.set(
-        db.doc(`leaderboards/${week}/users/${uid}`),
-        { points: FieldValue.increment(points) },
-        { merge: true },
-      );
-
-      tx.set(
-        db.doc(`leaderboards/${term}/users/${uid}`),
-        { points: FieldValue.increment(points) },
-        { merge: true },
-      );
+    const rtdb = getDatabase();
+    await rtdb.ref().update({
+      [`leaderboards/allTime/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${daily}/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${week}/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${term}/users/${uid}/points`]: ServerValue.increment(points),
     });
   },
 );
