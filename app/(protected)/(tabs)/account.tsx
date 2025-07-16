@@ -20,6 +20,7 @@ import LogoutButton from "@/app/components/LogoutButton";
 import { Badge } from "@/types/Badge";
 import { getCurrentUserAvatarUrl, getCurrentUserBadges, getCurrentUserCollege, getCurrentUserEmail, getCurrentUserJoinDate, getCurrentUserName, getCurrentUserPoints } from "@/services/userService";
 import { useFocusEffect } from "expo-router";
+import { Heading } from "@/components/ui/heading";
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -59,12 +60,10 @@ export const AccountScreen: React.FC = () => {
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
       <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
-        {/* <Box className="border-b border-gray-300 px-5 pb-4 w-full bg-white">
-          <Text size='2xl' className="text-typography-900 font-extrabold">Account</Text>
-        </Box> */}
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
+          <Heading className="p-4">Account</Heading>
+          
           <VStack className="px-4 pt-4 pb-20 gap-6 items-center">
-
             {/* Avatar */}
             <Avatar size='2xl'>
               {avatarUrl ? (
