@@ -1,0 +1,6791 @@
+[
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9192654,
+        "longitude": 151.2299069
+      },
+      {
+        "latitude": -33.9191347,
+        "longitude": 151.2289805
+      },
+      {
+        "latitude": -33.9188727,
+        "longitude": 151.2290261
+      },
+      {
+        "latitude": -33.9188673,
+        "longitude": 151.2289798
+      },
+      {
+        "latitude": -33.9186921,
+        "longitude": 151.229031
+      },
+      {
+        "latitude": -33.9186966,
+        "longitude": 151.2290595
+      },
+      {
+        "latitude": -33.9186087,
+        "longitude": 151.2290707
+      },
+      {
+        "latitude": -33.9186238,
+        "longitude": 151.2291859
+      },
+      {
+        "latitude": -33.9186664,
+        "longitude": 151.2291789
+      },
+      {
+        "latitude": -33.9186712,
+        "longitude": 151.2292427
+      },
+      {
+        "latitude": -33.9186227,
+        "longitude": 151.2292484
+      },
+      {
+        "latitude": -33.9187261,
+        "longitude": 151.2299617
+      },
+      {
+        "latitude": -33.9187881,
+        "longitude": 151.2299459
+      },
+      {
+        "latitude": -33.9188132,
+        "longitude": 151.2299611
+      },
+      {
+        "latitude": -33.9188256,
+        "longitude": 151.2300479
+      },
+      {
+        "latitude": -33.9189071,
+        "longitude": 151.2300326
+      },
+      {
+        "latitude": -33.9189767,
+        "longitude": 151.2300151
+      },
+      {
+        "latitude": -33.9189802,
+        "longitude": 151.2300393
+      },
+      {
+        "latitude": -33.9191981,
+        "longitude": 151.2299846
+      },
+      {
+        "latitude": -33.9191914,
+        "longitude": 151.2299198
+      },
+      {
+        "latitude": -33.9192654,
+        "longitude": 151.2299069
+      }
+    ],
+    "holes": [],
+    "name": "Physics Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9194917,
+        "longitude": 151.2308105
+      },
+      {
+        "latitude": -33.9198656,
+        "longitude": 151.2307441
+      },
+      {
+        "latitude": -33.9199588,
+        "longitude": 151.2314653
+      },
+      {
+        "latitude": -33.9194032,
+        "longitude": 151.2315629
+      },
+      {
+        "latitude": -33.9193628,
+        "longitude": 151.2312774
+      },
+      {
+        "latitude": -33.9193442,
+        "longitude": 151.2312813
+      },
+      {
+        "latitude": -33.9193326,
+        "longitude": 151.2312836
+      },
+      {
+        "latitude": -33.9193239,
+        "longitude": 151.2312156
+      },
+      {
+        "latitude": -33.9192183,
+        "longitude": 151.2312311
+      },
+      {
+        "latitude": -33.919171,
+        "longitude": 151.2308783
+      },
+      {
+        "latitude": -33.9194917,
+        "longitude": 151.2308105
+      }
+    ],
+    "holes": [],
+    "name": "Barker Street Carpark",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9182372,
+        "longitude": 151.2337455
+      },
+      {
+        "latitude": -33.9185291,
+        "longitude": 151.2336785
+      },
+      {
+        "latitude": -33.9187501,
+        "longitude": 151.2352327
+      },
+      {
+        "latitude": -33.9185081,
+        "longitude": 151.2352814
+      },
+      {
+        "latitude": -33.9184852,
+        "longitude": 151.235307
+      },
+      {
+        "latitude": -33.9184742,
+        "longitude": 151.2353078
+      },
+      {
+        "latitude": -33.9184759,
+        "longitude": 151.23532
+      },
+      {
+        "latitude": -33.9184193,
+        "longitude": 151.2353296
+      },
+      {
+        "latitude": -33.9184131,
+        "longitude": 151.2352828
+      },
+      {
+        "latitude": -33.918442,
+        "longitude": 151.2352775
+      },
+      {
+        "latitude": -33.9184381,
+        "longitude": 151.2352516
+      },
+      {
+        "latitude": -33.9184294,
+        "longitude": 151.2351945
+      },
+      {
+        "latitude": -33.9184259,
+        "longitude": 151.2351717
+      },
+      {
+        "latitude": -33.9183813,
+        "longitude": 151.2347889
+      },
+      {
+        "latitude": -33.9182372,
+        "longitude": 151.2337455
+      }
+    ],
+    "holes": [],
+    "name": "Botany Street Carpark",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9167386,
+        "longitude": 151.2273925
+      },
+      {
+        "latitude": -33.9170015,
+        "longitude": 151.2274
+      },
+      {
+        "latitude": -33.9170057,
+        "longitude": 151.2274492
+      },
+      {
+        "latitude": -33.9172,
+        "longitude": 151.2273135
+      },
+      {
+        "latitude": -33.9172002,
+        "longitude": 151.2277047
+      },
+      {
+        "latitude": -33.9172322,
+        "longitude": 151.2277823
+      },
+      {
+        "latitude": -33.9172409,
+        "longitude": 151.2278819
+      },
+      {
+        "latitude": -33.9171941,
+        "longitude": 151.2279158
+      },
+      {
+        "latitude": -33.9172107,
+        "longitude": 151.2279502
+      },
+      {
+        "latitude": -33.9172534,
+        "longitude": 151.2280686
+      },
+      {
+        "latitude": -33.9170715,
+        "longitude": 151.2282007
+      },
+      {
+        "latitude": -33.9170747,
+        "longitude": 151.2281734
+      },
+      {
+        "latitude": -33.916843,
+        "longitude": 151.2281449
+      },
+      {
+        "latitude": -33.9168455,
+        "longitude": 151.2280339
+      },
+      {
+        "latitude": -33.9167386,
+        "longitude": 151.2273925
+      }
+    ],
+    "holes": [],
+    "name": "Law & Justice Building - F8",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9169825,
+        "longitude": 151.2272524
+      },
+      {
+        "latitude": -33.9171036,
+        "longitude": 151.2272276
+      },
+      {
+        "latitude": -33.9170273,
+        "longitude": 151.2266842
+      },
+      {
+        "latitude": -33.9169914,
+        "longitude": 151.226429
+      },
+      {
+        "latitude": -33.9168731,
+        "longitude": 151.2264531
+      },
+      {
+        "latitude": -33.9169087,
+        "longitude": 151.2267069
+      },
+      {
+        "latitude": -33.9169126,
+        "longitude": 151.2267346
+      },
+      {
+        "latitude": -33.9168737,
+        "longitude": 151.2267426
+      },
+      {
+        "latitude": -33.916894,
+        "longitude": 151.2268865
+      },
+      {
+        "latitude": -33.91693,
+        "longitude": 151.2268791
+      },
+      {
+        "latitude": -33.9169825,
+        "longitude": 151.2272524
+      }
+    ],
+    "holes": [],
+    "name": "Blockhouse - G6",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9175217,
+        "longitude": 151.2272865
+      },
+      {
+        "latitude": -33.9175463,
+        "longitude": 151.2274952
+      },
+      {
+        "latitude": -33.9175601,
+        "longitude": 151.2275148
+      },
+      {
+        "latitude": -33.9175655,
+        "longitude": 151.2275072
+      },
+      {
+        "latitude": -33.9177134,
+        "longitude": 151.2276028
+      },
+      {
+        "latitude": -33.9177274,
+        "longitude": 151.2275654
+      },
+      {
+        "latitude": -33.9177531,
+        "longitude": 151.2275164
+      },
+      {
+        "latitude": -33.9177803,
+        "longitude": 151.2274701
+      },
+      {
+        "latitude": -33.9178092,
+        "longitude": 151.22743
+      },
+      {
+        "latitude": -33.9178036,
+        "longitude": 151.227424
+      },
+      {
+        "latitude": -33.9178478,
+        "longitude": 151.2273732
+      },
+      {
+        "latitude": -33.9178357,
+        "longitude": 151.2273552
+      },
+      {
+        "latitude": -33.9178659,
+        "longitude": 151.2273298
+      },
+      {
+        "latitude": -33.9178308,
+        "longitude": 151.2272742
+      },
+      {
+        "latitude": -33.9176881,
+        "longitude": 151.2272705
+      },
+      {
+        "latitude": -33.9176389,
+        "longitude": 151.2273394
+      },
+      {
+        "latitude": -33.9176295,
+        "longitude": 151.2273293
+      },
+      {
+        "latitude": -33.9176463,
+        "longitude": 151.2273025
+      },
+      {
+        "latitude": -33.9176376,
+        "longitude": 151.2272865
+      },
+      {
+        "latitude": -33.9175217,
+        "longitude": 151.2272865
+      }
+    ],
+    "holes": [],
+    "name": "Sam Cracknell Pavillion - H8",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9173782,
+        "longitude": 151.2299929
+      },
+      {
+        "latitude": -33.9170886,
+        "longitude": 151.2300474
+      },
+      {
+        "latitude": -33.9170397,
+        "longitude": 151.2296699
+      },
+      {
+        "latitude": -33.9172515,
+        "longitude": 151.22963
+      },
+      {
+        "latitude": -33.9172487,
+        "longitude": 151.2296091
+      },
+      {
+        "latitude": -33.9173266,
+        "longitude": 151.2295944
+      },
+      {
+        "latitude": -33.9173782,
+        "longitude": 151.2299929
+      }
+    ],
+    "holes": [],
+    "name": "Science Theatre - F13",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9169538,
+        "longitude": 151.2295221
+      },
+      {
+        "latitude": -33.9173713,
+        "longitude": 151.2294412
+      },
+      {
+        "latitude": -33.9175792,
+        "longitude": 151.2294009
+      },
+      {
+        "latitude": -33.9175595,
+        "longitude": 151.2292534
+      },
+      {
+        "latitude": -33.9173516,
+        "longitude": 151.2292936
+      },
+      {
+        "latitude": -33.9173452,
+        "longitude": 151.2292946
+      },
+      {
+        "latitude": -33.9173202,
+        "longitude": 151.2292996
+      },
+      {
+        "latitude": -33.9169341,
+        "longitude": 151.2293745
+      },
+      {
+        "latitude": -33.9169538,
+        "longitude": 151.2295221
+      }
+    ],
+    "holes": [],
+    "name": "Dalton - F12",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9183414,
+        "longitude": 151.2315689
+      },
+      {
+        "latitude": -33.9193027,
+        "longitude": 151.2313753
+      },
+      {
+        "latitude": -33.919333,
+        "longitude": 151.2315162
+      },
+      {
+        "latitude": -33.9193403,
+        "longitude": 151.2315155
+      },
+      {
+        "latitude": -33.9193675,
+        "longitude": 151.2317272
+      },
+      {
+        "latitude": -33.9183941,
+        "longitude": 151.231922
+      },
+      {
+        "latitude": -33.9183548,
+        "longitude": 151.2317503
+      },
+      {
+        "latitude": -33.9183414,
+        "longitude": 151.2315689
+      }
+    ],
+    "holes": [],
+    "name": "Willis Annex - J18",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9166209,
+        "longitude": 151.2290668
+      },
+      {
+        "latitude": -33.9168104,
+        "longitude": 151.2290312
+      },
+      {
+        "latitude": -33.9168685,
+        "longitude": 151.2294634
+      },
+      {
+        "latitude": -33.9169643,
+        "longitude": 151.2301937
+      },
+      {
+        "latitude": -33.9169444,
+        "longitude": 151.2301967
+      },
+      {
+        "latitude": -33.9168146,
+        "longitude": 151.230226
+      },
+      {
+        "latitude": -33.9168005,
+        "longitude": 151.2302243
+      },
+      {
+        "latitude": -33.916783,
+        "longitude": 151.230115
+      },
+      {
+        "latitude": -33.9167632,
+        "longitude": 151.229974
+      },
+      {
+        "latitude": -33.9166862,
+        "longitude": 151.2294147
+      },
+      {
+        "latitude": -33.9166807,
+        "longitude": 151.2293699
+      },
+      {
+        "latitude": -33.9166011,
+        "longitude": 151.2293843
+      },
+      {
+        "latitude": -33.916601,
+        "longitude": 151.2293589
+      },
+      {
+        "latitude": -33.9165974,
+        "longitude": 151.229324
+      },
+      {
+        "latitude": -33.916592,
+        "longitude": 151.2292961
+      },
+      {
+        "latitude": -33.9165869,
+        "longitude": 151.2292755
+      },
+      {
+        "latitude": -33.9166478,
+        "longitude": 151.2292629
+      },
+      {
+        "latitude": -33.9166209,
+        "longitude": 151.2290668
+      }
+    ],
+    "holes": [],
+    "name": "UNSW Business School - E12",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9173662,
+        "longitude": 151.2315736
+      },
+      {
+        "latitude": -33.9173836,
+        "longitude": 151.2316884
+      },
+      {
+        "latitude": -33.9170115,
+        "longitude": 151.2317631
+      },
+      {
+        "latitude": -33.9169907,
+        "longitude": 151.2317676
+      },
+      {
+        "latitude": -33.9169885,
+        "longitude": 151.2317408
+      },
+      {
+        "latitude": -33.9169193,
+        "longitude": 151.2317512
+      },
+      {
+        "latitude": -33.9169039,
+        "longitude": 151.2317595
+      },
+      {
+        "latitude": -33.9168919,
+        "longitude": 151.231574
+      },
+      {
+        "latitude": -33.9169504,
+        "longitude": 151.2315579
+      },
+      {
+        "latitude": -33.9172774,
+        "longitude": 151.2314941
+      },
+      {
+        "latitude": -33.9172465,
+        "longitude": 151.2312138
+      },
+      {
+        "latitude": -33.9172119,
+        "longitude": 151.2312204
+      },
+      {
+        "latitude": -33.9172074,
+        "longitude": 151.2311876
+      },
+      {
+        "latitude": -33.9172024,
+        "longitude": 151.2311498
+      },
+      {
+        "latitude": -33.91723,
+        "longitude": 151.2311441
+      },
+      {
+        "latitude": -33.9171464,
+        "longitude": 151.23062
+      },
+      {
+        "latitude": -33.9167179,
+        "longitude": 151.2307044
+      },
+      {
+        "latitude": -33.9166925,
+        "longitude": 151.2305065
+      },
+      {
+        "latitude": -33.916846,
+        "longitude": 151.2304784
+      },
+      {
+        "latitude": -33.9168146,
+        "longitude": 151.230226
+      },
+      {
+        "latitude": -33.9169444,
+        "longitude": 151.2301967
+      },
+      {
+        "latitude": -33.9169752,
+        "longitude": 151.2304399
+      },
+      {
+        "latitude": -33.9171243,
+        "longitude": 151.2304104
+      },
+      {
+        "latitude": -33.9171265,
+        "longitude": 151.2304372
+      },
+      {
+        "latitude": -33.9171607,
+        "longitude": 151.2304311
+      },
+      {
+        "latitude": -33.9171955,
+        "longitude": 151.2304238
+      },
+      {
+        "latitude": -33.9172356,
+        "longitude": 151.2303863
+      },
+      {
+        "latitude": -33.9172779,
+        "longitude": 151.2303648
+      },
+      {
+        "latitude": -33.9173246,
+        "longitude": 151.2303728
+      },
+      {
+        "latitude": -33.9173624,
+        "longitude": 151.2304104
+      },
+      {
+        "latitude": -33.9173869,
+        "longitude": 151.230464
+      },
+      {
+        "latitude": -33.9173736,
+        "longitude": 151.2305177
+      },
+      {
+        "latitude": -33.9173535,
+        "longitude": 151.2305499
+      },
+      {
+        "latitude": -33.9173291,
+        "longitude": 151.2305767
+      },
+      {
+        "latitude": -33.9173112,
+        "longitude": 151.2305874
+      },
+      {
+        "latitude": -33.9173128,
+        "longitude": 151.2305992
+      },
+      {
+        "latitude": -33.9173396,
+        "longitude": 151.2307952
+      },
+      {
+        "latitude": -33.9173423,
+        "longitude": 151.2308152
+      },
+      {
+        "latitude": -33.9173877,
+        "longitude": 151.2311475
+      },
+      {
+        "latitude": -33.9173958,
+        "longitude": 151.231207
+      },
+      {
+        "latitude": -33.9175761,
+        "longitude": 151.2311748
+      },
+      {
+        "latitude": -33.9175828,
+        "longitude": 151.2312419
+      },
+      {
+        "latitude": -33.9175962,
+        "longitude": 151.2312392
+      },
+      {
+        "latitude": -33.9176069,
+        "longitude": 151.2313261
+      },
+      {
+        "latitude": -33.9174047,
+        "longitude": 151.2313626
+      },
+      {
+        "latitude": -33.9174092,
+        "longitude": 151.2314055
+      },
+      {
+        "latitude": -33.9173605,
+        "longitude": 151.231416
+      },
+      {
+        "latitude": -33.9173825,
+        "longitude": 151.2315715
+      },
+      {
+        "latitude": -33.9173662,
+        "longitude": 151.2315736
+      }
+    ],
+    "holes": [],
+    "name": "Quadrangle - E15",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9176651,
+        "longitude": 151.2315395
+      },
+      {
+        "latitude": -33.9176661,
+        "longitude": 151.2315511
+      },
+      {
+        "latitude": -33.9177055,
+        "longitude": 151.2318285
+      },
+      {
+        "latitude": -33.917674,
+        "longitude": 151.2318346
+      },
+      {
+        "latitude": -33.9176509,
+        "longitude": 151.2318376
+      },
+      {
+        "latitude": -33.9176434,
+        "longitude": 151.2317716
+      },
+      {
+        "latitude": -33.9172223,
+        "longitude": 151.2318476
+      },
+      {
+        "latitude": -33.9170244,
+        "longitude": 151.2318833
+      },
+      {
+        "latitude": -33.9170517,
+        "longitude": 151.2320962
+      },
+      {
+        "latitude": -33.9175449,
+        "longitude": 151.2320043
+      },
+      {
+        "latitude": -33.9176686,
+        "longitude": 151.2319812
+      },
+      {
+        "latitude": -33.9176603,
+        "longitude": 151.2319166
+      },
+      {
+        "latitude": -33.9177042,
+        "longitude": 151.2319084
+      },
+      {
+        "latitude": -33.9177394,
+        "longitude": 151.2321141
+      },
+      {
+        "latitude": -33.9179244,
+        "longitude": 151.232079
+      },
+      {
+        "latitude": -33.9178902,
+        "longitude": 151.2318295
+      },
+      {
+        "latitude": -33.9178634,
+        "longitude": 151.2316409
+      },
+      {
+        "latitude": -33.9178466,
+        "longitude": 151.2315222
+      },
+      {
+        "latitude": -33.9178423,
+        "longitude": 151.2314834
+      },
+      {
+        "latitude": -33.9178533,
+        "longitude": 151.231484
+      },
+      {
+        "latitude": -33.9178778,
+        "longitude": 151.231475
+      },
+      {
+        "latitude": -33.917869,
+        "longitude": 151.2313935
+      },
+      {
+        "latitude": -33.9178441,
+        "longitude": 151.2313978
+      },
+      {
+        "latitude": -33.9178294,
+        "longitude": 151.2314024
+      },
+      {
+        "latitude": -33.9177919,
+        "longitude": 151.2311346
+      },
+      {
+        "latitude": -33.9176124,
+        "longitude": 151.2311682
+      },
+      {
+        "latitude": -33.9176496,
+        "longitude": 151.2314322
+      },
+      {
+        "latitude": -33.9176651,
+        "longitude": 151.2315395
+      }
+    ],
+    "holes": [],
+    "name": "Electrical Engineering",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9171638,
+        "longitude": 151.2343611
+      },
+      {
+        "latitude": -33.9170788,
+        "longitude": 151.2342835
+      },
+      {
+        "latitude": -33.9170546,
+        "longitude": 151.2342883
+      },
+      {
+        "latitude": -33.9168389,
+        "longitude": 151.2343304
+      },
+      {
+        "latitude": -33.9168382,
+        "longitude": 151.2343255
+      },
+      {
+        "latitude": -33.9168271,
+        "longitude": 151.2343264
+      },
+      {
+        "latitude": -33.916752,
+        "longitude": 151.2344584
+      },
+      {
+        "latitude": -33.9167917,
+        "longitude": 151.2344508
+      },
+      {
+        "latitude": -33.9168095,
+        "longitude": 151.234586
+      },
+      {
+        "latitude": -33.9168256,
+        "longitude": 151.2347055
+      },
+      {
+        "latitude": -33.9167839,
+        "longitude": 151.2347135
+      },
+      {
+        "latitude": -33.916916,
+        "longitude": 151.234824
+      },
+      {
+        "latitude": -33.9169133,
+        "longitude": 151.2348018
+      },
+      {
+        "latitude": -33.9171324,
+        "longitude": 151.2347625
+      },
+      {
+        "latitude": -33.9171345,
+        "longitude": 151.23478
+      },
+      {
+        "latitude": -33.9171708,
+        "longitude": 151.2347139
+      },
+      {
+        "latitude": -33.9172104,
+        "longitude": 151.2347045
+      },
+      {
+        "latitude": -33.9172068,
+        "longitude": 151.2346768
+      },
+      {
+        "latitude": -33.9171998,
+        "longitude": 151.2346253
+      },
+      {
+        "latitude": -33.9171924,
+        "longitude": 151.2346269
+      },
+      {
+        "latitude": -33.9171876,
+        "longitude": 151.234592
+      },
+      {
+        "latitude": -33.9171951,
+        "longitude": 151.2345908
+      },
+      {
+        "latitude": -33.9171716,
+        "longitude": 151.2344179
+      },
+      {
+        "latitude": -33.9171649,
+        "longitude": 151.2344193
+      },
+      {
+        "latitude": -33.9171592,
+        "longitude": 151.2343817
+      },
+      {
+        "latitude": -33.9171664,
+        "longitude": 151.2343801
+      },
+      {
+        "latitude": -33.9171638,
+        "longitude": 151.2343611
+      }
+    ],
+    "holes": [],
+    "name": "Sir John Clancy Auditorium - C24",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9170423,
+        "longitude": 151.2357229
+      },
+      {
+        "latitude": -33.9169547,
+        "longitude": 151.2357711
+      },
+      {
+        "latitude": -33.9169584,
+        "longitude": 151.2357993
+      },
+      {
+        "latitude": -33.9165904,
+        "longitude": 151.2358808
+      },
+      {
+        "latitude": -33.9165897,
+        "longitude": 151.2358583
+      },
+      {
+        "latitude": -33.9165403,
+        "longitude": 151.2358532
+      },
+      {
+        "latitude": -33.9165494,
+        "longitude": 151.235807
+      },
+      {
+        "latitude": -33.9165808,
+        "longitude": 151.2358001
+      },
+      {
+        "latitude": -33.9164756,
+        "longitude": 151.2350493
+      },
+      {
+        "latitude": -33.9165678,
+        "longitude": 151.235028
+      },
+      {
+        "latitude": -33.9165881,
+        "longitude": 151.2350817
+      },
+      {
+        "latitude": -33.9166542,
+        "longitude": 151.2350714
+      },
+      {
+        "latitude": -33.9166991,
+        "longitude": 151.235052
+      },
+      {
+        "latitude": -33.9167182,
+        "longitude": 151.2349935
+      },
+      {
+        "latitude": -33.9167702,
+        "longitude": 151.2349708
+      },
+      {
+        "latitude": -33.9167676,
+        "longitude": 151.2350425
+      },
+      {
+        "latitude": -33.9167551,
+        "longitude": 151.2351252
+      },
+      {
+        "latitude": -33.9168283,
+        "longitude": 151.2356584
+      },
+      {
+        "latitude": -33.9168358,
+        "longitude": 151.2356747
+      },
+      {
+        "latitude": -33.9168436,
+        "longitude": 151.2356823
+      },
+      {
+        "latitude": -33.9169208,
+        "longitude": 151.2357161
+      },
+      {
+        "latitude": -33.9170149,
+        "longitude": 151.2356785
+      },
+      {
+        "latitude": -33.9170423,
+        "longitude": 151.2357229
+      }
+    ],
+    "holes": [],
+    "name": "Lowy Cancer Research Centre - C25",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.918215,
+        "longitude": 151.232991
+      },
+      {
+        "latitude": -33.9183685,
+        "longitude": 151.2329594
+      },
+      {
+        "latitude": -33.9183012,
+        "longitude": 151.2324852
+      },
+      {
+        "latitude": -33.9181477,
+        "longitude": 151.2325168
+      },
+      {
+        "latitude": -33.9181641,
+        "longitude": 151.2326387
+      },
+      {
+        "latitude": -33.9182054,
+        "longitude": 151.2329234
+      },
+      {
+        "latitude": -33.918215,
+        "longitude": 151.232991
+      }
+    ],
+    "holes": [],
+    "name": "Civil Engineering - H20",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9173134,
+        "longitude": 151.2325895
+      },
+      {
+        "latitude": -33.9172457,
+        "longitude": 151.2326028
+      },
+      {
+        "latitude": -33.9172492,
+        "longitude": 151.2326284
+      },
+      {
+        "latitude": -33.9172535,
+        "longitude": 151.2326606
+      },
+      {
+        "latitude": -33.9172145,
+        "longitude": 151.2326683
+      },
+      {
+        "latitude": -33.9171582,
+        "longitude": 151.2326793
+      },
+      {
+        "latitude": -33.9171508,
+        "longitude": 151.2326808
+      },
+      {
+        "latitude": -33.9170841,
+        "longitude": 151.2326938
+      },
+      {
+        "latitude": -33.9170475,
+        "longitude": 151.232701
+      },
+      {
+        "latitude": -33.9170445,
+        "longitude": 151.2326752
+      },
+      {
+        "latitude": -33.9170405,
+        "longitude": 151.232649
+      },
+      {
+        "latitude": -33.9169488,
+        "longitude": 151.232667
+      },
+      {
+        "latitude": -33.9169469,
+        "longitude": 151.2326528
+      },
+      {
+        "latitude": -33.9169148,
+        "longitude": 151.2324143
+      },
+      {
+        "latitude": -33.9170051,
+        "longitude": 151.2323967
+      },
+      {
+        "latitude": -33.9170021,
+        "longitude": 151.2323743
+      },
+      {
+        "latitude": -33.9169976,
+        "longitude": 151.2323415
+      },
+      {
+        "latitude": -33.9171773,
+        "longitude": 151.2323063
+      },
+      {
+        "latitude": -33.9171809,
+        "longitude": 151.2323332
+      },
+      {
+        "latitude": -33.9171848,
+        "longitude": 151.2323619
+      },
+      {
+        "latitude": -33.9172802,
+        "longitude": 151.2323432
+      },
+      {
+        "latitude": -33.9173134,
+        "longitude": 151.2325895
+      }
+    ],
+    "holes": [],
+    "name": "Patricia O'Shane Building K-E19",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9165265,
+        "longitude": 151.2333688
+      },
+      {
+        "latitude": -33.9168952,
+        "longitude": 151.2332953
+      },
+      {
+        "latitude": -33.9169182,
+        "longitude": 151.2334635
+      },
+      {
+        "latitude": -33.9169205,
+        "longitude": 151.2334802
+      },
+      {
+        "latitude": -33.9169583,
+        "longitude": 151.2334727
+      },
+      {
+        "latitude": -33.9169704,
+        "longitude": 151.2335612
+      },
+      {
+        "latitude": -33.9169936,
+        "longitude": 151.2337306
+      },
+      {
+        "latitude": -33.9165872,
+        "longitude": 151.2338116
+      },
+      {
+        "latitude": -33.9165265,
+        "longitude": 151.2333688
+      }
+    ],
+    "holes": [],
+    "name": "Library Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9177191,
+        "longitude": 151.2327513
+      },
+      {
+        "latitude": -33.9180168,
+        "longitude": 151.2326945
+      },
+      {
+        "latitude": -33.9180582,
+        "longitude": 151.233005
+      },
+      {
+        "latitude": -33.9177629,
+        "longitude": 151.2330627
+      },
+      {
+        "latitude": -33.9177191,
+        "longitude": 151.2327513
+      }
+    ],
+    "holes": [],
+    "name": "Scientia Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9174446,
+        "longitude": 151.229469
+      },
+      {
+        "latitude": -33.9175875,
+        "longitude": 151.2294424
+      },
+      {
+        "latitude": -33.9176407,
+        "longitude": 151.2298342
+      },
+      {
+        "latitude": -33.9174968,
+        "longitude": 151.2298665
+      },
+      {
+        "latitude": -33.9174446,
+        "longitude": 151.229469
+      }
+    ],
+    "holes": [],
+    "name": "Merilyn Sleigh Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9170886,
+        "longitude": 151.2300474
+      },
+      {
+        "latitude": -33.917116,
+        "longitude": 151.2302523
+      },
+      {
+        "latitude": -33.9172217,
+        "longitude": 151.2302308
+      },
+      {
+        "latitude": -33.917253,
+        "longitude": 151.2302715
+      },
+      {
+        "latitude": -33.9173275,
+        "longitude": 151.2302844
+      },
+      {
+        "latitude": -33.9173842,
+        "longitude": 151.2303139
+      },
+      {
+        "latitude": -33.9174133,
+        "longitude": 151.2303385
+      },
+      {
+        "latitude": -33.9173782,
+        "longitude": 151.2299929
+      },
+      {
+        "latitude": -33.9170886,
+        "longitude": 151.2300474
+      }
+    ],
+    "holes": [],
+    "name": "Quadrangle Rest Area",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.917427,
+        "longitude": 151.229943
+      },
+      {
+        "latitude": -33.9175091,
+        "longitude": 151.2305695
+      },
+      {
+        "latitude": -33.9175249,
+        "longitude": 151.2306765
+      },
+      {
+        "latitude": -33.9175353,
+        "longitude": 151.2307563
+      },
+      {
+        "latitude": -33.9175756,
+        "longitude": 151.2310402
+      },
+      {
+        "latitude": -33.9177355,
+        "longitude": 151.231013
+      },
+      {
+        "latitude": -33.9176973,
+        "longitude": 151.2307564
+      },
+      {
+        "latitude": -33.9177432,
+        "longitude": 151.2307487
+      },
+      {
+        "latitude": -33.917722,
+        "longitude": 151.2306428
+      },
+      {
+        "latitude": -33.9177155,
+        "longitude": 151.230582
+      },
+      {
+        "latitude": -33.9176276,
+        "longitude": 151.2299352
+      },
+      {
+        "latitude": -33.9176236,
+        "longitude": 151.2299093
+      },
+      {
+        "latitude": -33.9174692,
+        "longitude": 151.2299358
+      },
+      {
+        "latitude": -33.917427,
+        "longitude": 151.229943
+      }
+    ],
+    "holes": [],
+    "name": "Robert Webster - G14",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9175091,
+        "longitude": 151.2305695
+      },
+      {
+        "latitude": -33.9174801,
+        "longitude": 151.230572
+      },
+      {
+        "latitude": -33.9173128,
+        "longitude": 151.2305992
+      },
+      {
+        "latitude": -33.9173396,
+        "longitude": 151.2307952
+      },
+      {
+        "latitude": -33.917505,
+        "longitude": 151.2307626
+      },
+      {
+        "latitude": -33.9175353,
+        "longitude": 151.2307563
+      },
+      {
+        "latitude": -33.9175249,
+        "longitude": 151.2306765
+      },
+      {
+        "latitude": -33.9175091,
+        "longitude": 151.2305695
+      }
+    ],
+    "holes": [],
+    "name": "Webster Theatres - G15",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9178547,
+        "longitude": 151.2300811
+      },
+      {
+        "latitude": -33.9179146,
+        "longitude": 151.230507
+      },
+      {
+        "latitude": -33.917916,
+        "longitude": 151.2305271
+      },
+      {
+        "latitude": -33.9179174,
+        "longitude": 151.2305437
+      },
+      {
+        "latitude": -33.9179402,
+        "longitude": 151.2307169
+      },
+      {
+        "latitude": -33.9179659,
+        "longitude": 151.230711
+      },
+      {
+        "latitude": -33.917978,
+        "longitude": 151.2307954
+      },
+      {
+        "latitude": -33.918174,
+        "longitude": 151.2307572
+      },
+      {
+        "latitude": -33.9181555,
+        "longitude": 151.2306332
+      },
+      {
+        "latitude": -33.9180629,
+        "longitude": 151.2306507
+      },
+      {
+        "latitude": -33.9180458,
+        "longitude": 151.2305051
+      },
+      {
+        "latitude": -33.9180322,
+        "longitude": 151.230414
+      },
+      {
+        "latitude": -33.9180218,
+        "longitude": 151.2304153
+      },
+      {
+        "latitude": -33.9180173,
+        "longitude": 151.2303862
+      },
+      {
+        "latitude": -33.9180493,
+        "longitude": 151.2303813
+      },
+      {
+        "latitude": -33.9180482,
+        "longitude": 151.2303635
+      },
+      {
+        "latitude": -33.9180302,
+        "longitude": 151.2303486
+      },
+      {
+        "latitude": -33.9180259,
+        "longitude": 151.2303199
+      },
+      {
+        "latitude": -33.9180554,
+        "longitude": 151.2303095
+      },
+      {
+        "latitude": -33.9180111,
+        "longitude": 151.2300548
+      },
+      {
+        "latitude": -33.9179124,
+        "longitude": 151.2300721
+      },
+      {
+        "latitude": -33.9178547,
+        "longitude": 151.2300811
+      }
+    ],
+    "holes": [],
+    "name": "Anita B. Lawrence Centre (East & Centre Wing) - H13",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9179124,
+        "longitude": 151.2300721
+      },
+      {
+        "latitude": -33.9179087,
+        "longitude": 151.2300052
+      },
+      {
+        "latitude": -33.9180045,
+        "longitude": 151.2299779
+      },
+      {
+        "latitude": -33.9179829,
+        "longitude": 151.229813
+      },
+      {
+        "latitude": -33.9179734,
+        "longitude": 151.2297361
+      },
+      {
+        "latitude": -33.9180428,
+        "longitude": 151.2297088
+      },
+      {
+        "latitude": -33.9180309,
+        "longitude": 151.2296667
+      },
+      {
+        "latitude": -33.9180215,
+        "longitude": 151.2296362
+      },
+      {
+        "latitude": -33.9180141,
+        "longitude": 151.2296044
+      },
+      {
+        "latitude": -33.9179912,
+        "longitude": 151.2294998
+      },
+      {
+        "latitude": -33.9179626,
+        "longitude": 151.2293986
+      },
+      {
+        "latitude": -33.9179362,
+        "longitude": 151.2294047
+      },
+      {
+        "latitude": -33.9179302,
+        "longitude": 151.2293676
+      },
+      {
+        "latitude": -33.9179273,
+        "longitude": 151.2293497
+      },
+      {
+        "latitude": -33.9179062,
+        "longitude": 151.229351
+      },
+      {
+        "latitude": -33.9179042,
+        "longitude": 151.2293251
+      },
+      {
+        "latitude": -33.9178871,
+        "longitude": 151.2291971
+      },
+      {
+        "latitude": -33.9178817,
+        "longitude": 151.2291713
+      },
+      {
+        "latitude": -33.9177486,
+        "longitude": 151.2291942
+      },
+      {
+        "latitude": -33.9177779,
+        "longitude": 151.2294009
+      },
+      {
+        "latitude": -33.9178386,
+        "longitude": 151.2298435
+      },
+      {
+        "latitude": -33.9178547,
+        "longitude": 151.2300811
+      },
+      {
+        "latitude": -33.9179124,
+        "longitude": 151.2300721
+      }
+    ],
+    "holes": [],
+    "name": "Anita B. Lawrence Centre (West Wing) - H13",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.918459,
+        "longitude": 151.2290826
+      },
+      {
+        "latitude": -33.9179567,
+        "longitude": 151.2291836
+      },
+      {
+        "latitude": -33.9178871,
+        "longitude": 151.2291971
+      },
+      {
+        "latitude": -33.9179042,
+        "longitude": 151.2293251
+      },
+      {
+        "latitude": -33.9179774,
+        "longitude": 151.229311
+      },
+      {
+        "latitude": -33.9181922,
+        "longitude": 151.2292694
+      },
+      {
+        "latitude": -33.9181982,
+        "longitude": 151.2293148
+      },
+      {
+        "latitude": -33.9182598,
+        "longitude": 151.2293029
+      },
+      {
+        "latitude": -33.918254,
+        "longitude": 151.2292588
+      },
+      {
+        "latitude": -33.9184767,
+        "longitude": 151.2292158
+      },
+      {
+        "latitude": -33.918459,
+        "longitude": 151.2290826
+      }
+    ],
+    "holes": [],
+    "name": "Newton - J12",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9181247,
+        "longitude": 151.2299852
+      },
+      {
+        "latitude": -33.9182693,
+        "longitude": 151.2300526
+      },
+      {
+        "latitude": -33.918281,
+        "longitude": 151.2301661
+      },
+      {
+        "latitude": -33.9181665,
+        "longitude": 151.2302871
+      },
+      {
+        "latitude": -33.9181469,
+        "longitude": 151.2302586
+      },
+      {
+        "latitude": -33.9181257,
+        "longitude": 151.2302231
+      },
+      {
+        "latitude": -33.9181124,
+        "longitude": 151.2301885
+      },
+      {
+        "latitude": -33.9181016,
+        "longitude": 151.2301438
+      },
+      {
+        "latitude": -33.9181001,
+        "longitude": 151.2300965
+      },
+      {
+        "latitude": -33.918104,
+        "longitude": 151.2300512
+      },
+      {
+        "latitude": -33.9181121,
+        "longitude": 151.2300162
+      },
+      {
+        "latitude": -33.9181247,
+        "longitude": 151.2299852
+      }
+    ],
+    "holes": [],
+    "name": "Keith Burrows Theatre - J14",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.918281,
+        "longitude": 151.2301661
+      },
+      {
+        "latitude": -33.9182959,
+        "longitude": 151.2302663
+      },
+      {
+        "latitude": -33.9183224,
+        "longitude": 151.2302626
+      },
+      {
+        "latitude": -33.9183254,
+        "longitude": 151.2302875
+      },
+      {
+        "latitude": -33.918378,
+        "longitude": 151.2302791
+      },
+      {
+        "latitude": -33.9183747,
+        "longitude": 151.2302482
+      },
+      {
+        "latitude": -33.9184404,
+        "longitude": 151.2302321
+      },
+      {
+        "latitude": -33.9184437,
+        "longitude": 151.2302067
+      },
+      {
+        "latitude": -33.918537,
+        "longitude": 151.2302126
+      },
+      {
+        "latitude": -33.9185011,
+        "longitude": 151.2299589
+      },
+      {
+        "latitude": -33.9183913,
+        "longitude": 151.2300166
+      },
+      {
+        "latitude": -33.918374,
+        "longitude": 151.2299738
+      },
+      {
+        "latitude": -33.9182676,
+        "longitude": 151.2300348
+      },
+      {
+        "latitude": -33.9182693,
+        "longitude": 151.2300526
+      },
+      {
+        "latitude": -33.918281,
+        "longitude": 151.2301661
+      }
+    ],
+    "holes": [],
+    "name": "Physics Theatre - K14",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9184421,
+        "longitude": 151.2309947
+      },
+      {
+        "latitude": -33.9187761,
+        "longitude": 151.2309347
+      },
+      {
+        "latitude": -33.9187806,
+        "longitude": 151.231204
+      },
+      {
+        "latitude": -33.9184835,
+        "longitude": 151.2312594
+      },
+      {
+        "latitude": -33.918444,
+        "longitude": 151.2310045
+      },
+      {
+        "latitude": -33.9184421,
+        "longitude": 151.2309947
+      }
+    ],
+    "holes": [],
+    "name": "John Lions Garden",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9182417,
+        "longitude": 151.2308731
+      },
+      {
+        "latitude": -33.9187942,
+        "longitude": 151.2307646
+      },
+      {
+        "latitude": -33.9187342,
+        "longitude": 151.2302683
+      },
+      {
+        "latitude": -33.9187052,
+        "longitude": 151.230271
+      },
+      {
+        "latitude": -33.9186962,
+        "longitude": 151.2302051
+      },
+      {
+        "latitude": -33.9185739,
+        "longitude": 151.2293054
+      },
+      {
+        "latitude": -33.9185049,
+        "longitude": 151.2293162
+      },
+      {
+        "latitude": -33.9184915,
+        "longitude": 151.229233
+      },
+      {
+        "latitude": -33.9184337,
+        "longitude": 151.2292411
+      },
+      {
+        "latitude": -33.918447,
+        "longitude": 151.2293215
+      },
+      {
+        "latitude": -33.9180375,
+        "longitude": 151.2293966
+      },
+      {
+        "latitude": -33.9180542,
+        "longitude": 151.2295442
+      },
+      {
+        "latitude": -33.9184703,
+        "longitude": 151.229465
+      },
+      {
+        "latitude": -33.9184733,
+        "longitude": 151.2294906
+      },
+      {
+        "latitude": -33.918476,
+        "longitude": 151.2295133
+      },
+      {
+        "latitude": -33.9184259,
+        "longitude": 151.2295227
+      },
+      {
+        "latitude": -33.9184481,
+        "longitude": 151.2297185
+      },
+      {
+        "latitude": -33.9180865,
+        "longitude": 151.2297869
+      },
+      {
+        "latitude": -33.9181043,
+        "longitude": 151.2299317
+      },
+      {
+        "latitude": -33.9185183,
+        "longitude": 151.2298513
+      },
+      {
+        "latitude": -33.9185294,
+        "longitude": 151.2299384
+      },
+      {
+        "latitude": -33.9185011,
+        "longitude": 151.2299589
+      },
+      {
+        "latitude": -33.918537,
+        "longitude": 151.2302126
+      },
+      {
+        "latitude": -33.9185342,
+        "longitude": 151.2302471
+      },
+      {
+        "latitude": -33.918378,
+        "longitude": 151.2302791
+      },
+      {
+        "latitude": -33.9183254,
+        "longitude": 151.2302875
+      },
+      {
+        "latitude": -33.9181543,
+        "longitude": 151.2303206
+      },
+      {
+        "latitude": -33.9181571,
+        "longitude": 151.2303428
+      },
+      {
+        "latitude": -33.9181699,
+        "longitude": 151.2304427
+      },
+      {
+        "latitude": -33.9182117,
+        "longitude": 151.2304351
+      },
+      {
+        "latitude": -33.9183156,
+        "longitude": 151.2304163
+      },
+      {
+        "latitude": -33.9184882,
+        "longitude": 151.2303851
+      },
+      {
+        "latitude": -33.9186218,
+        "longitude": 151.2303609
+      },
+      {
+        "latitude": -33.9186307,
+        "longitude": 151.2304293
+      },
+      {
+        "latitude": -33.9185806,
+        "longitude": 151.2304373
+      },
+      {
+        "latitude": -33.9186062,
+        "longitude": 151.2306465
+      },
+      {
+        "latitude": -33.9182232,
+        "longitude": 151.2307292
+      },
+      {
+        "latitude": -33.9182417,
+        "longitude": 151.2308731
+      }
+    ],
+    "holes": [],
+    "name": "Old Main - K15",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9181755,
+        "longitude": 151.2306868
+      },
+      {
+        "latitude": -33.9185628,
+        "longitude": 151.2306144
+      },
+      {
+        "latitude": -33.9185338,
+        "longitude": 151.2304212
+      },
+      {
+        "latitude": -33.9184882,
+        "longitude": 151.2303851
+      },
+      {
+        "latitude": -33.9183156,
+        "longitude": 151.2304163
+      },
+      {
+        "latitude": -33.9183224,
+        "longitude": 151.2304615
+      },
+      {
+        "latitude": -33.9181465,
+        "longitude": 151.230495
+      },
+      {
+        "latitude": -33.9181755,
+        "longitude": 151.2306868
+      }
+    ],
+    "holes": [],
+    "name": "Naked Lady Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9170775,
+        "longitude": 151.2292734
+      },
+      {
+        "latitude": -33.9173102,
+        "longitude": 151.2292276
+      },
+      {
+        "latitude": -33.9173324,
+        "longitude": 151.2292232
+      },
+      {
+        "latitude": -33.9173161,
+        "longitude": 151.2291035
+      },
+      {
+        "latitude": -33.9174068,
+        "longitude": 151.2290856
+      },
+      {
+        "latitude": -33.9173982,
+        "longitude": 151.229022
+      },
+      {
+        "latitude": -33.9173968,
+        "longitude": 151.2290118
+      },
+      {
+        "latitude": -33.9174371,
+        "longitude": 151.2290039
+      },
+      {
+        "latitude": -33.9173878,
+        "longitude": 151.2286414
+      },
+      {
+        "latitude": -33.9173493,
+        "longitude": 151.2283581
+      },
+      {
+        "latitude": -33.9172429,
+        "longitude": 151.2283791
+      },
+      {
+        "latitude": -33.9172446,
+        "longitude": 151.2283921
+      },
+      {
+        "latitude": -33.9172296,
+        "longitude": 151.2283951
+      },
+      {
+        "latitude": -33.9172218,
+        "longitude": 151.2283375
+      },
+      {
+        "latitude": -33.9170584,
+        "longitude": 151.2283697
+      },
+      {
+        "latitude": -33.917061,
+        "longitude": 151.2283889
+      },
+      {
+        "latitude": -33.9169653,
+        "longitude": 151.2284077
+      },
+      {
+        "latitude": -33.9169972,
+        "longitude": 151.2286431
+      },
+      {
+        "latitude": -33.9170923,
+        "longitude": 151.2286244
+      },
+      {
+        "latitude": -33.9171097,
+        "longitude": 151.2287531
+      },
+      {
+        "latitude": -33.9170095,
+        "longitude": 151.2287729
+      },
+      {
+        "latitude": -33.9170775,
+        "longitude": 151.2292734
+      }
+    ],
+    "holes": [],
+    "name": "June Griffith Building - F10",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9173673,
+        "longitude": 151.2341451
+      },
+      {
+        "latitude": -33.9171596,
+        "longitude": 151.2341846
+      },
+      {
+        "latitude": -33.9170053,
+        "longitude": 151.2342166
+      },
+      {
+        "latitude": -33.9169737,
+        "longitude": 151.233995
+      },
+      {
+        "latitude": -33.9170879,
+        "longitude": 151.2339735
+      },
+      {
+        "latitude": -33.9171284,
+        "longitude": 151.2339659
+      },
+      {
+        "latitude": -33.9172127,
+        "longitude": 151.23395
+      },
+      {
+        "latitude": -33.9173372,
+        "longitude": 151.2339244
+      },
+      {
+        "latitude": -33.9173673,
+        "longitude": 151.2341451
+      }
+    ],
+    "holes": [],
+    "name": "Matthews Theatres",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9193115,
+        "longitude": 151.2270437
+      },
+      {
+        "latitude": -33.9187523,
+        "longitude": 151.2269491
+      },
+      {
+        "latitude": -33.9187963,
+        "longitude": 151.2265719
+      },
+      {
+        "latitude": -33.9192325,
+        "longitude": 151.2266458
+      },
+      {
+        "latitude": -33.9192263,
+        "longitude": 151.2266993
+      },
+      {
+        "latitude": -33.9193058,
+        "longitude": 151.2267128
+      },
+      {
+        "latitude": -33.9193002,
+        "longitude": 151.2267614
+      },
+      {
+        "latitude": -33.9193435,
+        "longitude": 151.2267687
+      },
+      {
+        "latitude": -33.9193115,
+        "longitude": 151.2270437
+      }
+    ],
+    "holes": [],
+    "name": "Warrane College - M7",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.917286,
+        "longitude": 151.225382
+      },
+      {
+        "latitude": -33.9176311,
+        "longitude": 151.2253169
+      },
+      {
+        "latitude": -33.9176882,
+        "longitude": 151.2257566
+      },
+      {
+        "latitude": -33.9176714,
+        "longitude": 151.2257598
+      },
+      {
+        "latitude": -33.9176748,
+        "longitude": 151.2257878
+      },
+      {
+        "latitude": -33.9176835,
+        "longitude": 151.2257883
+      },
+      {
+        "latitude": -33.9176856,
+        "longitude": 151.2257965
+      },
+      {
+        "latitude": -33.9176662,
+        "longitude": 151.2257998
+      },
+      {
+        "latitude": -33.9175789,
+        "longitude": 151.2258176
+      },
+      {
+        "latitude": -33.9175803,
+        "longitude": 151.22583
+      },
+      {
+        "latitude": -33.9175647,
+        "longitude": 151.2258339
+      },
+      {
+        "latitude": -33.9175657,
+        "longitude": 151.2258456
+      },
+      {
+        "latitude": -33.9173499,
+        "longitude": 151.2258857
+      },
+      {
+        "latitude": -33.9173343,
+        "longitude": 151.2257819
+      },
+      {
+        "latitude": -33.9174101,
+        "longitude": 151.2257694
+      },
+      {
+        "latitude": -33.9175792,
+        "longitude": 151.2257375
+      },
+      {
+        "latitude": -33.9175427,
+        "longitude": 151.225456
+      },
+      {
+        "latitude": -33.9173732,
+        "longitude": 151.225488
+      },
+      {
+        "latitude": -33.9173016,
+        "longitude": 151.2255015
+      },
+      {
+        "latitude": -33.917286,
+        "longitude": 151.225382
+      }
+    ],
+    "holes": [],
+    "name": "New College Village - H3",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9180859,
+        "longitude": 151.2268193
+      },
+      {
+        "latitude": -33.9180977,
+        "longitude": 151.2268214
+      },
+      {
+        "latitude": -33.9183282,
+        "longitude": 151.2268611
+      },
+      {
+        "latitude": -33.9183267,
+        "longitude": 151.2268736
+      },
+      {
+        "latitude": -33.9184116,
+        "longitude": 151.2268883
+      },
+      {
+        "latitude": -33.9184129,
+        "longitude": 151.2268775
+      },
+      {
+        "latitude": -33.9186584,
+        "longitude": 151.2269197
+      },
+      {
+        "latitude": -33.9186731,
+        "longitude": 151.2267954
+      },
+      {
+        "latitude": -33.9186877,
+        "longitude": 151.2267979
+      },
+      {
+        "latitude": -33.918703,
+        "longitude": 151.2266694
+      },
+      {
+        "latitude": -33.9186906,
+        "longitude": 151.2266673
+      },
+      {
+        "latitude": -33.9187055,
+        "longitude": 151.2265415
+      },
+      {
+        "latitude": -33.9184593,
+        "longitude": 151.2264991
+      },
+      {
+        "latitude": -33.9184606,
+        "longitude": 151.2264879
+      },
+      {
+        "latitude": -33.9183787,
+        "longitude": 151.2264737
+      },
+      {
+        "latitude": -33.9183774,
+        "longitude": 151.2264845
+      },
+      {
+        "latitude": -33.918131,
+        "longitude": 151.2264421
+      },
+      {
+        "latitude": -33.9181156,
+        "longitude": 151.2265718
+      },
+      {
+        "latitude": -33.9181077,
+        "longitude": 151.2265705
+      },
+      {
+        "latitude": -33.9180932,
+        "longitude": 151.2266933
+      },
+      {
+        "latitude": -33.9181007,
+        "longitude": 151.2266946
+      },
+      {
+        "latitude": -33.9180859,
+        "longitude": 151.2268193
+      }
+    ],
+    "holes": [],
+    "name": "New College - L6",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9191532,
+        "longitude": 151.2275283
+      },
+      {
+        "latitude": -33.9194437,
+        "longitude": 151.2274693
+      },
+      {
+        "latitude": -33.9194871,
+        "longitude": 151.2277657
+      },
+      {
+        "latitude": -33.9194982,
+        "longitude": 151.2277657
+      },
+      {
+        "latitude": -33.9195639,
+        "longitude": 151.2282257
+      },
+      {
+        "latitude": -33.9194359,
+        "longitude": 151.2282498
+      },
+      {
+        "latitude": -33.9194414,
+        "longitude": 151.228282
+      },
+      {
+        "latitude": -33.9193813,
+        "longitude": 151.2282941
+      },
+      {
+        "latitude": -33.9193858,
+        "longitude": 151.2283209
+      },
+      {
+        "latitude": -33.919329,
+        "longitude": 151.2283303
+      },
+      {
+        "latitude": -33.9193268,
+        "longitude": 151.2283062
+      },
+      {
+        "latitude": -33.9192656,
+        "longitude": 151.2283169
+      },
+      {
+        "latitude": -33.9192511,
+        "longitude": 151.2282069
+      },
+      {
+        "latitude": -33.9192957,
+        "longitude": 151.2281989
+      },
+      {
+        "latitude": -33.9192856,
+        "longitude": 151.2281063
+      },
+      {
+        "latitude": -33.9192378,
+        "longitude": 151.2281157
+      },
+      {
+        "latitude": -33.9192244,
+        "longitude": 151.2280084
+      },
+      {
+        "latitude": -33.9192689,
+        "longitude": 151.227999
+      },
+      {
+        "latitude": -33.9192567,
+        "longitude": 151.2279065
+      },
+      {
+        "latitude": -33.9192122,
+        "longitude": 151.2279146
+      },
+      {
+        "latitude": -33.9191955,
+        "longitude": 151.2278032
+      },
+      {
+        "latitude": -33.9192478,
+        "longitude": 151.2277925
+      },
+      {
+        "latitude": -33.9192389,
+        "longitude": 151.2277241
+      },
+      {
+        "latitude": -33.9191799,
+        "longitude": 151.2277362
+      },
+      {
+        "latitude": -33.9191532,
+        "longitude": 151.2275283
+      }
+    ],
+    "holes": [],
+    "name": "Shalom College - N9",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9195015,
+        "longitude": 151.2286762
+      },
+      {
+        "latitude": -33.9195671,
+        "longitude": 151.228665
+      },
+      {
+        "latitude": -33.9195563,
+        "longitude": 151.2285864
+      },
+      {
+        "latitude": -33.9195672,
+        "longitude": 151.2285851
+      },
+      {
+        "latitude": -33.9195476,
+        "longitude": 151.2284287
+      },
+      {
+        "latitude": -33.919535,
+        "longitude": 151.2284323
+      },
+      {
+        "latitude": -33.9195225,
+        "longitude": 151.2283537
+      },
+      {
+        "latitude": -33.9194595,
+        "longitude": 151.2283679
+      },
+      {
+        "latitude": -33.9194548,
+        "longitude": 151.2283383
+      },
+      {
+        "latitude": -33.9193291,
+        "longitude": 151.2283645
+      },
+      {
+        "latitude": -33.9193325,
+        "longitude": 151.2283929
+      },
+      {
+        "latitude": -33.9192681,
+        "longitude": 151.228403
+      },
+      {
+        "latitude": -33.9192897,
+        "longitude": 151.2285547
+      },
+      {
+        "latitude": -33.9192993,
+        "longitude": 151.2285527
+      },
+      {
+        "latitude": -33.9193194,
+        "longitude": 151.2287079
+      },
+      {
+        "latitude": -33.919312,
+        "longitude": 151.2287084
+      },
+      {
+        "latitude": -33.9193135,
+        "longitude": 151.2287161
+      },
+      {
+        "latitude": -33.9192997,
+        "longitude": 151.2287185
+      },
+      {
+        "latitude": -33.9193098,
+        "longitude": 151.2287949
+      },
+      {
+        "latitude": -33.9194506,
+        "longitude": 151.2287627
+      },
+      {
+        "latitude": -33.9194546,
+        "longitude": 151.2287929
+      },
+      {
+        "latitude": -33.9194362,
+        "longitude": 151.2287965
+      },
+      {
+        "latitude": -33.9194427,
+        "longitude": 151.228845
+      },
+      {
+        "latitude": -33.9194465,
+        "longitude": 151.2288747
+      },
+      {
+        "latitude": -33.9194776,
+        "longitude": 151.2288677
+      },
+      {
+        "latitude": -33.9194929,
+        "longitude": 151.2289743
+      },
+      {
+        "latitude": -33.9194277,
+        "longitude": 151.2289858
+      },
+      {
+        "latitude": -33.9194335,
+        "longitude": 151.2290315
+      },
+      {
+        "latitude": -33.9194045,
+        "longitude": 151.2290384
+      },
+      {
+        "latitude": -33.9193939,
+        "longitude": 151.2289535
+      },
+      {
+        "latitude": -33.9193773,
+        "longitude": 151.2289565
+      },
+      {
+        "latitude": -33.919365,
+        "longitude": 151.2288575
+      },
+      {
+        "latitude": -33.9193589,
+        "longitude": 151.2288105
+      },
+      {
+        "latitude": -33.9192927,
+        "longitude": 151.228823
+      },
+      {
+        "latitude": -33.9192986,
+        "longitude": 151.2288681
+      },
+      {
+        "latitude": -33.9193089,
+        "longitude": 151.2289514
+      },
+      {
+        "latitude": -33.9193296,
+        "longitude": 151.2289477
+      },
+      {
+        "latitude": -33.919342,
+        "longitude": 151.2290472
+      },
+      {
+        "latitude": -33.9193579,
+        "longitude": 151.2290444
+      },
+      {
+        "latitude": -33.9193993,
+        "longitude": 151.229351
+      },
+      {
+        "latitude": -33.919413,
+        "longitude": 151.2293479
+      },
+      {
+        "latitude": -33.9194228,
+        "longitude": 151.2294224
+      },
+      {
+        "latitude": -33.9193936,
+        "longitude": 151.2294281
+      },
+      {
+        "latitude": -33.9194145,
+        "longitude": 151.2295794
+      },
+      {
+        "latitude": -33.9194287,
+        "longitude": 151.2295773
+      },
+      {
+        "latitude": -33.9194389,
+        "longitude": 151.2296539
+      },
+      {
+        "latitude": -33.9195645,
+        "longitude": 151.2296297
+      },
+      {
+        "latitude": -33.9195677,
+        "longitude": 151.2296578
+      },
+      {
+        "latitude": -33.9196972,
+        "longitude": 151.2296336
+      },
+      {
+        "latitude": -33.9196868,
+        "longitude": 151.2295566
+      },
+      {
+        "latitude": -33.9196986,
+        "longitude": 151.2295556
+      },
+      {
+        "latitude": -33.9196784,
+        "longitude": 151.229401
+      },
+      {
+        "latitude": -33.9196661,
+        "longitude": 151.2294028
+      },
+      {
+        "latitude": -33.9196546,
+        "longitude": 151.2293274
+      },
+      {
+        "latitude": -33.9195906,
+        "longitude": 151.229344
+      },
+      {
+        "latitude": -33.9196014,
+        "longitude": 151.2294163
+      },
+      {
+        "latitude": -33.9196137,
+        "longitude": 151.2294138
+      },
+      {
+        "latitude": -33.9196321,
+        "longitude": 151.2295652
+      },
+      {
+        "latitude": -33.9195602,
+        "longitude": 151.2295808
+      },
+      {
+        "latitude": -33.9195555,
+        "longitude": 151.229552
+      },
+      {
+        "latitude": -33.9194792,
+        "longitude": 151.2295662
+      },
+      {
+        "latitude": -33.9194591,
+        "longitude": 151.2294166
+      },
+      {
+        "latitude": -33.9194876,
+        "longitude": 151.2294121
+      },
+      {
+        "latitude": -33.9194775,
+        "longitude": 151.229333
+      },
+      {
+        "latitude": -33.9194642,
+        "longitude": 151.229336
+      },
+      {
+        "latitude": -33.9194345,
+        "longitude": 151.2291153
+      },
+      {
+        "latitude": -33.9194465,
+        "longitude": 151.2291124
+      },
+      {
+        "latitude": -33.9194387,
+        "longitude": 151.2290631
+      },
+      {
+        "latitude": -33.9195032,
+        "longitude": 151.2290509
+      },
+      {
+        "latitude": -33.9195005,
+        "longitude": 151.2290204
+      },
+      {
+        "latitude": -33.919562,
+        "longitude": 151.2290065
+      },
+      {
+        "latitude": -33.9195655,
+        "longitude": 151.2290288
+      },
+      {
+        "latitude": -33.9196307,
+        "longitude": 151.2290151
+      },
+      {
+        "latitude": -33.9196208,
+        "longitude": 151.2289384
+      },
+      {
+        "latitude": -33.9195535,
+        "longitude": 151.228949
+      },
+      {
+        "latitude": -33.9195416,
+        "longitude": 151.2288511
+      },
+      {
+        "latitude": -33.9195127,
+        "longitude": 151.2288573
+      },
+      {
+        "latitude": -33.9195085,
+        "longitude": 151.2288345
+      },
+      {
+        "latitude": -33.9195044,
+        "longitude": 151.2287845
+      },
+      {
+        "latitude": -33.9195807,
+        "longitude": 151.2287708
+      },
+      {
+        "latitude": -33.9195704,
+        "longitude": 151.2286913
+      },
+      {
+        "latitude": -33.9194428,
+        "longitude": 151.2287148
+      },
+      {
+        "latitude": -33.9194394,
+        "longitude": 151.2286832
+      },
+      {
+        "latitude": -33.919396,
+        "longitude": 151.2286916
+      },
+      {
+        "latitude": -33.9193862,
+        "longitude": 151.228619
+      },
+      {
+        "latitude": -33.9193756,
+        "longitude": 151.2286211
+      },
+      {
+        "latitude": -33.9193654,
+        "longitude": 151.2285393
+      },
+      {
+        "latitude": -33.9193535,
+        "longitude": 151.2285413
+      },
+      {
+        "latitude": -33.9193419,
+        "longitude": 151.2284428
+      },
+      {
+        "latitude": -33.9194651,
+        "longitude": 151.2284175
+      },
+      {
+        "latitude": -33.919469,
+        "longitude": 151.2284466
+      },
+      {
+        "latitude": -33.9194795,
+        "longitude": 151.2284437
+      },
+      {
+        "latitude": -33.9195018,
+        "longitude": 151.2285951
+      },
+      {
+        "latitude": -33.9194903,
+        "longitude": 151.2285979
+      },
+      {
+        "latitude": -33.9195015,
+        "longitude": 151.2286762
+      }
+    ],
+    "holes": [],
+    "name": "Barker Street Apartments - N13",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9191703,
+        "longitude": 151.2275052
+      },
+      {
+        "latitude": -33.9194667,
+        "longitude": 151.2274536
+      },
+      {
+        "latitude": -33.9194234,
+        "longitude": 151.2270956
+      },
+      {
+        "latitude": -33.919288,
+        "longitude": 151.2271256
+      },
+      {
+        "latitude": -33.9193181,
+        "longitude": 151.2273921
+      },
+      {
+        "latitude": -33.9192092,
+        "longitude": 151.2274196
+      },
+      {
+        "latitude": -33.9192071,
+        "longitude": 151.2274021
+      },
+      {
+        "latitude": -33.9191589,
+        "longitude": 151.2274105
+      },
+      {
+        "latitude": -33.9191703,
+        "longitude": 151.2275052
+      }
+    ],
+    "holes": [],
+    "name": "SDN House at Pooh Corner",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.917587,
+        "longitude": 151.2322839
+      },
+      {
+        "latitude": -33.9176281,
+        "longitude": 151.2325598
+      },
+      {
+        "latitude": -33.9176653,
+        "longitude": 151.2328097
+      },
+      {
+        "latitude": -33.917566,
+        "longitude": 151.2328312
+      },
+      {
+        "latitude": -33.9175601,
+        "longitude": 151.2327915
+      },
+      {
+        "latitude": -33.9175312,
+        "longitude": 151.2327977
+      },
+      {
+        "latitude": -33.9175396,
+        "longitude": 151.2328543
+      },
+      {
+        "latitude": -33.9175755,
+        "longitude": 151.233096
+      },
+      {
+        "latitude": -33.9174835,
+        "longitude": 151.2331158
+      },
+      {
+        "latitude": -33.9174376,
+        "longitude": 151.2328074
+      },
+      {
+        "latitude": -33.9174221,
+        "longitude": 151.2327029
+      },
+      {
+        "latitude": -33.9174049,
+        "longitude": 151.2325874
+      },
+      {
+        "latitude": -33.9174892,
+        "longitude": 151.2325692
+      },
+      {
+        "latitude": -33.9174824,
+        "longitude": 151.2325241
+      },
+      {
+        "latitude": -33.9175158,
+        "longitude": 151.2325169
+      },
+      {
+        "latitude": -33.9174844,
+        "longitude": 151.2323061
+      },
+      {
+        "latitude": -33.917587,
+        "longitude": 151.2322839
+      }
+    ],
+    "holes": [],
+    "name": "John Goodsell - F20",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9155146,
+        "longitude": 151.226501
+      },
+      {
+        "latitude": -33.9154725,
+        "longitude": 151.2265379
+      },
+      {
+        "latitude": -33.9152796,
+        "longitude": 151.2265788
+      },
+      {
+        "latitude": -33.915268,
+        "longitude": 151.2265083
+      },
+      {
+        "latitude": -33.9151402,
+        "longitude": 151.2264994
+      },
+      {
+        "latitude": -33.9151427,
+        "longitude": 151.2258392
+      },
+      {
+        "latitude": -33.9153836,
+        "longitude": 151.2258416
+      },
+      {
+        "latitude": -33.9153825,
+        "longitude": 151.2259388
+      },
+      {
+        "latitude": -33.91543,
+        "longitude": 151.2259446
+      },
+      {
+        "latitude": -33.9154285,
+        "longitude": 151.2261232
+      },
+      {
+        "latitude": -33.9155197,
+        "longitude": 151.2261237
+      },
+      {
+        "latitude": -33.9155146,
+        "longitude": 151.226501
+      }
+    ],
+    "holes": [],
+    "name": "Swimming Pool - B4",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9154725,
+        "longitude": 151.2265379
+      },
+      {
+        "latitude": -33.9154828,
+        "longitude": 151.2266092
+      },
+      {
+        "latitude": -33.9155029,
+        "longitude": 151.2267479
+      },
+      {
+        "latitude": -33.9155193,
+        "longitude": 151.2268721
+      },
+      {
+        "latitude": -33.9155209,
+        "longitude": 151.2268841
+      },
+      {
+        "latitude": -33.9154501,
+        "longitude": 151.2268972
+      },
+      {
+        "latitude": -33.9154549,
+        "longitude": 151.2269357
+      },
+      {
+        "latitude": -33.9154197,
+        "longitude": 151.2269439
+      },
+      {
+        "latitude": -33.9154469,
+        "longitude": 151.2271528
+      },
+      {
+        "latitude": -33.9153657,
+        "longitude": 151.2271636
+      },
+      {
+        "latitude": -33.9153689,
+        "longitude": 151.227198
+      },
+      {
+        "latitude": -33.9153563,
+        "longitude": 151.2272021
+      },
+      {
+        "latitude": -33.9153931,
+        "longitude": 151.2274548
+      },
+      {
+        "latitude": -33.9152495,
+        "longitude": 151.2274833
+      },
+      {
+        "latitude": -33.9151412,
+        "longitude": 151.226699
+      },
+      {
+        "latitude": -33.9151288,
+        "longitude": 151.226609
+      },
+      {
+        "latitude": -33.9152796,
+        "longitude": 151.2265788
+      },
+      {
+        "latitude": -33.9154725,
+        "longitude": 151.2265379
+      }
+    ],
+    "holes": [],
+    "name": "Gym - B5, B6, B7",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9169822,
+        "longitude": 151.2315168
+      },
+      {
+        "latitude": -33.9172454,
+        "longitude": 151.2314642
+      },
+      {
+        "latitude": -33.9172119,
+        "longitude": 151.2312204
+      },
+      {
+        "latitude": -33.9172074,
+        "longitude": 151.2311876
+      },
+      {
+        "latitude": -33.9172024,
+        "longitude": 151.2311498
+      },
+      {
+        "latitude": -33.917136,
+        "longitude": 151.230649
+      },
+      {
+        "latitude": -33.9167566,
+        "longitude": 151.2307219
+      },
+      {
+        "latitude": -33.916804,
+        "longitude": 151.2310797
+      },
+      {
+        "latitude": -33.916829,
+        "longitude": 151.2312629
+      },
+      {
+        "latitude": -33.9168935,
+        "longitude": 151.2313649
+      },
+      {
+        "latitude": -33.9169171,
+        "longitude": 151.231404
+      },
+      {
+        "latitude": -33.9169822,
+        "longitude": 151.2315168
+      }
+    ],
+    "holes": [],
+    "name": "Helen Maguire Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.918095,
+        "longitude": 151.2335853
+      },
+      {
+        "latitude": -33.9185099,
+        "longitude": 151.2335045
+      },
+      {
+        "latitude": -33.9184588,
+        "longitude": 151.2331228
+      },
+      {
+        "latitude": -33.9184389,
+        "longitude": 151.2329741
+      },
+      {
+        "latitude": -33.9182775,
+        "longitude": 151.2330055
+      },
+      {
+        "latitude": -33.9182962,
+        "longitude": 151.2331448
+      },
+      {
+        "latitude": -33.9180426,
+        "longitude": 151.2331942
+      },
+      {
+        "latitude": -33.918095,
+        "longitude": 151.2335853
+      }
+    ],
+    "holes": [],
+    "name": "Vallentine Annexe - H22",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9180336,
+        "longitude": 151.2344551
+      },
+      {
+        "latitude": -33.918231,
+        "longitude": 151.2343907
+      },
+      {
+        "latitude": -33.9181403,
+        "longitude": 151.2337421
+      },
+      {
+        "latitude": -33.9179439,
+        "longitude": 151.2337826
+      },
+      {
+        "latitude": -33.9180336,
+        "longitude": 151.2344551
+      }
+    ],
+    "holes": [],
+    "name": "Solar Industrial Research Facility (SIRF) - G23",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9178941,
+        "longitude": 151.2271936
+      },
+      {
+        "latitude": -33.9178273,
+        "longitude": 151.2271092
+      },
+      {
+        "latitude": -33.9178311,
+        "longitude": 151.2271518
+      },
+      {
+        "latitude": -33.9175721,
+        "longitude": 151.2272072
+      },
+      {
+        "latitude": -33.9175418,
+        "longitude": 151.2270008
+      },
+      {
+        "latitude": -33.9174853,
+        "longitude": 151.2265815
+      },
+      {
+        "latitude": -33.9174665,
+        "longitude": 151.2264242
+      },
+      {
+        "latitude": -33.9174449,
+        "longitude": 151.2262595
+      },
+      {
+        "latitude": -33.9176758,
+        "longitude": 151.2264731
+      },
+      {
+        "latitude": -33.9177555,
+        "longitude": 151.2263437
+      },
+      {
+        "latitude": -33.9177735,
+        "longitude": 151.2264701
+      },
+      {
+        "latitude": -33.9177486,
+        "longitude": 151.2265133
+      },
+      {
+        "latitude": -33.9177699,
+        "longitude": 151.2265286
+      },
+      {
+        "latitude": -33.9178164,
+        "longitude": 151.2264504
+      },
+      {
+        "latitude": -33.917967,
+        "longitude": 151.2264229
+      },
+      {
+        "latitude": -33.9178966,
+        "longitude": 151.2265066
+      },
+      {
+        "latitude": -33.9178865,
+        "longitude": 151.2265083
+      },
+      {
+        "latitude": -33.9178875,
+        "longitude": 151.2265211
+      },
+      {
+        "latitude": -33.917899,
+        "longitude": 151.2265188
+      },
+      {
+        "latitude": -33.9179578,
+        "longitude": 151.2269704
+      },
+      {
+        "latitude": -33.9179605,
+        "longitude": 151.2269932
+      },
+      {
+        "latitude": -33.9180132,
+        "longitude": 151.22706
+      },
+      {
+        "latitude": -33.9178941,
+        "longitude": 151.2271936
+      }
+    ],
+    "holes": [],
+    "name": "Tyree Energy Technologies Building - H6",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9164079,
+        "longitude": 151.2311737
+      },
+      {
+        "latitude": -33.9164575,
+        "longitude": 151.2315436
+      },
+      {
+        "latitude": -33.9164846,
+        "longitude": 151.2315383
+      },
+      {
+        "latitude": -33.9167705,
+        "longitude": 151.2314828
+      },
+      {
+        "latitude": -33.916721,
+        "longitude": 151.2311128
+      },
+      {
+        "latitude": -33.9166529,
+        "longitude": 151.2311261
+      },
+      {
+        "latitude": -33.9164079,
+        "longitude": 151.2311737
+      }
+    ],
+    "holes": [],
+    "name": "Goldstein Dining Hall - D16",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9184696,
+        "longitude": 151.2354355
+      },
+      {
+        "latitude": -33.9182436,
+        "longitude": 151.2354854
+      },
+      {
+        "latitude": -33.9182462,
+        "longitude": 151.2355018
+      },
+      {
+        "latitude": -33.918188,
+        "longitude": 151.2355141
+      },
+      {
+        "latitude": -33.9181897,
+        "longitude": 151.2355243
+      },
+      {
+        "latitude": -33.9181816,
+        "longitude": 151.2355245
+      },
+      {
+        "latitude": -33.9182382,
+        "longitude": 151.2359178
+      },
+      {
+        "latitude": -33.918264,
+        "longitude": 151.2359376
+      },
+      {
+        "latitude": -33.9183182,
+        "longitude": 151.2359247
+      },
+      {
+        "latitude": -33.9183322,
+        "longitude": 151.2359376
+      },
+      {
+        "latitude": -33.918427,
+        "longitude": 151.2359184
+      },
+      {
+        "latitude": -33.9184241,
+        "longitude": 151.2358989
+      },
+      {
+        "latitude": -33.9184446,
+        "longitude": 151.2358677
+      },
+      {
+        "latitude": -33.9185128,
+        "longitude": 151.2358536
+      },
+      {
+        "latitude": -33.9185194,
+        "longitude": 151.2358956
+      },
+      {
+        "latitude": -33.9187845,
+        "longitude": 151.2358362
+      },
+      {
+        "latitude": -33.9188367,
+        "longitude": 151.2357438
+      },
+      {
+        "latitude": -33.9188018,
+        "longitude": 151.2357159
+      },
+      {
+        "latitude": -33.9188191,
+        "longitude": 151.2356802
+      },
+      {
+        "latitude": -33.9187717,
+        "longitude": 151.2356447
+      },
+      {
+        "latitude": -33.9187254,
+        "longitude": 151.2357202
+      },
+      {
+        "latitude": -33.9185536,
+        "longitude": 151.23576
+      },
+      {
+        "latitude": -33.9185417,
+        "longitude": 151.2356874
+      },
+      {
+        "latitude": -33.9185516,
+        "longitude": 151.235685
+      },
+      {
+        "latitude": -33.9185472,
+        "longitude": 151.2356581
+      },
+      {
+        "latitude": -33.9185601,
+        "longitude": 151.235655
+      },
+      {
+        "latitude": -33.9185455,
+        "longitude": 151.2355648
+      },
+      {
+        "latitude": -33.9185677,
+        "longitude": 151.2355476
+      },
+      {
+        "latitude": -33.9186191,
+        "longitude": 151.2355207
+      },
+      {
+        "latitude": -33.9186581,
+        "longitude": 151.2355103
+      },
+      {
+        "latitude": -33.9186839,
+        "longitude": 151.2355051
+      },
+      {
+        "latitude": -33.918713,
+        "longitude": 151.2355131
+      },
+      {
+        "latitude": -33.9187333,
+        "longitude": 151.2355291
+      },
+      {
+        "latitude": -33.9187434,
+        "longitude": 151.2355435
+      },
+      {
+        "latitude": -33.9187508,
+        "longitude": 151.235566
+      },
+      {
+        "latitude": -33.9187496,
+        "longitude": 151.2356084
+      },
+      {
+        "latitude": -33.9187773,
+        "longitude": 151.235617
+      },
+      {
+        "latitude": -33.9188362,
+        "longitude": 151.2356402
+      },
+      {
+        "latitude": -33.9188729,
+        "longitude": 151.2356547
+      },
+      {
+        "latitude": -33.9188129,
+        "longitude": 151.2352971
+      },
+      {
+        "latitude": -33.9185232,
+        "longitude": 151.2353661
+      },
+      {
+        "latitude": -33.9185262,
+        "longitude": 151.235401
+      },
+      {
+        "latitude": -33.9184667,
+        "longitude": 151.2354174
+      },
+      {
+        "latitude": -33.9184696,
+        "longitude": 151.2354355
+      }
+    ],
+    "holes": [],
+    "name": "Australian Graduate School of Management - G27",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9158012,
+        "longitude": 151.230712
+      },
+      {
+        "latitude": -33.9158933,
+        "longitude": 151.2308525
+      },
+      {
+        "latitude": -33.915974,
+        "longitude": 151.2307723
+      },
+      {
+        "latitude": -33.9158774,
+        "longitude": 151.2306287
+      },
+      {
+        "latitude": -33.9158012,
+        "longitude": 151.230712
+      }
+    ],
+    "holes": [],
+    "name": "Fig Tree Theatre - B14d",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9171559,
+        "longitude": 151.2246523
+      },
+      {
+        "latitude": -33.9174098,
+        "longitude": 151.2246009
+      },
+      {
+        "latitude": -33.9174358,
+        "longitude": 151.2247871
+      },
+      {
+        "latitude": -33.9171819,
+        "longitude": 151.2248386
+      },
+      {
+        "latitude": -33.9171559,
+        "longitude": 151.2246523
+      }
+    ],
+    "holes": [],
+    "name": "University Regiment - H1",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9173845,
+        "longitude": 151.2248214
+      },
+      {
+        "latitude": -33.9175248,
+        "longitude": 151.2247931
+      },
+      {
+        "latitude": -33.9175615,
+        "longitude": 151.2250567
+      },
+      {
+        "latitude": -33.9174212,
+        "longitude": 151.225085
+      },
+      {
+        "latitude": -33.9173845,
+        "longitude": 151.2248214
+      }
+    ],
+    "holes": [],
+    "name": "J2",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9175635,
+        "longitude": 151.2250945
+      },
+      {
+        "latitude": -33.9175803,
+        "longitude": 151.2252194
+      },
+      {
+        "latitude": -33.9173224,
+        "longitude": 151.2252697
+      },
+      {
+        "latitude": -33.9173056,
+        "longitude": 151.2251448
+      },
+      {
+        "latitude": -33.9175635,
+        "longitude": 151.2250945
+      }
+    ],
+    "holes": [],
+    "name": "J2",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9170793,
+        "longitude": 151.2330988
+      },
+      {
+        "latitude": -33.9170995,
+        "longitude": 151.2332433
+      },
+      {
+        "latitude": -33.9171089,
+        "longitude": 151.2333119
+      },
+      {
+        "latitude": -33.9171292,
+        "longitude": 151.2334573
+      },
+      {
+        "latitude": -33.9171394,
+        "longitude": 151.2335307
+      },
+      {
+        "latitude": -33.9171515,
+        "longitude": 151.2336174
+      },
+      {
+        "latitude": -33.9171536,
+        "longitude": 151.2336327
+      },
+      {
+        "latitude": -33.9171632,
+        "longitude": 151.2336986
+      },
+      {
+        "latitude": -33.9171844,
+        "longitude": 151.2338543
+      },
+      {
+        "latitude": -33.9173627,
+        "longitude": 151.2338183
+      },
+      {
+        "latitude": -33.9173885,
+        "longitude": 151.2338131
+      },
+      {
+        "latitude": -33.9175023,
+        "longitude": 151.2337901
+      },
+      {
+        "latitude": -33.9174781,
+        "longitude": 151.2336276
+      },
+      {
+        "latitude": -33.9177744,
+        "longitude": 151.2335667
+      },
+      {
+        "latitude": -33.9178001,
+        "longitude": 151.2335614
+      },
+      {
+        "latitude": -33.9179445,
+        "longitude": 151.2335318
+      },
+      {
+        "latitude": -33.918022,
+        "longitude": 151.2335158
+      },
+      {
+        "latitude": -33.9179772,
+        "longitude": 151.2332006
+      },
+      {
+        "latitude": -33.9179326,
+        "longitude": 151.2332098
+      },
+      {
+        "latitude": -33.9179309,
+        "longitude": 151.2331981
+      },
+      {
+        "latitude": -33.917976,
+        "longitude": 151.23319
+      },
+      {
+        "latitude": -33.9179655,
+        "longitude": 151.2331173
+      },
+      {
+        "latitude": -33.9179637,
+        "longitude": 151.2331129
+      },
+      {
+        "latitude": -33.9179612,
+        "longitude": 151.2331104
+      },
+      {
+        "latitude": -33.9179586,
+        "longitude": 151.2331085
+      },
+      {
+        "latitude": -33.9179548,
+        "longitude": 151.2331077
+      },
+      {
+        "latitude": -33.9178623,
+        "longitude": 151.2331273
+      },
+      {
+        "latitude": -33.9178577,
+        "longitude": 151.2331303
+      },
+      {
+        "latitude": -33.9178554,
+        "longitude": 151.2331342
+      },
+      {
+        "latitude": -33.9178543,
+        "longitude": 151.2331391
+      },
+      {
+        "latitude": -33.9178543,
+        "longitude": 151.2331455
+      },
+      {
+        "latitude": -33.9178645,
+        "longitude": 151.2332116
+      },
+      {
+        "latitude": -33.9178394,
+        "longitude": 151.2332167
+      },
+      {
+        "latitude": -33.9177536,
+        "longitude": 151.2332343
+      },
+      {
+        "latitude": -33.9177281,
+        "longitude": 151.2332396
+      },
+      {
+        "latitude": -33.9177206,
+        "longitude": 151.2331833
+      },
+      {
+        "latitude": -33.9177189,
+        "longitude": 151.2331744
+      },
+      {
+        "latitude": -33.9176032,
+        "longitude": 151.233198
+      },
+      {
+        "latitude": -33.9176043,
+        "longitude": 151.2332056
+      },
+      {
+        "latitude": -33.917554,
+        "longitude": 151.2332158
+      },
+      {
+        "latitude": -33.9175507,
+        "longitude": 151.2331901
+      },
+      {
+        "latitude": -33.9174977,
+        "longitude": 151.2332005
+      },
+      {
+        "latitude": -33.9175015,
+        "longitude": 151.2332265
+      },
+      {
+        "latitude": -33.917424,
+        "longitude": 151.2332423
+      },
+      {
+        "latitude": -33.9173933,
+        "longitude": 151.2330355
+      },
+      {
+        "latitude": -33.9170793,
+        "longitude": 151.2330988
+      }
+    ],
+    "holes": [],
+    "name": "UNSW Libary",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9163029,
+        "longitude": 151.2307623
+      },
+      {
+        "latitude": -33.9163203,
+        "longitude": 151.2307941
+      },
+      {
+        "latitude": -33.9163501,
+        "longitude": 151.2307686
+      },
+      {
+        "latitude": -33.9162746,
+        "longitude": 151.2306317
+      },
+      {
+        "latitude": -33.9162006,
+        "longitude": 151.2306897
+      },
+      {
+        "latitude": -33.9161963,
+        "longitude": 151.2307197
+      },
+      {
+        "latitude": -33.9162236,
+        "longitude": 151.2307678
+      },
+      {
+        "latitude": -33.9162353,
+        "longitude": 151.230759
+      },
+      {
+        "latitude": -33.9162572,
+        "longitude": 151.2307984
+      },
+      {
+        "latitude": -33.9163029,
+        "longitude": 151.2307623
+      }
+    ],
+    "holes": [],
+    "name": "The White House - C15",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9166705,
+        "longitude": 151.2265675
+      },
+      {
+        "latitude": -33.9166058,
+        "longitude": 151.2265193
+      },
+      {
+        "latitude": -33.9165361,
+        "longitude": 151.226506
+      },
+      {
+        "latitude": -33.9164616,
+        "longitude": 151.2265078
+      },
+      {
+        "latitude": -33.9163901,
+        "longitude": 151.2265301
+      },
+      {
+        "latitude": -33.9163269,
+        "longitude": 151.2265743
+      },
+      {
+        "latitude": -33.9162771,
+        "longitude": 151.2266405
+      },
+      {
+        "latitude": -33.9162441,
+        "longitude": 151.2267175
+      },
+      {
+        "latitude": -33.9162268,
+        "longitude": 151.2268054
+      },
+      {
+        "latitude": -33.9162304,
+        "longitude": 151.2268924
+      },
+      {
+        "latitude": -33.9162523,
+        "longitude": 151.2269764
+      },
+      {
+        "latitude": -33.9162902,
+        "longitude": 151.2270519
+      },
+      {
+        "latitude": -33.9163241,
+        "longitude": 151.227095
+      },
+      {
+        "latitude": -33.9162202,
+        "longitude": 151.227246
+      },
+      {
+        "latitude": -33.9162733,
+        "longitude": 151.2272758
+      },
+      {
+        "latitude": -33.9163303,
+        "longitude": 151.2272916
+      },
+      {
+        "latitude": -33.9163943,
+        "longitude": 151.227303
+      },
+      {
+        "latitude": -33.9164714,
+        "longitude": 151.2272967
+      },
+      {
+        "latitude": -33.9165376,
+        "longitude": 151.2272757
+      },
+      {
+        "latitude": -33.9165949,
+        "longitude": 151.2272391
+      },
+      {
+        "latitude": -33.9166369,
+        "longitude": 151.2272013
+      },
+      {
+        "latitude": -33.9166537,
+        "longitude": 151.2271861
+      },
+      {
+        "latitude": -33.9166276,
+        "longitude": 151.2271425
+      },
+      {
+        "latitude": -33.916688,
+        "longitude": 151.2271005
+      },
+      {
+        "latitude": -33.9167379,
+        "longitude": 151.2270324
+      },
+      {
+        "latitude": -33.9167713,
+        "longitude": 151.2269593
+      },
+      {
+        "latitude": -33.9167851,
+        "longitude": 151.2268919
+      },
+      {
+        "latitude": -33.9167884,
+        "longitude": 151.2268758
+      },
+      {
+        "latitude": -33.9167847,
+        "longitude": 151.2267926
+      },
+      {
+        "latitude": -33.9167609,
+        "longitude": 151.2267001
+      },
+      {
+        "latitude": -33.9167248,
+        "longitude": 151.2266306
+      },
+      {
+        "latitude": -33.9166705,
+        "longitude": 151.2265675
+      }
+    ],
+    "holes": [],
+    "name": "Roundhouse - E6",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9164826,
+        "longitude": 151.2343608
+      },
+      {
+        "latitude": -33.9165617,
+        "longitude": 151.2343486
+      },
+      {
+        "latitude": -33.9166162,
+        "longitude": 151.2347436
+      },
+      {
+        "latitude": -33.9165531,
+        "longitude": 151.2348298
+      },
+      {
+        "latitude": -33.9164826,
+        "longitude": 151.2343608
+      }
+    ],
+    "holes": [],
+    "name": "Michael Birt Gardens",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9167616,
+        "longitude": 151.2339997
+      },
+      {
+        "latitude": -33.9167965,
+        "longitude": 151.2342498
+      },
+      {
+        "latitude": -33.916917,
+        "longitude": 151.2342255
+      },
+      {
+        "latitude": -33.916867,
+        "longitude": 151.2338611
+      },
+      {
+        "latitude": -33.9168622,
+        "longitude": 151.2338264
+      },
+      {
+        "latitude": -33.9168572,
+        "longitude": 151.2337977
+      },
+      {
+        "latitude": -33.9168544,
+        "longitude": 151.2337813
+      },
+      {
+        "latitude": -33.9167295,
+        "longitude": 151.2338067
+      },
+      {
+        "latitude": -33.9167356,
+        "longitude": 151.2338506
+      },
+      {
+        "latitude": -33.9167396,
+        "longitude": 151.233879
+      },
+      {
+        "latitude": -33.9165671,
+        "longitude": 151.2339141
+      },
+      {
+        "latitude": -33.9165629,
+        "longitude": 151.2338837
+      },
+      {
+        "latitude": -33.9165026,
+        "longitude": 151.2334536
+      },
+      {
+        "latitude": -33.9164749,
+        "longitude": 151.2334592
+      },
+      {
+        "latitude": -33.9164054,
+        "longitude": 151.2334733
+      },
+      {
+        "latitude": -33.9163889,
+        "longitude": 151.2334767
+      },
+      {
+        "latitude": -33.9164532,
+        "longitude": 151.2339354
+      },
+      {
+        "latitude": -33.9163102,
+        "longitude": 151.2339645
+      },
+      {
+        "latitude": -33.9162986,
+        "longitude": 151.2338819
+      },
+      {
+        "latitude": -33.9161797,
+        "longitude": 151.233906
+      },
+      {
+        "latitude": -33.9162384,
+        "longitude": 151.2343255
+      },
+      {
+        "latitude": -33.9163522,
+        "longitude": 151.2343024
+      },
+      {
+        "latitude": -33.9163223,
+        "longitude": 151.2340888
+      },
+      {
+        "latitude": -33.9167616,
+        "longitude": 151.2339997
+      }
+    ],
+    "holes": [],
+    "name": "Chancellery Building - C25",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9161177,
+        "longitude": 151.2263927
+      },
+      {
+        "latitude": -33.9164115,
+        "longitude": 151.2263417
+      },
+      {
+        "latitude": -33.9163914,
+        "longitude": 151.2261459
+      },
+      {
+        "latitude": -33.9162891,
+        "longitude": 151.2261593
+      },
+      {
+        "latitude": -33.9162801,
+        "longitude": 151.2260949
+      },
+      {
+        "latitude": -33.9161867,
+        "longitude": 151.2261137
+      },
+      {
+        "latitude": -33.91618,
+        "longitude": 151.2260601
+      },
+      {
+        "latitude": -33.9160754,
+        "longitude": 151.2260815
+      },
+      {
+        "latitude": -33.9161177,
+        "longitude": 151.2263927
+      }
+    ],
+    "holes": [],
+    "name": "Squarehouse",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9163713,
+        "longitude": 151.2281144
+      },
+      {
+        "latitude": -33.9164877,
+        "longitude": 151.2289746
+      },
+      {
+        "latitude": -33.9165003,
+        "longitude": 151.2289735
+      },
+      {
+        "latitude": -33.9168011,
+        "longitude": 151.2289121
+      },
+      {
+        "latitude": -33.9166843,
+        "longitude": 151.2280527
+      },
+      {
+        "latitude": -33.9164472,
+        "longitude": 151.2280994
+      },
+      {
+        "latitude": -33.9163713,
+        "longitude": 151.2281144
+      }
+    ],
+    "holes": [],
+    "name": "Hilmer Building (E10)",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9175904,
+        "longitude": 151.2315384
+      },
+      {
+        "latitude": -33.9174985,
+        "longitude": 151.2316516
+      },
+      {
+        "latitude": -33.9174731,
+        "longitude": 151.2316175
+      },
+      {
+        "latitude": -33.9174569,
+        "longitude": 151.2315867
+      },
+      {
+        "latitude": -33.9174129,
+        "longitude": 151.2315849
+      },
+      {
+        "latitude": -33.9174073,
+        "longitude": 151.2315581
+      },
+      {
+        "latitude": -33.9173827,
+        "longitude": 151.2315658
+      },
+      {
+        "latitude": -33.917372,
+        "longitude": 151.2314972
+      },
+      {
+        "latitude": -33.9173961,
+        "longitude": 151.2314878
+      },
+      {
+        "latitude": -33.9173961,
+        "longitude": 151.2314691
+      },
+      {
+        "latitude": -33.9174085,
+        "longitude": 151.2314602
+      },
+      {
+        "latitude": -33.917436,
+        "longitude": 151.231448
+      },
+      {
+        "latitude": -33.917442,
+        "longitude": 151.2314074
+      },
+      {
+        "latitude": -33.9174565,
+        "longitude": 151.2313722
+      },
+      {
+        "latitude": -33.9175789,
+        "longitude": 151.2314399
+      },
+      {
+        "latitude": -33.9175849,
+        "longitude": 151.2314878
+      },
+      {
+        "latitude": -33.9175904,
+        "longitude": 151.2315384
+      }
+    ],
+    "holes": [],
+    "name": "Rex Vowels Theatre",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9177701,
+        "longitude": 151.2347705
+      },
+      {
+        "latitude": -33.9178846,
+        "longitude": 151.2356412
+      },
+      {
+        "latitude": -33.9179239,
+        "longitude": 151.2355803
+      },
+      {
+        "latitude": -33.9179432,
+        "longitude": 151.2355316
+      },
+      {
+        "latitude": -33.9179571,
+        "longitude": 151.2354899
+      },
+      {
+        "latitude": -33.9179664,
+        "longitude": 151.2354512
+      },
+      {
+        "latitude": -33.9179755,
+        "longitude": 151.2354015
+      },
+      {
+        "latitude": -33.9179816,
+        "longitude": 151.2353744
+      },
+      {
+        "latitude": -33.9179812,
+        "longitude": 151.2353373
+      },
+      {
+        "latitude": -33.9179004,
+        "longitude": 151.2347433
+      },
+      {
+        "latitude": -33.9178618,
+        "longitude": 151.2347528
+      },
+      {
+        "latitude": -33.9177701,
+        "longitude": 151.2347705
+      }
+    ],
+    "holes": [],
+    "name": "Samuels Building - F25",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9179118,
+        "longitude": 151.2346599
+      },
+      {
+        "latitude": -33.9179048,
+        "longitude": 151.2346088
+      },
+      {
+        "latitude": -33.9177891,
+        "longitude": 151.2338393
+      },
+      {
+        "latitude": -33.9175499,
+        "longitude": 151.2338867
+      },
+      {
+        "latitude": -33.9173372,
+        "longitude": 151.2339244
+      },
+      {
+        "latitude": -33.9173673,
+        "longitude": 151.2341451
+      },
+      {
+        "latitude": -33.917603,
+        "longitude": 151.2341022
+      },
+      {
+        "latitude": -33.9176242,
+        "longitude": 151.2342522
+      },
+      {
+        "latitude": -33.9176726,
+        "longitude": 151.2345944
+      },
+      {
+        "latitude": -33.9176887,
+        "longitude": 151.2347079
+      },
+      {
+        "latitude": -33.9179118,
+        "longitude": 151.2346599
+      }
+    ],
+    "holes": [],
+    "name": "Mathews Building - F23",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9160981,
+        "longitude": 151.2292098
+      },
+      {
+        "latitude": -33.9161103,
+        "longitude": 151.2291725
+      },
+      {
+        "latitude": -33.9161243,
+        "longitude": 151.2291555
+      },
+      {
+        "latitude": -33.916146,
+        "longitude": 151.2291454
+      },
+      {
+        "latitude": -33.9163911,
+        "longitude": 151.2290989
+      },
+      {
+        "latitude": -33.9164092,
+        "longitude": 151.2291028
+      },
+      {
+        "latitude": -33.9164245,
+        "longitude": 151.2291139
+      },
+      {
+        "latitude": -33.9164368,
+        "longitude": 151.2291328
+      },
+      {
+        "latitude": -33.9164459,
+        "longitude": 151.229167
+      },
+      {
+        "latitude": -33.9165376,
+        "longitude": 151.2298178
+      },
+      {
+        "latitude": -33.9163876,
+        "longitude": 151.2298423
+      },
+      {
+        "latitude": -33.9163723,
+        "longitude": 151.2297353
+      },
+      {
+        "latitude": -33.9161678,
+        "longitude": 151.2297719
+      },
+      {
+        "latitude": -33.9160981,
+        "longitude": 151.2292098
+      }
+    ],
+    "holes": [],
+    "name": "Alumni Park",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9162294,
+        "longitude": 151.2313856
+      },
+      {
+        "latitude": -33.9162114,
+        "longitude": 151.2312495
+      },
+      {
+        "latitude": -33.9157438,
+        "longitude": 151.231339
+      },
+      {
+        "latitude": -33.9157873,
+        "longitude": 151.2316689
+      },
+      {
+        "latitude": -33.9159067,
+        "longitude": 151.2316461
+      },
+      {
+        "latitude": -33.9158812,
+        "longitude": 151.2314523
+      },
+      {
+        "latitude": -33.9162294,
+        "longitude": 151.2313856
+      }
+    ],
+    "holes": [],
+    "name": "Colombo House - B16",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.916295,
+        "longitude": 151.2317907
+      },
+      {
+        "latitude": -33.9162789,
+        "longitude": 151.2316771
+      },
+      {
+        "latitude": -33.9158006,
+        "longitude": 151.2317758
+      },
+      {
+        "latitude": -33.9158411,
+        "longitude": 151.2320607
+      },
+      {
+        "latitude": -33.9159534,
+        "longitude": 151.2320375
+      },
+      {
+        "latitude": -33.9159518,
+        "longitude": 151.2320262
+      },
+      {
+        "latitude": -33.915929,
+        "longitude": 151.2318663
+      },
+      {
+        "latitude": -33.916295,
+        "longitude": 151.2317907
+      }
+    ],
+    "holes": [],
+    "name": "Goldstein College - D17",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9158411,
+        "longitude": 151.2320607
+      },
+      {
+        "latitude": -33.9158855,
+        "longitude": 151.2323918
+      },
+      {
+        "latitude": -33.9163606,
+        "longitude": 151.2322973
+      },
+      {
+        "latitude": -33.9163417,
+        "longitude": 151.2321596
+      },
+      {
+        "latitude": -33.9159816,
+        "longitude": 151.2322313
+      },
+      {
+        "latitude": -33.9159534,
+        "longitude": 151.2320375
+      },
+      {
+        "latitude": -33.9158411,
+        "longitude": 151.2320607
+      }
+    ],
+    "holes": [],
+    "name": "Fig Tree Hall - B18",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9164127,
+        "longitude": 151.2322856
+      },
+      {
+        "latitude": -33.9169031,
+        "longitude": 151.2321818
+      },
+      {
+        "latitude": -33.9168807,
+        "longitude": 151.2320283
+      },
+      {
+        "latitude": -33.9168353,
+        "longitude": 151.2320401
+      },
+      {
+        "latitude": -33.9168182,
+        "longitude": 151.2319228
+      },
+      {
+        "latitude": -33.9167136,
+        "longitude": 151.2319452
+      },
+      {
+        "latitude": -33.9167312,
+        "longitude": 151.2320648
+      },
+      {
+        "latitude": -33.9166863,
+        "longitude": 151.2320555
+      },
+      {
+        "latitude": -33.9166381,
+        "longitude": 151.232085
+      },
+      {
+        "latitude": -33.9165883,
+        "longitude": 151.2320765
+      },
+      {
+        "latitude": -33.9165472,
+        "longitude": 151.2321012
+      },
+      {
+        "latitude": -33.9164939,
+        "longitude": 151.2320931
+      },
+      {
+        "latitude": -33.9164494,
+        "longitude": 151.2321222
+      },
+      {
+        "latitude": -33.9164084,
+        "longitude": 151.2321158
+      },
+      {
+        "latitude": -33.9164143,
+        "longitude": 151.2321551
+      },
+      {
+        "latitude": -33.916399,
+        "longitude": 151.2321583
+      },
+      {
+        "latitude": -33.9164085,
+        "longitude": 151.2322235
+      },
+      {
+        "latitude": -33.9164044,
+        "longitude": 151.2322243
+      },
+      {
+        "latitude": -33.9164127,
+        "longitude": 151.2322856
+      }
+    ],
+    "holes": [],
+    "name": "Philip Baxter College - D18",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9163289,
+        "longitude": 151.2316592
+      },
+      {
+        "latitude": -33.9163499,
+        "longitude": 151.2317937
+      },
+      {
+        "latitude": -33.9164029,
+        "longitude": 151.2317661
+      },
+      {
+        "latitude": -33.9164285,
+        "longitude": 151.2317742
+      },
+      {
+        "latitude": -33.9164506,
+        "longitude": 151.2317586
+      },
+      {
+        "latitude": -33.9164761,
+        "longitude": 151.2317638
+      },
+      {
+        "latitude": -33.9164968,
+        "longitude": 151.2317518
+      },
+      {
+        "latitude": -33.9165238,
+        "longitude": 151.2317565
+      },
+      {
+        "latitude": -33.9165488,
+        "longitude": 151.2317408
+      },
+      {
+        "latitude": -33.9165737,
+        "longitude": 151.2317436
+      },
+      {
+        "latitude": -33.9165952,
+        "longitude": 151.2317295
+      },
+      {
+        "latitude": -33.9166449,
+        "longitude": 151.2317382
+      },
+      {
+        "latitude": -33.9166791,
+        "longitude": 151.2317119
+      },
+      {
+        "latitude": -33.9166985,
+        "longitude": 151.2318426
+      },
+      {
+        "latitude": -33.9167136,
+        "longitude": 151.2319452
+      },
+      {
+        "latitude": -33.9168182,
+        "longitude": 151.2319228
+      },
+      {
+        "latitude": -33.9168029,
+        "longitude": 151.2318195
+      },
+      {
+        "latitude": -33.9167882,
+        "longitude": 151.2317201
+      },
+      {
+        "latitude": -33.9168024,
+        "longitude": 151.231717
+      },
+      {
+        "latitude": -33.91678,
+        "longitude": 151.231566
+      },
+      {
+        "latitude": -33.9163289,
+        "longitude": 151.2316592
+      }
+    ],
+    "holes": [],
+    "name": "Basser College - D17",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9158577,
+        "longitude": 151.2309732
+      },
+      {
+        "latitude": -33.9159586,
+        "longitude": 151.2309542
+      },
+      {
+        "latitude": -33.9159781,
+        "longitude": 151.2310905
+      },
+      {
+        "latitude": -33.9158771,
+        "longitude": 151.2311095
+      },
+      {
+        "latitude": -33.9158743,
+        "longitude": 151.2310898
+      },
+      {
+        "latitude": -33.9158381,
+        "longitude": 151.2310969
+      },
+      {
+        "latitude": -33.915825,
+        "longitude": 151.2309976
+      },
+      {
+        "latitude": -33.9158606,
+        "longitude": 151.2309908
+      },
+      {
+        "latitude": -33.9158577,
+        "longitude": 151.2309732
+      }
+    ],
+    "holes": [],
+    "name": "Old Tote Building - B15",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9157657,
+        "longitude": 151.2285255
+      },
+      {
+        "latitude": -33.9157957,
+        "longitude": 151.2285203
+      },
+      {
+        "latitude": -33.9158063,
+        "longitude": 151.2286015
+      },
+      {
+        "latitude": -33.915777,
+        "longitude": 151.2286066
+      },
+      {
+        "latitude": -33.9157657,
+        "longitude": 151.2285255
+      }
+    ],
+    "holes": [],
+    "name": "Campus Village Cafe",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9161568,
+        "longitude": 151.2300669
+      },
+      {
+        "latitude": -33.9161925,
+        "longitude": 151.2303145
+      },
+      {
+        "latitude": -33.9164131,
+        "longitude": 151.2302683
+      },
+      {
+        "latitude": -33.9163774,
+        "longitude": 151.2300207
+      },
+      {
+        "latitude": -33.9161568,
+        "longitude": 151.2300669
+      }
+    ],
+    "holes": [],
+    "name": "C Block Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.917227,
+        "longitude": 151.2349276
+      },
+      {
+        "latitude": -33.917381,
+        "longitude": 151.2348914
+      },
+      {
+        "latitude": -33.9174035,
+        "longitude": 151.2350492
+      },
+      {
+        "latitude": -33.9177326,
+        "longitude": 151.2349761
+      },
+      {
+        "latitude": -33.9177615,
+        "longitude": 151.2352224
+      },
+      {
+        "latitude": -33.9175294,
+        "longitude": 151.2352898
+      },
+      {
+        "latitude": -33.9174464,
+        "longitude": 151.2353164
+      },
+      {
+        "latitude": -33.9175636,
+        "longitude": 151.2360259
+      },
+      {
+        "latitude": -33.9174036,
+        "longitude": 151.2360615
+      },
+      {
+        "latitude": -33.9173485,
+        "longitude": 151.2356617
+      },
+      {
+        "latitude": -33.917227,
+        "longitude": 151.2349276
+      }
+    ],
+    "holes": [],
+    "name": "Biological Sciences North",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9174464,
+        "longitude": 151.2353164
+      },
+      {
+        "latitude": -33.9175294,
+        "longitude": 151.2352898
+      },
+      {
+        "latitude": -33.9175375,
+        "longitude": 151.2353497
+      },
+      {
+        "latitude": -33.9177637,
+        "longitude": 151.2352957
+      },
+      {
+        "latitude": -33.9178181,
+        "longitude": 151.2356621
+      },
+      {
+        "latitude": -33.9179886,
+        "longitude": 151.2359661
+      },
+      {
+        "latitude": -33.9178434,
+        "longitude": 151.2360831
+      },
+      {
+        "latitude": -33.9178158,
+        "longitude": 151.2360286
+      },
+      {
+        "latitude": -33.9177861,
+        "longitude": 151.2360517
+      },
+      {
+        "latitude": -33.9177888,
+        "longitude": 151.2360818
+      },
+      {
+        "latitude": -33.9176309,
+        "longitude": 151.2361184
+      },
+      {
+        "latitude": -33.9176112,
+        "longitude": 151.2360161
+      },
+      {
+        "latitude": -33.9175636,
+        "longitude": 151.2360259
+      },
+      {
+        "latitude": -33.9174464,
+        "longitude": 151.2353164
+      }
+    ],
+    "holes": [],
+    "name": "Biological Sciences South",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9165904,
+        "longitude": 151.2358808
+      },
+      {
+        "latitude": -33.9166378,
+        "longitude": 151.2360789
+      },
+      {
+        "latitude": -33.9169421,
+        "longitude": 151.2359927
+      },
+      {
+        "latitude": -33.9169512,
+        "longitude": 151.2361125
+      },
+      {
+        "latitude": -33.9167553,
+        "longitude": 151.2361508
+      },
+      {
+        "latitude": -33.9167516,
+        "longitude": 151.2361699
+      },
+      {
+        "latitude": -33.9166375,
+        "longitude": 151.2362016
+      },
+      {
+        "latitude": -33.9166623,
+        "longitude": 151.2363351
+      },
+      {
+        "latitude": -33.9174098,
+        "longitude": 151.2361658
+      },
+      {
+        "latitude": -33.9173786,
+        "longitude": 151.2360027
+      },
+      {
+        "latitude": -33.9173041,
+        "longitude": 151.2360121
+      },
+      {
+        "latitude": -33.9172624,
+        "longitude": 151.2357393
+      },
+      {
+        "latitude": -33.9169584,
+        "longitude": 151.2357993
+      },
+      {
+        "latitude": -33.9165904,
+        "longitude": 151.2358808
+      }
+    ],
+    "holes": [],
+    "name": "Wallace Wurth",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9183212,
+        "longitude": 151.231511
+      },
+      {
+        "latitude": -33.9188348,
+        "longitude": 151.2314025
+      },
+      {
+        "latitude": -33.9188059,
+        "longitude": 151.2312048
+      },
+      {
+        "latitude": -33.9187806,
+        "longitude": 151.231204
+      },
+      {
+        "latitude": -33.9184835,
+        "longitude": 151.2312594
+      },
+      {
+        "latitude": -33.918444,
+        "longitude": 151.2310045
+      },
+      {
+        "latitude": -33.9182566,
+        "longitude": 151.2310402
+      },
+      {
+        "latitude": -33.9182989,
+        "longitude": 151.2313529
+      },
+      {
+        "latitude": -33.9183212,
+        "longitude": 151.231511
+      }
+    ],
+    "holes": [],
+    "name": "Ainsworth Building J17",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9188059,
+        "longitude": 151.2312048
+      },
+      {
+        "latitude": -33.9188348,
+        "longitude": 151.2314025
+      },
+      {
+        "latitude": -33.918989,
+        "longitude": 151.2313689
+      },
+      {
+        "latitude": -33.9189807,
+        "longitude": 151.2313105
+      },
+      {
+        "latitude": -33.9190857,
+        "longitude": 151.2312897
+      },
+      {
+        "latitude": -33.9190585,
+        "longitude": 151.231097
+      },
+      {
+        "latitude": -33.9190324,
+        "longitude": 151.2309066
+      },
+      {
+        "latitude": -33.9188013,
+        "longitude": 151.2309501
+      },
+      {
+        "latitude": -33.9188059,
+        "longitude": 151.2312048
+      }
+    ],
+    "holes": [],
+    "name": "Building K17",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.916593,
+        "longitude": 151.2273928
+      },
+      {
+        "latitude": -33.9162107,
+        "longitude": 151.2274669
+      },
+      {
+        "latitude": -33.916218,
+        "longitude": 151.2275293
+      },
+      {
+        "latitude": -33.9162456,
+        "longitude": 151.2277315
+      },
+      {
+        "latitude": -33.9162722,
+        "longitude": 151.2279254
+      },
+      {
+        "latitude": -33.9162935,
+        "longitude": 151.2280841
+      },
+      {
+        "latitude": -33.9164179,
+        "longitude": 151.228059
+      },
+      {
+        "latitude": -33.9164238,
+        "longitude": 151.228104
+      },
+      {
+        "latitude": -33.9164472,
+        "longitude": 151.2280994
+      },
+      {
+        "latitude": -33.9164413,
+        "longitude": 151.2280542
+      },
+      {
+        "latitude": -33.916676,
+        "longitude": 151.2280058
+      },
+      {
+        "latitude": -33.916593,
+        "longitude": 151.2273928
+      }
+    ],
+    "holes": [],
+    "name": "Science and Engineering Building (E8)",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9159175,
+        "longitude": 151.2275276
+      },
+      {
+        "latitude": -33.9159794,
+        "longitude": 151.2279833
+      },
+      {
+        "latitude": -33.9162268,
+        "longitude": 151.2279394
+      },
+      {
+        "latitude": -33.9161645,
+        "longitude": 151.227477
+      },
+      {
+        "latitude": -33.9159175,
+        "longitude": 151.2275276
+      }
+    ],
+    "holes": [],
+    "name": "Esme Timbery Creative Studio (D8)",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9164679,
+        "longitude": 151.2290035
+      },
+      {
+        "latitude": -33.9163479,
+        "longitude": 151.228119
+      },
+      {
+        "latitude": -33.9163039,
+        "longitude": 151.2281287
+      },
+      {
+        "latitude": -33.9162907,
+        "longitude": 151.2281303
+      },
+      {
+        "latitude": -33.916273,
+        "longitude": 151.2281345
+      },
+      {
+        "latitude": -33.9162613,
+        "longitude": 151.2281361
+      },
+      {
+        "latitude": -33.9160124,
+        "longitude": 151.2281861
+      },
+      {
+        "latitude": -33.9159872,
+        "longitude": 151.2281911
+      },
+      {
+        "latitude": -33.9159882,
+        "longitude": 151.2282286
+      },
+      {
+        "latitude": -33.9159839,
+        "longitude": 151.2282576
+      },
+      {
+        "latitude": -33.9159704,
+        "longitude": 151.2283109
+      },
+      {
+        "latitude": -33.9159708,
+        "longitude": 151.2283494
+      },
+      {
+        "latitude": -33.9159843,
+        "longitude": 151.2283841
+      },
+      {
+        "latitude": -33.9159924,
+        "longitude": 151.228402
+      },
+      {
+        "latitude": -33.9160009,
+        "longitude": 151.2284397
+      },
+      {
+        "latitude": -33.9160829,
+        "longitude": 151.2290103
+      },
+      {
+        "latitude": -33.9160953,
+        "longitude": 151.2290363
+      },
+      {
+        "latitude": -33.9161005,
+        "longitude": 151.2290411
+      },
+      {
+        "latitude": -33.9161092,
+        "longitude": 151.2290492
+      },
+      {
+        "latitude": -33.9161217,
+        "longitude": 151.2290583
+      },
+      {
+        "latitude": -33.9161337,
+        "longitude": 151.2290629
+      },
+      {
+        "latitude": -33.9161501,
+        "longitude": 151.2290661
+      },
+      {
+        "latitude": -33.9161678,
+        "longitude": 151.2290664
+      },
+      {
+        "latitude": -33.916388,
+        "longitude": 151.2290183
+      },
+      {
+        "latitude": -33.9164064,
+        "longitude": 151.2290156
+      },
+      {
+        "latitude": -33.9164203,
+        "longitude": 151.2290127
+      },
+      {
+        "latitude": -33.9164679,
+        "longitude": 151.2290035
+      }
+    ],
+    "holes": [],
+    "name": "Alumni Park",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9179356,
+        "longitude": 151.2311413
+      },
+      {
+        "latitude": -33.9179707,
+        "longitude": 151.2313976
+      },
+      {
+        "latitude": -33.9181097,
+        "longitude": 151.2313711
+      },
+      {
+        "latitude": -33.9181038,
+        "longitude": 151.2311101
+      },
+      {
+        "latitude": -33.9179356,
+        "longitude": 151.2311413
+      }
+    ],
+    "holes": [],
+    "name": "Globe Lawn",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9174345,
+        "longitude": 151.2274833
+      },
+      {
+        "latitude": -33.9176704,
+        "longitude": 151.2276523
+      },
+      {
+        "latitude": -33.9177096,
+        "longitude": 151.2276817
+      },
+      {
+        "latitude": -33.917731,
+        "longitude": 151.22771
+      },
+      {
+        "latitude": -33.9177451,
+        "longitude": 151.2277396
+      },
+      {
+        "latitude": -33.9177509,
+        "longitude": 151.2277631
+      },
+      {
+        "latitude": -33.9178703,
+        "longitude": 151.2286416
+      },
+      {
+        "latitude": -33.9178729,
+        "longitude": 151.2286693
+      },
+      {
+        "latitude": -33.9178705,
+        "longitude": 151.2286946
+      },
+      {
+        "latitude": -33.9178654,
+        "longitude": 151.2287098
+      },
+      {
+        "latitude": -33.9178567,
+        "longitude": 151.2287294
+      },
+      {
+        "latitude": -33.917849,
+        "longitude": 151.2287395
+      },
+      {
+        "latitude": -33.9178369,
+        "longitude": 151.2287528
+      },
+      {
+        "latitude": -33.9178228,
+        "longitude": 151.228764
+      },
+      {
+        "latitude": -33.9177634,
+        "longitude": 151.2287879
+      },
+      {
+        "latitude": -33.9176204,
+        "longitude": 151.2288412
+      },
+      {
+        "latitude": -33.9174345,
+        "longitude": 151.2274833
+      }
+    ],
+    "holes": [],
+    "name": "Village Green Precinct",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9174345,
+        "longitude": 151.2274833
+      },
+      {
+        "latitude": -33.9176704,
+        "longitude": 151.2276523
+      },
+      {
+        "latitude": -33.9177096,
+        "longitude": 151.2276817
+      },
+      {
+        "latitude": -33.917731,
+        "longitude": 151.22771
+      },
+      {
+        "latitude": -33.9177451,
+        "longitude": 151.2277396
+      },
+      {
+        "latitude": -33.9177509,
+        "longitude": 151.2277631
+      },
+      {
+        "latitude": -33.9178703,
+        "longitude": 151.2286416
+      },
+      {
+        "latitude": -33.9178729,
+        "longitude": 151.2286693
+      },
+      {
+        "latitude": -33.9178705,
+        "longitude": 151.2286946
+      },
+      {
+        "latitude": -33.9178654,
+        "longitude": 151.2287098
+      },
+      {
+        "latitude": -33.9178567,
+        "longitude": 151.2287294
+      },
+      {
+        "latitude": -33.917849,
+        "longitude": 151.2287395
+      },
+      {
+        "latitude": -33.9179146,
+        "longitude": 151.2287904
+      },
+      {
+        "latitude": -33.9179568,
+        "longitude": 151.2287381
+      },
+      {
+        "latitude": -33.9180069,
+        "longitude": 151.2287207
+      },
+      {
+        "latitude": -33.9181204,
+        "longitude": 151.2287006
+      },
+      {
+        "latitude": -33.9181854,
+        "longitude": 151.228666
+      },
+      {
+        "latitude": -33.9182058,
+        "longitude": 151.2288587
+      },
+      {
+        "latitude": -33.918613,
+        "longitude": 151.2287833
+      },
+      {
+        "latitude": -33.9185223,
+        "longitude": 151.2284998
+      },
+      {
+        "latitude": -33.9190498,
+        "longitude": 151.2282325
+      },
+      {
+        "latitude": -33.9190556,
+        "longitude": 151.2282215
+      },
+      {
+        "latitude": -33.9190613,
+        "longitude": 151.2282108
+      },
+      {
+        "latitude": -33.9190734,
+        "longitude": 151.2281803
+      },
+      {
+        "latitude": -33.9190809,
+        "longitude": 151.2281554
+      },
+      {
+        "latitude": -33.9190828,
+        "longitude": 151.2281392
+      },
+      {
+        "latitude": -33.9190835,
+        "longitude": 151.2281134
+      },
+      {
+        "latitude": -33.9190803,
+        "longitude": 151.228083
+      },
+      {
+        "latitude": -33.9190771,
+        "longitude": 151.2280541
+      },
+      {
+        "latitude": -33.9190735,
+        "longitude": 151.2280259
+      },
+      {
+        "latitude": -33.9189874,
+        "longitude": 151.2274007
+      },
+      {
+        "latitude": -33.9189826,
+        "longitude": 151.2273847
+      },
+      {
+        "latitude": -33.9189768,
+        "longitude": 151.2273722
+      },
+      {
+        "latitude": -33.9189633,
+        "longitude": 151.2273475
+      },
+      {
+        "latitude": -33.9189224,
+        "longitude": 151.2272998
+      },
+      {
+        "latitude": -33.918843,
+        "longitude": 151.2272558
+      },
+      {
+        "latitude": -33.9188617,
+        "longitude": 151.227053
+      },
+      {
+        "latitude": -33.918172,
+        "longitude": 151.2269516
+      },
+      {
+        "latitude": -33.9181119,
+        "longitude": 151.2270518
+      },
+      {
+        "latitude": -33.9179981,
+        "longitude": 151.2272012
+      },
+      {
+        "latitude": -33.9179061,
+        "longitude": 151.2272905
+      },
+      {
+        "latitude": -33.9178659,
+        "longitude": 151.2273298
+      },
+      {
+        "latitude": -33.9178357,
+        "longitude": 151.2273552
+      },
+      {
+        "latitude": -33.9178478,
+        "longitude": 151.2273732
+      },
+      {
+        "latitude": -33.9178036,
+        "longitude": 151.227424
+      },
+      {
+        "latitude": -33.9178092,
+        "longitude": 151.22743
+      },
+      {
+        "latitude": -33.9177803,
+        "longitude": 151.2274701
+      },
+      {
+        "latitude": -33.9177531,
+        "longitude": 151.2275164
+      },
+      {
+        "latitude": -33.9177274,
+        "longitude": 151.2275654
+      },
+      {
+        "latitude": -33.9177134,
+        "longitude": 151.2276028
+      },
+      {
+        "latitude": -33.9175655,
+        "longitude": 151.2275072
+      },
+      {
+        "latitude": -33.9175601,
+        "longitude": 151.2275148
+      },
+      {
+        "latitude": -33.9175463,
+        "longitude": 151.2274952
+      },
+      {
+        "latitude": -33.9174254,
+        "longitude": 151.227417
+      },
+      {
+        "latitude": -33.9174345,
+        "longitude": 151.2274833
+      }
+    ],
+    "holes": [],
+    "name": "The Village Green",
+    "type": "grass"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9181702,
+        "longitude": 151.2273463
+      },
+      {
+        "latitude": -33.9183158,
+        "longitude": 151.2273172
+      },
+      {
+        "latitude": -33.9183211,
+        "longitude": 151.2273174
+      },
+      {
+        "latitude": -33.9183231,
+        "longitude": 151.2273188
+      },
+      {
+        "latitude": -33.9183251,
+        "longitude": 151.227318
+      },
+      {
+        "latitude": -33.9183271,
+        "longitude": 151.2273159
+      },
+      {
+        "latitude": -33.9184894,
+        "longitude": 151.2272961
+      },
+      {
+        "latitude": -33.9184934,
+        "longitude": 151.2272979
+      },
+      {
+        "latitude": -33.9184969,
+        "longitude": 151.2273
+      },
+      {
+        "latitude": -33.9184998,
+        "longitude": 151.2272971
+      },
+      {
+        "latitude": -33.9185061,
+        "longitude": 151.227296
+      },
+      {
+        "latitude": -33.9186467,
+        "longitude": 151.2272951
+      },
+      {
+        "latitude": -33.918654,
+        "longitude": 151.2272958
+      },
+      {
+        "latitude": -33.9186592,
+        "longitude": 151.2272983
+      },
+      {
+        "latitude": -33.9186618,
+        "longitude": 151.2273039
+      },
+      {
+        "latitude": -33.9186667,
+        "longitude": 151.2273448
+      },
+      {
+        "latitude": -33.9186658,
+        "longitude": 151.2273514
+      },
+      {
+        "latitude": -33.9186602,
+        "longitude": 151.2273571
+      },
+      {
+        "latitude": -33.9186489,
+        "longitude": 151.2273602
+      },
+      {
+        "latitude": -33.9181724,
+        "longitude": 151.227453
+      },
+      {
+        "latitude": -33.918171,
+        "longitude": 151.2274421
+      },
+      {
+        "latitude": -33.9181783,
+        "longitude": 151.2274408
+      },
+      {
+        "latitude": -33.9181667,
+        "longitude": 151.2273583
+      },
+      {
+        "latitude": -33.9181675,
+        "longitude": 151.2273499
+      },
+      {
+        "latitude": -33.9181702,
+        "longitude": 151.2273463
+      }
+    ],
+    "holes": [],
+    "name": "Moya Dodd Grandstand",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9180028,
+        "longitude": 151.2285458
+      },
+      {
+        "latitude": -33.9180872,
+        "longitude": 151.2284973
+      },
+      {
+        "latitude": -33.9181038,
+        "longitude": 151.2284927
+      },
+      {
+        "latitude": -33.918116,
+        "longitude": 151.2284981
+      },
+      {
+        "latitude": -33.9181224,
+        "longitude": 151.228505
+      },
+      {
+        "latitude": -33.9181511,
+        "longitude": 151.228592
+      },
+      {
+        "latitude": -33.9179988,
+        "longitude": 151.2286751
+      },
+      {
+        "latitude": -33.9179792,
+        "longitude": 151.2286228
+      },
+      {
+        "latitude": -33.9179811,
+        "longitude": 151.2286059
+      },
+      {
+        "latitude": -33.9180028,
+        "longitude": 151.2285458
+      }
+    ],
+    "holes": [],
+    "name": "H11",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9197673,
+        "longitude": 151.230041
+      },
+      {
+        "latitude": -33.9198407,
+        "longitude": 151.2306059
+      },
+      {
+        "latitude": -33.9191953,
+        "longitude": 151.2307287
+      },
+      {
+        "latitude": -33.9191588,
+        "longitude": 151.2304705
+      },
+      {
+        "latitude": -33.9190985,
+        "longitude": 151.2304838
+      },
+      {
+        "latitude": -33.9190484,
+        "longitude": 151.230112
+      },
+      {
+        "latitude": -33.9191052,
+        "longitude": 151.2300995
+      },
+      {
+        "latitude": -33.9192113,
+        "longitude": 151.2300504
+      },
+      {
+        "latitude": -33.9192251,
+        "longitude": 151.2301448
+      },
+      {
+        "latitude": -33.9197673,
+        "longitude": 151.230041
+      }
+    ],
+    "holes": [
+      [
+        {
+          "latitude": -33.9196782,
+          "longitude": 151.2301872
+        },
+        {
+          "latitude": -33.9196087,
+          "longitude": 151.2302039
+        },
+        {
+          "latitude": -33.9195353,
+          "longitude": 151.2302216
+        },
+        {
+          "latitude": -33.9195245,
+          "longitude": 151.23014
+        },
+        {
+          "latitude": -33.9193802,
+          "longitude": 151.2301696
+        },
+        {
+          "latitude": -33.9193919,
+          "longitude": 151.2302475
+        },
+        {
+          "latitude": -33.9192406,
+          "longitude": 151.2302709
+        },
+        {
+          "latitude": -33.9192784,
+          "longitude": 151.2305269
+        },
+        {
+          "latitude": -33.9197138,
+          "longitude": 151.2304428
+        },
+        {
+          "latitude": -33.9197045,
+          "longitude": 151.2303761
+        },
+        {
+          "latitude": -33.9196782,
+          "longitude": 151.2301872
+        }
+      ]
+    ],
+    "name": "Rupert Myers Building",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9156634,
+        "longitude": 151.2274354
+      },
+      {
+        "latitude": -33.9156013,
+        "longitude": 151.2269488
+      },
+      {
+        "latitude": -33.9159344,
+        "longitude": 151.226887
+      },
+      {
+        "latitude": -33.9159966,
+        "longitude": 151.2273735
+      },
+      {
+        "latitude": -33.9156634,
+        "longitude": 151.2274354
+      }
+    ],
+    "holes": [
+      [
+        {
+          "latitude": -33.9157165,
+          "longitude": 151.2270186
+        },
+        {
+          "latitude": -33.9158432,
+          "longitude": 151.2269944
+        },
+        {
+          "latitude": -33.9158802,
+          "longitude": 151.2272752
+        },
+        {
+          "latitude": -33.9157534,
+          "longitude": 151.2272994
+        },
+        {
+          "latitude": -33.9157165,
+          "longitude": 151.2270186
+        }
+      ]
+    ],
+    "name": "International House",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9167905,
+        "longitude": 151.2325429
+      },
+      {
+        "latitude": -33.9168091,
+        "longitude": 151.2326775
+      },
+      {
+        "latitude": -33.9168148,
+        "longitude": 151.2327184
+      },
+      {
+        "latitude": -33.9168208,
+        "longitude": 151.232762
+      },
+      {
+        "latitude": -33.9168383,
+        "longitude": 151.2328882
+      },
+      {
+        "latitude": -33.9168787,
+        "longitude": 151.2331808
+      },
+      {
+        "latitude": -33.9163937,
+        "longitude": 151.2332782
+      },
+      {
+        "latitude": -33.9163367,
+        "longitude": 151.2328662
+      },
+      {
+        "latitude": -33.9163055,
+        "longitude": 151.2326403
+      },
+      {
+        "latitude": -33.9167905,
+        "longitude": 151.2325429
+      }
+    ],
+    "holes": [
+      [
+        {
+          "latitude": -33.9164167,
+          "longitude": 151.2327386
+        },
+        {
+          "latitude": -33.9167112,
+          "longitude": 151.232679
+        },
+        {
+          "latitude": -33.9167257,
+          "longitude": 151.2327825
+        },
+        {
+          "latitude": -33.9167664,
+          "longitude": 151.2330752
+        },
+        {
+          "latitude": -33.9164719,
+          "longitude": 151.2331348
+        },
+        {
+          "latitude": -33.9164317,
+          "longitude": 151.2328458
+        },
+        {
+          "latitude": -33.9164167,
+          "longitude": 151.2327386
+        }
+      ]
+    ],
+    "name": "Morven Brown - C20",
+    "type": "building"
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.9161177,
+        "longitude": 151.2297492
+      },
+      {
+        "latitude": -33.916123,
+        "longitude": 151.2297906
+      },
+      {
+        "latitude": -33.9160849,
+        "longitude": 151.2297986
+      },
+      {
+        "latitude": -33.9160881,
+        "longitude": 151.2298206
+      },
+      {
+        "latitude": -33.9161257,
+        "longitude": 151.2298133
+      },
+      {
+        "latitude": -33.9161316,
+        "longitude": 151.2298545
+      },
+      {
+        "latitude": -33.9161053,
+        "longitude": 151.2298598
+      },
+      {
+        "latitude": -33.9161088,
+        "longitude": 151.2298849
+      },
+      {
+        "latitude": -33.9160195,
+        "longitude": 151.2299023
+      },
+      {
+        "latitude": -33.9160234,
+        "longitude": 151.2299203
+      },
+      {
+        "latitude": -33.9160494,
+        "longitude": 151.229915
+      },
+      {
+        "latitude": -33.9161173,
+        "longitude": 151.2302794
+      },
+      {
+        "latitude": -33.9161253,
+        "longitude": 151.2303167
+      },
+      {
+        "latitude": -33.9161456,
+        "longitude": 151.2303127
+      },
+      {
+        "latitude": -33.9161548,
+        "longitude": 151.2303751
+      },
+      {
+        "latitude": -33.9161309,
+        "longitude": 151.2303806
+      },
+      {
+        "latitude": -33.9161705,
+        "longitude": 151.230628
+      },
+      {
+        "latitude": -33.91608,
+        "longitude": 151.2306444
+      },
+      {
+        "latitude": -33.9160495,
+        "longitude": 151.2303883
+      },
+      {
+        "latitude": -33.9160339,
+        "longitude": 151.2303912
+      },
+      {
+        "latitude": -33.9160352,
+        "longitude": 151.2304038
+      },
+      {
+        "latitude": -33.9159571,
+        "longitude": 151.2304134
+      },
+      {
+        "latitude": -33.9159455,
+        "longitude": 151.2304156
+      },
+      {
+        "latitude": -33.9157536,
+        "longitude": 151.2304579
+      },
+      {
+        "latitude": -33.9157509,
+        "longitude": 151.2304432
+      },
+      {
+        "latitude": -33.9157074,
+        "longitude": 151.2304517
+      },
+      {
+        "latitude": -33.9157085,
+        "longitude": 151.2304699
+      },
+      {
+        "latitude": -33.9157271,
+        "longitude": 151.230465
+      },
+      {
+        "latitude": -33.9157442,
+        "longitude": 151.2305883
+      },
+      {
+        "latitude": -33.9157095,
+        "longitude": 151.2305938
+      },
+      {
+        "latitude": -33.9157118,
+        "longitude": 151.2306119
+      },
+      {
+        "latitude": -33.9157225,
+        "longitude": 151.2306099
+      },
+      {
+        "latitude": -33.9157258,
+        "longitude": 151.2306374
+      },
+      {
+        "latitude": -33.9157154,
+        "longitude": 151.2306401
+      },
+      {
+        "latitude": -33.9157293,
+        "longitude": 151.2307375
+      },
+      {
+        "latitude": -33.9157553,
+        "longitude": 151.2307335
+      },
+      {
+        "latitude": -33.9157823,
+        "longitude": 151.2309301
+      },
+      {
+        "latitude": -33.9157823,
+        "longitude": 151.2309301
+      },
+      {
+        "latitude": -33.9157889,
+        "longitude": 151.2309699
+      },
+      {
+        "latitude": -33.9157641,
+        "longitude": 151.2309741
+      },
+      {
+        "latitude": -33.9157666,
+        "longitude": 151.2309975
+      },
+      {
+        "latitude": -33.9157744,
+        "longitude": 151.2309947
+      },
+      {
+        "latitude": -33.9157769,
+        "longitude": 151.2310253
+      },
+      {
+        "latitude": -33.9157678,
+        "longitude": 151.2310259
+      },
+      {
+        "latitude": -33.9157931,
+        "longitude": 151.2311891
+      },
+      {
+        "latitude": -33.9157428,
+        "longitude": 151.2311986
+      },
+      {
+        "latitude": -33.9157188,
+        "longitude": 151.231035
+      },
+      {
+        "latitude": -33.9157155,
+        "longitude": 151.231007
+      },
+      {
+        "latitude": -33.9157427,
+        "longitude": 151.2310021
+      },
+      {
+        "latitude": -33.9157389,
+        "longitude": 151.2309795
+      },
+      {
+        "latitude": -33.9157135,
+        "longitude": 151.2309858
+      },
+      {
+        "latitude": -33.9157099,
+        "longitude": 151.2309575
+      },
+      {
+        "latitude": -33.9157099,
+        "longitude": 151.2309575
+      },
+      {
+        "latitude": -33.9156699,
+        "longitude": 151.2306729
+      },
+      {
+        "latitude": -33.9157058,
+        "longitude": 151.2306653
+      },
+      {
+        "latitude": -33.9157016,
+        "longitude": 151.2306417
+      },
+      {
+        "latitude": -33.9156674,
+        "longitude": 151.2306487
+      },
+      {
+        "latitude": -33.915643,
+        "longitude": 151.2304829
+      },
+      {
+        "latitude": -33.9156797,
+        "longitude": 151.2304749
+      },
+      {
+        "latitude": -33.9156777,
+        "longitude": 151.2304594
+      },
+      {
+        "latitude": -33.9156272,
+        "longitude": 151.2304709
+      },
+      {
+        "latitude": -33.9156173,
+        "longitude": 151.2303974
+      },
+      {
+        "latitude": -33.9156688,
+        "longitude": 151.2303863
+      },
+      {
+        "latitude": -33.915662,
+        "longitude": 151.2303411
+      },
+      {
+        "latitude": -33.9156199,
+        "longitude": 151.2303496
+      },
+      {
+        "latitude": -33.9155741,
+        "longitude": 151.2300282
+      },
+      {
+        "latitude": -33.9156162,
+        "longitude": 151.2300196
+      },
+      {
+        "latitude": -33.9156095,
+        "longitude": 151.2299716
+      },
+      {
+        "latitude": -33.9155428,
+        "longitude": 151.229981
+      },
+      {
+        "latitude": -33.9155349,
+        "longitude": 151.2299117
+      },
+      {
+        "latitude": -33.9156248,
+        "longitude": 151.229901
+      },
+      {
+        "latitude": -33.915621,
+        "longitude": 151.2298794
+      },
+      {
+        "latitude": -33.9158128,
+        "longitude": 151.2298423
+      },
+      {
+        "latitude": -33.9158764,
+        "longitude": 151.2298291
+      },
+      {
+        "latitude": -33.9159484,
+        "longitude": 151.2298124
+      },
+      {
+        "latitude": -33.9160301,
+        "longitude": 151.2297953
+      },
+      {
+        "latitude": -33.9160217,
+        "longitude": 151.2297625
+      },
+      {
+        "latitude": -33.9160217,
+        "longitude": 151.2297625
+      },
+      {
+        "latitude": -33.9159863,
+        "longitude": 151.2295204
+      },
+      {
+        "latitude": -33.915913,
+        "longitude": 151.2295359
+      },
+      {
+        "latitude": -33.9158405,
+        "longitude": 151.2295513
+      },
+      {
+        "latitude": -33.9158256,
+        "longitude": 151.2295545
+      },
+      {
+        "latitude": -33.9156919,
+        "longitude": 151.2295798
+      },
+      {
+        "latitude": -33.9157108,
+        "longitude": 151.2297242
+      },
+      {
+        "latitude": -33.9155627,
+        "longitude": 151.2297527
+      },
+      {
+        "latitude": -33.9155413,
+        "longitude": 151.2295829
+      },
+      {
+        "latitude": -33.9155144,
+        "longitude": 151.2295867
+      },
+      {
+        "latitude": -33.9155056,
+        "longitude": 151.229514
+      },
+      {
+        "latitude": -33.9155895,
+        "longitude": 151.2294973
+      },
+      {
+        "latitude": -33.9155867,
+        "longitude": 151.2294763
+      },
+      {
+        "latitude": -33.9155458,
+        "longitude": 151.2294845
+      },
+      {
+        "latitude": -33.915509,
+        "longitude": 151.2292152
+      },
+      {
+        "latitude": -33.9155485,
+        "longitude": 151.2292073
+      },
+      {
+        "latitude": -33.9155445,
+        "longitude": 151.2291785
+      },
+      {
+        "latitude": -33.9154589,
+        "longitude": 151.2291973
+      },
+      {
+        "latitude": -33.91545,
+        "longitude": 151.2291235
+      },
+      {
+        "latitude": -33.9155349,
+        "longitude": 151.2291057
+      },
+      {
+        "latitude": -33.9155318,
+        "longitude": 151.2290851
+      },
+      {
+        "latitude": -33.9154908,
+        "longitude": 151.2290929
+      },
+      {
+        "latitude": -33.9154542,
+        "longitude": 151.2288248
+      },
+      {
+        "latitude": -33.9154968,
+        "longitude": 151.2288172
+      },
+      {
+        "latitude": -33.9154928,
+        "longitude": 151.2287864
+      },
+      {
+        "latitude": -33.9154039,
+        "longitude": 151.2288035
+      },
+      {
+        "latitude": -33.9153957,
+        "longitude": 151.2287302
+      },
+      {
+        "latitude": -33.9154518,
+        "longitude": 151.2287194
+      },
+      {
+        "latitude": -33.9154244,
+        "longitude": 151.228532
+      },
+      {
+        "latitude": -33.9155384,
+        "longitude": 151.2285073
+      },
+      {
+        "latitude": -33.9155597,
+        "longitude": 151.2286699
+      },
+      {
+        "latitude": -33.9156993,
+        "longitude": 151.228646
+      },
+      {
+        "latitude": -33.9157163,
+        "longitude": 151.2286428
+      },
+      {
+        "latitude": -33.9157901,
+        "longitude": 151.2286291
+      },
+      {
+        "latitude": -33.9158669,
+        "longitude": 151.2286145
+      },
+      {
+        "latitude": -33.9158623,
+        "longitude": 151.2285896
+      },
+      {
+        "latitude": -33.9158553,
+        "longitude": 151.2285913
+      },
+      {
+        "latitude": -33.9158433,
+        "longitude": 151.228496
+      },
+      {
+        "latitude": -33.9158331,
+        "longitude": 151.2284969
+      },
+      {
+        "latitude": -33.9158201,
+        "longitude": 151.2284087
+      },
+      {
+        "latitude": -33.9158867,
+        "longitude": 151.2283987
+      },
+      {
+        "latitude": -33.9158944,
+        "longitude": 151.2284613
+      },
+      {
+        "latitude": -33.915904,
+        "longitude": 151.2284607
+      },
+      {
+        "latitude": -33.915902,
+        "longitude": 151.2284486
+      },
+      {
+        "latitude": -33.9159442,
+        "longitude": 151.2284416
+      },
+      {
+        "latitude": -33.915973,
+        "longitude": 151.2286393
+      },
+      {
+        "latitude": -33.9159928,
+        "longitude": 151.2286355
+      },
+      {
+        "latitude": -33.9159992,
+        "longitude": 151.2286841
+      },
+      {
+        "latitude": -33.915975,
+        "longitude": 151.2286891
+      },
+      {
+        "latitude": -33.9160211,
+        "longitude": 151.2290497
+      },
+      {
+        "latitude": -33.9161177,
+        "longitude": 151.2297492
+      }
+    ],
+    "holes": [
+      [
+        {
+          "latitude": -33.9156675,
+          "longitude": 151.2299788
+        },
+        {
+          "latitude": -33.9158246,
+          "longitude": 151.2299398
+        },
+        {
+          "latitude": -33.91589,
+          "longitude": 151.2299298
+        },
+        {
+          "latitude": -33.9159642,
+          "longitude": 151.2299158
+        },
+        {
+          "latitude": -33.9159852,
+          "longitude": 151.2300675
+        },
+        {
+          "latitude": -33.9160204,
+          "longitude": 151.2303027
+        },
+        {
+          "latitude": -33.9159417,
+          "longitude": 151.2303159
+        },
+        {
+          "latitude": -33.9157238,
+          "longitude": 151.2303575
+        },
+        {
+          "latitude": -33.9156675,
+          "longitude": 151.2299788
+        }
+      ],
+      [
+        {
+          "latitude": -33.9156195,
+          "longitude": 151.2291916
+        },
+        {
+          "latitude": -33.9156572,
+          "longitude": 151.2294662
+        },
+        {
+          "latitude": -33.9158085,
+          "longitude": 151.2294375
+        },
+        {
+          "latitude": -33.9158272,
+          "longitude": 151.2294337
+        },
+        {
+          "latitude": -33.9158961,
+          "longitude": 151.22942
+        },
+        {
+          "latitude": -33.9159678,
+          "longitude": 151.2294056
+        },
+        {
+          "latitude": -33.9159298,
+          "longitude": 151.2291298
+        },
+        {
+          "latitude": -33.9158593,
+          "longitude": 151.2291439
+        },
+        {
+          "latitude": -33.9157865,
+          "longitude": 151.2291585
+        },
+        {
+          "latitude": -33.915768,
+          "longitude": 151.2291622
+        },
+        {
+          "latitude": -33.9156195,
+          "longitude": 151.2291916
+        }
+      ],
+      [
+        {
+          "latitude": -33.9155755,
+          "longitude": 151.2287818
+        },
+        {
+          "latitude": -33.9156129,
+          "longitude": 151.229067
+        },
+        {
+          "latitude": -33.9157525,
+          "longitude": 151.2290404
+        },
+        {
+          "latitude": -33.915768,
+          "longitude": 151.2290374
+        },
+        {
+          "latitude": -33.9158439,
+          "longitude": 151.229023
+        },
+        {
+          "latitude": -33.9159149,
+          "longitude": 151.2290095
+        },
+        {
+          "latitude": -33.9158775,
+          "longitude": 151.2287243
+        },
+        {
+          "latitude": -33.9158041,
+          "longitude": 151.2287385
+        },
+        {
+          "latitude": -33.9157297,
+          "longitude": 151.2287523
+        },
+        {
+          "latitude": -33.9157133,
+          "longitude": 151.2287554
+        },
+        {
+          "latitude": -33.9155755,
+          "longitude": 151.2287818
+        }
+      ]
+    ],
+    "name": "UNSW Village",
+    "type": "building"
+  }
+]
