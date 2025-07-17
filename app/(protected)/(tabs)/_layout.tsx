@@ -69,6 +69,13 @@ export default function TabLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="map"
+        options={{
+          title: 'JourneyMap',
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
