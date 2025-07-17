@@ -28,27 +28,30 @@ const MapScreen = () => {
   return (
     <SafeAreaView>
       <Text>Journey Map</Text>
-      <MapView style={{ width: '100%', height: 300 }}
+      <MapView
+        style={{ width: '100%', height: 600 }}
         initialRegion={{
           latitude: -33.917347,  // this is UNSW
           longitude: 151.231267,
           latitudeDelta: 0.01,
           longitudeDelta: 0.01,
-        }}>
-          {buildingData.map((location: Location, index: number) => (
-            <Polygon
-              key={index}
-              coordinates={location.coordinates}
-              holes={location.holes}
-              fillColor={determineColour(location.type, true)}
-              strokeColor="rgba(0, 0, 0, 0)"
-              strokeWidth={1}
-              tappable={true}
-              onPress={() => {
-                console.log(location.name);
-              }}
-            />
-          ))}
+        }}
+        showsPointsOfInterest={false}
+      >
+        {buildingData.map((location: Location, index: number) => (
+          <Polygon
+            key={index}
+            coordinates={location.coordinates}
+            holes={location.holes}
+            fillColor={determineColour(location.type, true)}
+            strokeColor="rgba(0, 0, 0, 0)"
+            strokeWidth={1}
+            tappable={true}
+            onPress={() => {
+              console.log(location.name);
+            }}
+          />
+        ))}
       </MapView>
     </SafeAreaView>
   );
