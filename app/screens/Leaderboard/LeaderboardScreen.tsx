@@ -4,9 +4,14 @@ import { Heading } from "@/components/ui/heading";
 import { HStack } from "@/components/ui/hstack";
 import { VStack } from "@/components/ui/vstack";
 import {
+  subscribeToAllTimeCollegeLeaderboard,
   subscribeToAllTimeLeaderboard,
+  subscribeToCollegeLeaderboard,
+  subscribeToDailyCollegeLeaderboard,
   subscribeToDailyLeaderboard,
+  subscribeToTermCollegeLeaderboard,
   subscribeToTermLeaderboard,
+  subscribeToWeeklyCollegeLeaderboard,
   subscribeToWeeklyLeaderboard
 } from "@/services/leaderboardService";
 import { getCurrentUserCollege } from "@/services/userService";
@@ -14,12 +19,14 @@ import { User } from "@/types/User";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import CollegeLeaderboard from "./HouseLeaderboard";
 import UserLeaderBoard from "./UserLeaderboard";
+import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
+import CollegeLeaderboardList from "./CollegeLeaderboard";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
   const [users, setUsers] = useState<User[]>([]);
+  const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   
   useEffect(() => {
@@ -67,6 +74,27 @@ const LeaderboardScreen = () => {
       }
     };
   }, [timeFilter]);
+
+  useEffect(() => {
+    let unsubscribe: (() => void) | null = null;
+
+    const setupCollegeListener = () => {
+      const handleCollegeUpdate = (updatedColleges: CollegeLeaderboard[]) => {
+        const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
+        setColleges(sortedColleges);
+      };
+
+      unsubscribe = subscribeToCollegeLeaderboard(timeFilter, handleCollegeUpdate);
+    };
+
+    setupCollegeListener();
+
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, [timeFilter]);
   
   const tabs = [
     {
@@ -79,10 +107,10 @@ const LeaderboardScreen = () => {
     },
     {
       title: "Colleges",
-      content: <CollegeLeaderboard />
+      content: <CollegeLeaderboardList colleges={colleges}/>
     }
   ];
-  
+  console.log(users);
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
     <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
