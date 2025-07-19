@@ -70,11 +70,11 @@ const LeaderboardScreen = () => {
     const tabs = [
         {
             title: userCollege,
-            content: <UserLeaderBoard users={users.filter(user => user.college === userCollege)} />
+            content: <UserLeaderBoard users={users.filter(user => user.college === userCollege)} displayCollege={false}/>
         },
         {
             title: "Overall",
-            content: <UserLeaderBoard users={[]} />
+            content: <UserLeaderBoard users={users} displayCollege={true}/>
         },
         {
             title: "Colleges",

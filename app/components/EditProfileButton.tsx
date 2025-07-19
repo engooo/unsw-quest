@@ -28,27 +28,25 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { collegeList } from "@/constants/CollegeList";
-import { auth, firestore } from "@/firebaseConfig";
-import { doc, getDoc } from "firebase/firestore";
-import { setCurrentUserCollege, setCurrentUserName } from "@/services/userService";
+import { getCurrentUserCollege, getCurrentUserName, setCurrentUserCollege, setCurrentUserName } from "@/services/userService";
 import UploadAvatarButton from "./UploadAvatarButton";
 
-const EditProfileButton: React.FC = () => {
+type EditProfileButtonProps = {
+  onSave: () => void;
+}
+
+const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
    const [showModal, setShowModal] = React.useState(false);
    const [newName, setNewName] = useState('');
    const [selectedCollege, setSelectedCollege] = useState('');
 
    useEffect(() => {
     const loadCurrentUserData = async () => {
-      const user = auth.currentUser;
-      if (!user) return;
-
-      const docRef = doc(firestore, 'users', user.uid);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        const data = docSnap.data();
-        setNewName(data.name || '');
-        setSelectedCollege(data.college || '');
+      try {
+        setNewName(await getCurrentUserName());
+        setSelectedCollege(await getCurrentUserCollege());
+      } catch (error) {
+        console.error("Failed to load user data:", error);
       }
     };
     if (showModal) loadCurrentUserData();
@@ -59,6 +57,7 @@ const EditProfileButton: React.FC = () => {
       if (newName.trim()) await setCurrentUserName(newName);
       if(selectedCollege.trim()) await setCurrentUserCollege(selectedCollege);
 
+      onSave?.();
       setShowModal(false);
     } catch (error) {
       console.error("Failed to save user data:", error);
@@ -103,6 +102,7 @@ const EditProfileButton: React.FC = () => {
                 {/* Change Avatar */}
                 <UploadAvatarButton 
                   label="Select New Avatar"
+                  onUploadComplete={onSave}
                 />
             
                 {/* Change Name */}
