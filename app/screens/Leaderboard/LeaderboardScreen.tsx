@@ -75,7 +75,7 @@ const LeaderboardScreen = () => {
     },
     {
       title: "Overall",
-      content: <UserLeaderBoard users={[]} />
+      content: <UserLeaderBoard users={users} displayCollege={true} />
     },
     {
       title: "Colleges",
