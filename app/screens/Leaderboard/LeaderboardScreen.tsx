@@ -21,7 +21,7 @@ import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import UserLeaderBoard from "./UserLeaderboard";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
-import CollegeLeaderboardList from "./CollegeLeaderboard";
+import CollegeLeaderboardList from "./CollegeLeaderboardList";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
@@ -77,18 +77,28 @@ const LeaderboardScreen = () => {
 
   useEffect(() => {
     let unsubscribe: (() => void) | null = null;
-
-    const setupCollegeListener = () => {
-      const handleCollegeUpdate = (updatedColleges: CollegeLeaderboard[]) => {
+    
+    const setupRealtimeListener = () => {
+      const handleUpdate = (updatedColleges: CollegeLeaderboard[]) => {
         const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
         setColleges(sortedColleges);
       };
 
-      unsubscribe = subscribeToCollegeLeaderboard(timeFilter, handleCollegeUpdate);
+      const subscriptionMap: { [key in TimeFilter]: (callback: (colleges: CollegeLeaderboard[]) => void) => () => void } = {
+        'All-Time': subscribeToAllTimeCollegeLeaderboard,
+        'Daily': subscribeToDailyCollegeLeaderboard,
+        'Weekly': subscribeToWeeklyCollegeLeaderboard,
+        'Term': subscribeToTermCollegeLeaderboard,
+      };
+
+      const subscriptionFunction = subscriptionMap[timeFilter];
+      if (subscriptionFunction) {
+        unsubscribe = subscriptionFunction(handleUpdate);
+      }
     };
-
-    setupCollegeListener();
-
+    
+    setupRealtimeListener();
+    
     return () => {
       if (unsubscribe) {
         unsubscribe();
@@ -110,7 +120,6 @@ const LeaderboardScreen = () => {
       content: <CollegeLeaderboardList colleges={colleges}/>
     }
   ];
-  console.log(users);
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
     <SafeAreaView edges={["top"]} style={{ flex: 1 }}>

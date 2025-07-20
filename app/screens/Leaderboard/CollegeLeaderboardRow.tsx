@@ -6,16 +6,33 @@
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { getCurrentUserCollege } from "@/services/userService";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: number }> = ({ college, rank}) => {
+  const [userCollege, setUserCollege] = useState<string>('');
+    
+  useEffect(() => {
+    const fetchUserCollege = async () => {
+      try {
+        const college = await getCurrentUserCollege();
+        if (college) {
+          setUserCollege(college);
+        }
+      } catch (error) {
+        console.error('Error fetching user college:', error);
+      }
+    };
+    
+    fetchUserCollege();
+  }, []);
+
   return (
-    <HStack 
-      className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between`}
-    //   className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between ${
-    //     college.name === currentCollege ? 'border-2 border-blue-500' : ''
-    //   }`}
+    <HStack
+      className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between ${
+        college.name === userCollege ? 'border-2 border-blue-500' : ''
+      }`}
     >
 
       <HStack>

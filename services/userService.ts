@@ -529,10 +529,13 @@ export const addCurrentUserPoints = async (points: number): Promise<void> => {
     throw new Error("No user is logged in!");
   }
 
+  const college = getCurrentUserCollege();
+
   const pointsEventsCollectionRef = collection(firestore, "pointsEvents");
   await addDoc(pointsEventsCollectionRef, {
     uid: user.uid,
     points: points,
+    college,
   });
 };
 

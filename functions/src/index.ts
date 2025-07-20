@@ -93,7 +93,7 @@ export const onPointEvent = onDocumentCreated(
     if (!data) {
       return;
     }
-    const { uid, points } = data as { uid: string; points: number };
+    const { uid, points, college } = data as { uid: string; points: number; college: string };
     const now   = dayjs().tz("Australia/Sydney");
     const daily = `daily_${now.format("YYYYMMDD")}`;
     const week  = `weekly_${now.format("YYYY")}W${now.isoWeek().toString().padStart(2, '0')}`;
@@ -106,6 +106,10 @@ export const onPointEvent = onDocumentCreated(
       [`leaderboards/${daily}/users/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${week}/users/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${term}/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/allTime/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${daily}/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${week}/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${term}/colleges/${college}/points`]: ServerValue.increment(points),
     });
   },
 );
