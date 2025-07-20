@@ -5,7 +5,7 @@ import { VStack } from "@/components/ui/vstack";
 import {
   getCurrentUserAllTasks,
   getCurrentUserQuestPoints,
-  getCurrentUserSubscribedEvents
+  //getCurrentUserSubscribedEvents
 } from "@/services/userService";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";

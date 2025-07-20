@@ -6,7 +6,6 @@ import { VStack } from "@/components/ui/vstack";
 import {
   subscribeToAllTimeCollegeLeaderboard,
   subscribeToAllTimeLeaderboard,
-  subscribeToCollegeLeaderboard,
   subscribeToDailyCollegeLeaderboard,
   subscribeToDailyLeaderboard,
   subscribeToTermCollegeLeaderboard,
@@ -109,11 +108,11 @@ const LeaderboardScreen = () => {
   const tabs = [
     {
       title: userCollege,
-      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} />
+      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} displayCollege={false}/>
     },
     {
       title: "Overall",
-      content: <UserLeaderBoard users={[]} />
+      content: <UserLeaderBoard users={users} displayCollege={true}/>
     },
     {
       title: "Colleges",
