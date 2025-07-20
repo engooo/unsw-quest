@@ -77,7 +77,7 @@ dayjs.extend(isoWeek);
 
 /**
  * Trigger to handle time buckets for point events.
- * This function updates the user's points in various leaderboards:
+ * This function updates the user's and their respective college's points in various leaderboards:
  * - All-time points
  * - Daily leaderboard
  * - Weekly leaderboard

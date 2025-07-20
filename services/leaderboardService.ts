@@ -98,47 +98,6 @@ export const subscribeToCollegeLeaderboard = (
   return () => unsubscribe();
 };
 
-// export const subscribeToCollegeLeaderboard = (timePeriod: string, callback: (colleges: CollegeLeaderboard[]) => void): (() => void) => {
-//     const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/colleges`);
-    
-//     let leaderboardData: any = {};
-//     let collegesData: { [key: string]: CollegeLeaderboard } = {};
-//     let leaderboardUnsubscribe: (() => void) | null = null;
-
-//     const mergeAndCallback = () => {
-//         const mergedColleges: CollegeLeaderboard[] = [];
-
-//         Object.keys(leaderboardData).forEach(name => {
-//             const collegeData = collegesData[name];
-//             if (collegeData) {
-//                 mergedColleges.push({
-//                     ...collegeData,
-//                     points: leaderboardData[name].points || 0
-//                 });
-//             } else {
-//                 console.log(`No leaderboard data found for name: ${name}`);
-//             }
-//         });
-
-//         callback(mergedColleges);
-//     }
-
-//     leaderboardUnsubscribe = onValue(leaderboardRef, (snapshot) => {
-//         if (snapshot.exists()) {
-//             leaderboardData = snapshot.val();
-//         } else {
-//             leaderboardData = {};
-//         }
-//         mergeAndCallback();
-//     })
-
-//     return () => {
-//         if (leaderboardUnsubscribe) {
-//             leaderboardUnsubscribe();
-//         }
-//     };
-// };
-
 /**
  * Sets up a real-time listener for daily leaderboard
  * @param {Function} callback - Callback function to handle updates
