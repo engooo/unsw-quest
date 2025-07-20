@@ -35,7 +35,7 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: numbe
       }`}
     >
 
-      <HStack>
+      <HStack className="items-center">
         <Text className="text-lg font-semibold w-6 text-right mr-3">
           {rank}
         </Text>
@@ -44,7 +44,8 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: numbe
 
         <VStack className="flex-shrink max-w-[220px]">
           <Text
-            className="text-base font-extrabold"
+            size="lg"
+            className="font-extrabold"
             numberOfLines={2}
           >
             {college.name}
