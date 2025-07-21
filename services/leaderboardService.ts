@@ -5,7 +5,6 @@ import { User } from "@/types/User";
 import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
 import { onValue, ref } from "firebase/database";
 import { collection, onSnapshot } from "firebase/firestore";
-import { act } from "react";
 
 /**
  * Sets up a real-time listener for a specific time period leaderboard
@@ -18,7 +17,7 @@ export const subscribeToLeaderboard = (
     callback: (users: User[]) => void,
     activity: string,
 ): (() => void) => {
-    const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/${activity}/users`);
+    const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/users/${activity}`);
     const usersCollection = collection(firestore, "users");
     
     let leaderboardData: any = {};
@@ -83,7 +82,7 @@ export const subscribeToUserAllTimePoints = (
   callback: (points: number) => void,
   uid?: string,
 ): (() => void) => {
-  const userPointsRef = ref(realTimeDB, `leaderboards/allTime/${PointActivity.AllPoints}/users/${uid}`);
+  const userPointsRef = ref(realTimeDB, `leaderboards/allTime/users/${PointActivity.AllPoints}/${uid}`);
 
   const unsubscribe = onValue(userPointsRef, (snapshot) => {
     if (snapshot.exists()) {
@@ -109,7 +108,7 @@ export const subscribeToCollegeLeaderboard = (
   callback: (colleges: CollegeLeaderboard[]) => void,
   activity: string,
 ): (() => void) => {
-  const collegesRef = ref(realTimeDB, `leaderboards/${timePeriod}/${activity}/colleges`);
+  const collegesRef = ref(realTimeDB, `leaderboards/${timePeriod}/colleges/${activity}`);
 
   const unsubscribe = onValue(collegesRef, (snapshot) => {
     const colleges: CollegeLeaderboard[] = [];

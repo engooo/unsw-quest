@@ -16,13 +16,14 @@ import {
 import { getCurrentUserCollege } from "@/services/userService";
 import { User } from "@/types/User";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import UserLeaderBoard from "./UserLeaderboard";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import CollegeLeaderboardList from "./CollegeLeaderboardList";
 import ActivityFilterComponent, { ActivityFilter } from "@/app/components/ActivityFilter";
 import { PointActivity } from "@/constants/pointActivity";
+import { useFocusEffect } from "expo-router";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
@@ -30,21 +31,20 @@ const LeaderboardScreen = () => {
   const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
-  
-  useEffect(() => {
-    const fetchUserCollege = async () => {
-      try {
-        const college = await getCurrentUserCollege();
-        if (college) {
-          setUserCollege(college);
-        }
-      } catch (error) {
-        console.error('Error fetching user college:', error);
-      }
-    };
-    
-    fetchUserCollege();
+
+  const refreshUserCollege = useCallback(async () => {
+    try {
+      setUserCollege(await getCurrentUserCollege());
+    } catch (error) {
+      console.error("Error fetching user's college:", error);
+    }
   }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      refreshUserCollege();
+    }, [refreshUserCollege])
+  );
   
   useEffect(() => {
     let unsubscribe: (() => void) | null = null;
