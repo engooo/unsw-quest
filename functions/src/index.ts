@@ -93,7 +93,7 @@ export const onPointEvent = onDocumentCreated(
     if (!data) {
       return;
     }
-    const { uid, points, college } = data as { uid: string; points: number; college: string };
+    const { uid, points, college, activity } = data as { uid: string; points: number; college: string; activity: string };
     const now   = dayjs().tz("Australia/Sydney");
     const daily = `daily_${now.format("YYYYMMDD")}`;
     const week  = `weekly_${now.format("YYYY")}W${now.isoWeek().toString().padStart(2, '0')}`;
@@ -102,14 +102,29 @@ export const onPointEvent = onDocumentCreated(
 
     const rtdb = getDatabase();
     await rtdb.ref().update({
-      [`leaderboards/allTime/users/${uid}/points`]: ServerValue.increment(points),
-      [`leaderboards/${daily}/users/${uid}/points`]: ServerValue.increment(points),
-      [`leaderboards/${week}/users/${uid}/points`]: ServerValue.increment(points),
-      [`leaderboards/${term}/users/${uid}/points`]: ServerValue.increment(points),
-      [`leaderboards/allTime/colleges/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${daily}/colleges/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${week}/colleges/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${term}/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/allTime/All Points/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/allTime/${activity}/users/${uid}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/${daily}/All Points/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${daily}/${activity}/users/${uid}/points`]: ServerValue.increment(points),
+      
+      [`leaderboards/${week}/All Points/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${week}/${activity}//users/${uid}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/${term}/All Points/users/${uid}/points`]: ServerValue.increment(points),
+      [`leaderboards/${term}/${activity}/users/${uid}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/allTime/All Points/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/allTime/${activity}/colleges/${college}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/${daily}/All Points/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${daily}/${activity}/colleges/${college}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/${week}/All Points/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${week}/${activity}/colleges/${college}/points`]: ServerValue.increment(points),
+
+      [`leaderboards/${term}/All Points/colleges/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${term}/${activity}/colleges/${college}/points`]: ServerValue.increment(points),
     });
   },
 );

@@ -21,12 +21,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import UserLeaderBoard from "./UserLeaderboard";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import CollegeLeaderboardList from "./CollegeLeaderboardList";
+import ActivityFilterComponent, { ActivityFilter } from "@/app/components/ActivityFilter";
+import { PointActivity } from "@/constants/pointActivity";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
   const [users, setUsers] = useState<User[]>([]);
   const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
+  const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
   
   useEffect(() => {
     const fetchUserCollege = async () => {
@@ -52,7 +55,12 @@ const LeaderboardScreen = () => {
         setUsers(sortedUsers);
       };
 
-      const subscriptionMap: { [key in TimeFilter]: (callback: (users: User[]) => void) => () => void } = {
+      const subscriptionMap: {
+        [key in TimeFilter]: (
+          callback: (users: User[]) => void,
+          activityFilter: ActivityFilter
+        ) => () => void;
+      } = {
         'All-Time': subscribeToAllTimeLeaderboard,
         'Daily': subscribeToDailyLeaderboard,
         'Weekly': subscribeToWeeklyLeaderboard,
@@ -61,7 +69,7 @@ const LeaderboardScreen = () => {
 
       const subscriptionFunction = subscriptionMap[timeFilter];
       if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate);
+        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
       }
     };
     
@@ -72,7 +80,7 @@ const LeaderboardScreen = () => {
         unsubscribe();
       }
     };
-  }, [timeFilter]);
+  }, [timeFilter, activityFilter]);
 
   useEffect(() => {
     let unsubscribe: (() => void) | null = null;
@@ -83,7 +91,12 @@ const LeaderboardScreen = () => {
         setColleges(sortedColleges);
       };
 
-      const subscriptionMap: { [key in TimeFilter]: (callback: (colleges: CollegeLeaderboard[]) => void) => () => void } = {
+      const subscriptionMap: {
+        [key in TimeFilter]: (
+          callback: (colleges: CollegeLeaderboard[]) => void,
+          activityFilter: ActivityFilter
+        ) => () => void;
+      } = {
         'All-Time': subscribeToAllTimeCollegeLeaderboard,
         'Daily': subscribeToDailyCollegeLeaderboard,
         'Weekly': subscribeToWeeklyCollegeLeaderboard,
@@ -92,7 +105,7 @@ const LeaderboardScreen = () => {
 
       const subscriptionFunction = subscriptionMap[timeFilter];
       if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate);
+        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
       }
     };
     
@@ -103,7 +116,7 @@ const LeaderboardScreen = () => {
         unsubscribe();
       }
     };
-  }, [timeFilter]);
+  }, [timeFilter, activityFilter]);
   
   const tabs = [
     {
@@ -132,7 +145,14 @@ const LeaderboardScreen = () => {
     onFilterChange={(filter: TimeFilter) => setTimeFilter(filter)}
     showLabel={false}
     />
+
     
+    <ActivityFilterComponent
+      selectedFilter={activityFilter}
+      onFilterChange={(filter: ActivityFilter) => setActivityFilter(filter)}
+      showLabel={true}
+    />
+
     <Tabs tabs={tabs} defaultTab="Overall" />
     
     </VStack>

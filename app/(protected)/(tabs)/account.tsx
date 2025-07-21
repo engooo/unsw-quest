@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
@@ -11,6 +11,7 @@ import { HStack } from "@/components/ui/hstack";
 import RewardCard from "@/app/components/RewardCard";
 import EditProfileButton from "@/app/components/EditProfileButton";
 import { Ionicons } from "@expo/vector-icons";
+import { auth } from "@/firebaseConfig";
 import {
   Avatar,
   AvatarImage,
@@ -21,6 +22,7 @@ import { Badge } from "@/types/Badge";
 import { getCurrentUserAvatarUrl, getCurrentUserBadges, getCurrentUserCollege, getCurrentUserEmail, getCurrentUserJoinDate, getCurrentUserName, getCurrentUserPoints } from "@/services/userService";
 import { useFocusEffect } from "expo-router";
 import { Heading } from "@/components/ui/heading";
+import { subscribeToUserAllTimePoints } from "@/services/leaderboardService";
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -28,7 +30,7 @@ export const AccountScreen: React.FC = () => {
   const [email, setEmail] = useState('');
   const [college, setCollege] = useState('');
   const [joinDate, setJoinDate] = useState('');
-  const [points, setPoints] = useState('');
+  const [points, setPoints] = useState<number>(0);
   const [badges, setBadges] = useState<Badge[]>([]);
 
   const refreshUserData = useCallback(async () => {
@@ -44,7 +46,7 @@ export const AccountScreen: React.FC = () => {
       setEmail(await getCurrentUserEmail());
       setCollege(await getCurrentUserCollege());
       setJoinDate(await getCurrentUserJoinDate());
-      setPoints(await getCurrentUserPoints());
+      //setPoints(await getCurrentUserPoints());
       setBadges(await getCurrentUserBadges());
     } catch (error) {
       console.error("Error fetching user data:", error);
@@ -56,6 +58,15 @@ export const AccountScreen: React.FC = () => {
       refreshUserData();
     }, [refreshUserData])
   );
+
+  useEffect(() => {
+  const uid = auth.currentUser?.uid;
+  const unsubscribe = subscribeToUserAllTimePoints((points: number) => {
+    setPoints(points);
+  }, uid);
+
+  return () => unsubscribe();
+}, []);
 
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>

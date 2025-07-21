@@ -7,6 +7,7 @@ import ShareTaskButton from "@/app/components/ShareOptions";
 import { completeSharedTask } from "@/services/sharedTaskService";
 import { ScrollView } from "react-native";
 import { Box } from "@/components/ui/box";
+import { PointActivity } from "@/constants/pointActivity";
 
 interface UpcomingTasksListProps {
   tasks: Task[];
@@ -36,7 +37,7 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
                   await completeUserIndividualTask(task.id);
                 }
                 if (task.points) {
-                  await addCurrentUserPoints(task.points);
+                  await addCurrentUserPoints(task.points, PointActivity.QuestChallenge);
                   alert(`You have earned ${task.points} points!`);
                 }
                 if (task.badges && task.badges.length > 0) {
