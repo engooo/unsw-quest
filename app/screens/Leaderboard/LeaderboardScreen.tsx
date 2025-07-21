@@ -24,6 +24,7 @@ import CollegeLeaderboardList from "./CollegeLeaderboardList";
 import ActivityFilterComponent, { ActivityFilter } from "@/app/components/ActivityFilter";
 import { PointActivity } from "@/constants/pointActivity";
 import { useFocusEffect } from "expo-router";
+import { Text } from "@/components/ui/text";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
@@ -119,19 +120,37 @@ const LeaderboardScreen = () => {
   }, [timeFilter, activityFilter]);
   
   const tabs = [
-    {
-      title: userCollege,
-      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} displayCollege={false}/>
-    },
-    {
-      title: "Overall",
-      content: <UserLeaderBoard users={users} displayCollege={true}/>
-    },
-    {
-      title: "Colleges",
-      content: <CollegeLeaderboardList colleges={colleges}/>
-    }
-  ];
+  {
+    title: userCollege,
+    content: users.filter((user: User) => user.college === userCollege).length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <UserLeaderBoard 
+        users={users.filter((user: User) => user.college === userCollege)} 
+        displayCollege={false} 
+      />
+    )
+  },
+  {
+    title: "Overall",
+    content: users.length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <UserLeaderBoard 
+        users={users} 
+        displayCollege={true} 
+      />
+    )
+  },
+  {
+    title: "Colleges",
+    content: colleges.length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <CollegeLeaderboardList colleges={colleges} />
+    )
+  }
+];
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
     <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
