@@ -7,7 +7,6 @@ import { User } from "@/types/User";
 import { format } from 'date-fns';
 import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
-import { act } from "react";
 
 /**
  * Retrieves the current user's ID from Firebase Authentication.
