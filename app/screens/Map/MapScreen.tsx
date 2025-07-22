@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as Location from 'expo-location';
 import React from 'react';
 import { View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   getCurrentUserVisitedLocations,
   setCurrentUserVisitedLocations
@@ -49,68 +50,74 @@ const MapScreen = () => {
     loadVisitedLocations();
   }, []);
 
-  // Fix initial unlock state
+  // Re-check unlock status when visited locations change
   useEffect(() => {
     if (currentBuilding) {
       setCanUnlock(!is_visited(currentBuilding.name, visited));
     }
   }, [visited, currentBuilding]);
 
-  useEffect(() => {
-    (async () => {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        console.warn('Permission to access location was denied');
-        return;
-      }
-
-      // Get initial location
-      const location = await Location.getCurrentPositionAsync({});
-      const initialLocation = {
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
-      };
-      setUserLocation(initialLocation);
-      checkUserInBuilding(initialLocation);
-
-      // Poll location as it works for both simulator and real device
-      const interval = setInterval(async () => {
-        try {
-          const currentLocation = await Location.getCurrentPositionAsync({});
-          const newLocation = {
-            latitude: currentLocation.coords.latitude,
-            longitude: currentLocation.coords.longitude,
-          };
-
-          // Only update if location actually changed
-          setUserLocation(prevLocation => {
-            if (prevLocation &&
-              (Math.abs(newLocation.latitude - prevLocation.latitude) > 0.00001 ||
-                Math.abs(newLocation.longitude - prevLocation.longitude) > 0.00001)) {
-              checkUserInBuilding(newLocation);
-              return newLocation;
-            }
-            return prevLocation;
-          });
-        } catch (error) {
-          console.error('Location polling error:', error);
+  // Location tracking with proper cleanup when screen loses focus
+  useFocusEffect(
+    React.useCallback(() => {
+      const startLocationTracking = async () => {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          console.warn('Permission to access location was denied');
+          return;
         }
-      }, 2000);
 
-      locationIntervalRef.current = interval;
-    })();
+        // Get initial location
+        const location = await Location.getCurrentPositionAsync({});
+        const initialLocation = {
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        };
+        setUserLocation(initialLocation);
+        checkUserInBuilding(initialLocation);
 
-    return () => {
-      if (locationIntervalRef.current) {
-        clearInterval(locationIntervalRef.current);
-        locationIntervalRef.current = null;
-      }
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-        animationTimeoutRef.current = null;
-      }
-    };
-  }, []);
+        // Poll location as it works for both simulator and real device
+        const interval = setInterval(async () => {
+          try {
+            const currentLocation = await Location.getCurrentPositionAsync({});
+            const newLocation = {
+              latitude: currentLocation.coords.latitude,
+              longitude: currentLocation.coords.longitude,
+            };
+
+            // Only update if location actually changed
+            setUserLocation(prevLocation => {
+              if (prevLocation &&
+                (Math.abs(newLocation.latitude - prevLocation.latitude) > 0.00001 ||
+                  Math.abs(newLocation.longitude - prevLocation.longitude) > 0.00001)) {
+                checkUserInBuilding(newLocation);
+                return newLocation;
+              }
+              return prevLocation;
+            });
+          } catch (error) {
+            console.error('Location polling error:', error);
+          }
+        }, 2000);
+
+        locationIntervalRef.current = interval;
+      };
+
+      startLocationTracking();
+
+      // Cleanup function that runs when screen loses focus
+      return () => {
+        if (locationIntervalRef.current) {
+          clearInterval(locationIntervalRef.current);
+          locationIntervalRef.current = null;
+        }
+        if (animationTimeoutRef.current) {
+          clearTimeout(animationTimeoutRef.current);
+          animationTimeoutRef.current = null;
+        }
+      };
+    }, [])
+  );
 
   // Check if user is inside any building
   const checkUserInBuilding = (userPos: LatLng) => {
