@@ -592,3 +592,42 @@ export const addTaskForCurrentUser = async (
   await addDoc(tasksCollectionRef, formattedTask);
 };
 
+/**
+ * Retrieves the current user's visited locations from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of location names the user has visited.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserVisitedLocations = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.visited ?? [];
+};
+
+/**
+ * Sets the current user's visited locations in Firestore.
+ * 
+ * @param {string[]} visitedLocations - An array of location names the user has visited.
+ * @returns {Promise<void>} A promise that resolves when the visited locations are set.
+ * @throws {Error} If the user is not authenticated or if there is an error setting the user document.
+ */
+export const setCurrentUserVisitedLocations = async (visitedLocations: string[]): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  await setDoc(
+    doc(firestore, "users", user.uid),
+    { visited: visitedLocations },
+    { merge: true }
+  );
+};
