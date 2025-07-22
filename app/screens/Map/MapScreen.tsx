@@ -33,7 +33,6 @@ const MapScreen = () => {
   const [showInfoModal, setShowInfoModal] = useState(false);
   const isAnimatingRef = useRef(false);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
   const [visited, setVisited] = useState<string[]>([])
 
   // Load visited locations from Firestore
@@ -111,7 +110,7 @@ const MapScreen = () => {
         animationTimeoutRef.current = null;
       }
     };
-  }, []); // Remove visited dependency
+  }, []);
 
   // Check if user is inside any building
   const checkUserInBuilding = (userPos: LatLng) => {
@@ -128,18 +127,32 @@ const MapScreen = () => {
     setCurrentBuilding(null);
   };
 
+  // 50 points awarded for unlocking a new building
+  // 1000 point bonus for unlocking all buildings
+  const determineRewards = (location: LocationData) => {
+    alert(`You have unlocked ${location.name}! Here's 50 points!`);
+
+    if (visited.length === 3) {
+      alert('Congratulations! You have unlocked every location at UNSW!\nYou have earned the Explored Badge and 1000 points!');
+    }
+  }
+
   const handleUnlockBuilding = () => {
-    if (currentBuilding) {
+    if (currentBuilding && canUnlock) {
+      setCanUnlock(false);
       setCurrentUserVisitedLocations([...visited, currentBuilding.name])
         .then(() => {
           setVisited(prev => [...prev, currentBuilding.name]);
-          setCanUnlock(false);
+          determineRewards(currentBuilding);
+        }).catch(() => {
+          alert('Failed to unlock building. Please try again later.');
+          setCanUnlock(true);
         });
     }
   };
 
   const handleRegionChangeComplete = (newRegion: Region) => {
-    // Skip if we're currently animating to avoid infinite loops
+    // Skip if we are currently animating to avoid infinite loops
     if (isAnimatingRef.current) {
       return;
     }
@@ -162,7 +175,7 @@ const MapScreen = () => {
 
       mapRef.current.animateToRegion(clamped, 300);
 
-      // Reset the animation flag after a delay
+      // Reset animation flag after a delay
       animationTimeoutRef.current = setTimeout(() => {
         isAnimatingRef.current = false;
       }, 500);

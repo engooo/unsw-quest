@@ -54,9 +54,9 @@ export const determineColour = (location: LocationData, visited: string[]): stri
 export const determineStrokeColor = (location: LocationData, currentBuilding: LocationData | null, visited: string[]): string => {
   if (currentBuilding?.name === location.name) {
     if (is_visited(location.name, visited)) {
-      return "rgba(0, 52, 9, 1)";
+      return "rgba(0, 50, 0, 1)";
     } else {
-      return "rgba(143, 0, 148, 1)";
+      return "rgba(140, 0, 150, 1)";
     }
   } else {
     return "rgba(0, 0, 0, 0)";
