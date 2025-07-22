@@ -55,9 +55,9 @@ const determineColour = (type: string, visited: boolean): string => {
   }
 }
 
-const determineStrokeColor = (location: Location, currentBuilding: Location | null): string => {
+const determineStrokeColor = (location: Location, currentBuilding: Location | null, visited: string[]): string => {
   if (currentBuilding?.name === location.name) {
-    if (is_visited(location.name)) {
+    if (is_visited(location.name, visited)) {
       return "rgba(0, 52, 9, 1)";
     } else {
       return "rgba(143, 0, 148, 1)";
@@ -67,8 +67,8 @@ const determineStrokeColor = (location: Location, currentBuilding: Location | nu
   }
 };
 
-const is_visited = (location: string) => {
-  return false
+const is_visited = (location: string, visited: string[]) => {
+  return visited.includes(location);
 }
 
 const UNSW_BOUNDS = {
@@ -186,7 +186,7 @@ const MapScreen = () => {
       const isInside = isPointInPolygon(userPos, building.coordinates);
       if (isInside) {
         setCurrentBuilding(building);
-        setCanUnlock(!is_visited(building.name))
+        setCanUnlock(!is_visited(building.name, visited))
         console.log(`User is inside building: ${building.name}`);
         // Buildings may overlap, return on the first one
         return
@@ -292,8 +292,8 @@ const MapScreen = () => {
               key={`polygon-${index}`}
               coordinates={location.coordinates}
               holes={location.holes}
-              fillColor={determineColour(location.type, is_visited(location.name))}
-              strokeColor={determineStrokeColor(location, currentBuilding)}
+              fillColor={determineColour(location.type, is_visited(location.name, visited))}
+              strokeColor={determineStrokeColor(location, currentBuilding, visited)}
               strokeWidth={2}
               tappable={true}
               onPress={() => {
