@@ -4,11 +4,11 @@ import json
 from argparse import ArgumentParser
 import sys
 
+def form_coord(lat, long):
+  return {"latitude": lat, "longitude": long}
+
 def get_coords(geometry):
-  return [
-    {"latitude": point["lat"], "longitude": point["lon"]}
-    for point in geometry
-  ]
+  return [form_coord(point["lat"], point["lon"]) for point in geometry]
 
 def get_type(tags):
   if (
@@ -41,13 +41,19 @@ def run(data):
           coordinates.extend(member_coords)
     else:
       coordinates = get_coords(element.get("geometry", []))
-      
+    
+    lats = [c["latitude"] for c in coordinates]
+    longs = [c["longitude"] for c in coordinates]
+    avg_lat = sum(lats) / len(lats)
+    avg_long = sum(longs) / len(longs)
+
     if "name" in tags and coordinates:
       locations.append({
         "coordinates": coordinates,
         "holes": holes,
         "name": tags["name"],
-        "type": get_type(tags)
+        "type": get_type(tags),
+        "center": form_coord(avg_lat, avg_long)
       })
 
   json.dump(locations, sys.stdout, indent=2)

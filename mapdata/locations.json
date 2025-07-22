@@ -88,7 +88,11 @@
     ],
     "holes": [],
     "name": "Physics Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.918875880952385,
+      "longitude": 151.22955834761905
+    }
   },
   {
     "coordinates": [
@@ -139,7 +143,11 @@
     ],
     "holes": [],
     "name": "Barker Street Carpark",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91945125454546,
+      "longitude": 151.23114187272728
+    }
   },
   {
     "coordinates": [
@@ -206,7 +214,11 @@
     ],
     "holes": [],
     "name": "Botany Street Carpark",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.918443073333336,
+      "longitude": 151.2349276666667
+    }
   },
   {
     "coordinates": [
@@ -273,7 +285,11 @@
     ],
     "holes": [],
     "name": "Law & Justice Building - F8",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91705670666667,
+      "longitude": 151.22778694
+    }
   },
   {
     "coordinates": [
@@ -324,7 +340,11 @@
     ],
     "holes": [],
     "name": "Blockhouse - G6",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91695267272728,
+      "longitude": 151.22684076363637
+    }
   },
   {
     "coordinates": [
@@ -411,7 +431,11 @@
     ],
     "holes": [],
     "name": "Sam Cracknell Pavillion - H8",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917696145,
+      "longitude": 151.22739797499997
+    }
   },
   {
     "coordinates": [
@@ -446,7 +470,11 @@
     ],
     "holes": [],
     "name": "Science Theatre - F13",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917244499999995,
+      "longitude": 151.22979094285716
+    }
   },
   {
     "coordinates": [
@@ -489,7 +517,11 @@
     ],
     "holes": [],
     "name": "Dalton - F12",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91726318888889,
+      "longitude": 151.229378
+    }
   },
   {
     "coordinates": [
@@ -528,7 +560,11 @@
     ],
     "holes": [],
     "name": "Willis Annex - J18",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.918846900000005,
+      "longitude": 151.2316180375
+    }
   },
   {
     "coordinates": [
@@ -607,7 +643,11 @@
     ],
     "holes": [],
     "name": "UNSW Business School - E12",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91672132222222,
+      "longitude": 151.2295691222222
+    }
   },
   {
     "coordinates": [
@@ -810,7 +850,11 @@
     ],
     "holes": [],
     "name": "Quadrangle - E15",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91721517755102,
+      "longitude": 151.23099113469388
+    }
   },
   {
     "coordinates": [
@@ -929,7 +973,11 @@
     ],
     "holes": [],
     "name": "Electrical Engineering",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917677867857144,
+      "longitude": 151.23168202857144
+    }
   },
   {
     "coordinates": [
@@ -1044,7 +1092,11 @@
     ],
     "holes": [],
     "name": "Sir John Clancy Auditorium - C24",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91703885555556,
+      "longitude": 151.23453659259263
+    }
   },
   {
     "coordinates": [
@@ -1143,7 +1195,11 @@
     ],
     "holes": [],
     "name": "Lowy Cancer Research Centre - C25",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.916751634782614,
+      "longitude": 151.23548
+    }
   },
   {
     "coordinates": [
@@ -1178,7 +1234,11 @@
     ],
     "holes": [],
     "name": "Civil Engineering - H20",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91823098571428,
+      "longitude": 151.2327865
+    }
   },
   {
     "coordinates": [
@@ -1273,7 +1333,11 @@
     ],
     "holes": [],
     "name": "Patricia O'Shane Building K-E19",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917125172727275,
+      "longitude": 151.2325458818182
+    }
   },
   {
     "coordinates": [
@@ -1316,7 +1380,11 @@
     ],
     "holes": [],
     "name": "Library Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91681071111111,
+      "longitude": 151.23350585555556
+    }
   },
   {
     "coordinates": [
@@ -1343,7 +1411,11 @@
     ],
     "holes": [],
     "name": "Scientia Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91785522,
+      "longitude": 151.23285296
+    }
   },
   {
     "coordinates": [
@@ -1370,7 +1442,11 @@
     ],
     "holes": [],
     "name": "Merilyn Sleigh Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.917522840000004,
+      "longitude": 151.22961622
+    }
   },
   {
     "coordinates": [
@@ -1413,7 +1489,11 @@
     ],
     "holes": [],
     "name": "Quadrangle Rest Area",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91725234444445,
+      "longitude": 151.23019767777774
+    }
   },
   {
     "coordinates": [
@@ -1476,7 +1556,11 @@
     ],
     "holes": [],
     "name": "Robert Webster - G14",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9175952,
+      "longitude": 151.23046083571427
+    }
   },
   {
     "coordinates": [
@@ -1515,7 +1599,11 @@
     ],
     "holes": [],
     "name": "Webster Theatres - G15",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9174644875,
+      "longitude": 151.2306626
+    }
   },
   {
     "coordinates": [
@@ -1610,7 +1698,11 @@
     ],
     "holes": [],
     "name": "Anita B. Lawrence Centre (East & Centre Wing) - H13",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917999249999994,
+      "longitude": 151.23043521363635
+    }
   },
   {
     "coordinates": [
@@ -1709,7 +1801,11 @@
     ],
     "holes": [],
     "name": "Anita B. Lawrence Centre (West Wing) - H13",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91792826521739,
+      "longitude": 151.2296033521739
+    }
   },
   {
     "coordinates": [
@@ -1760,7 +1856,11 @@
     ],
     "holes": [],
     "name": "Newton - J12",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91818402727272,
+      "longitude": 151.22923124545457
+    }
   },
   {
     "coordinates": [
@@ -1815,7 +1915,11 @@
     ],
     "holes": [],
     "name": "Keith Burrows Theatre - J14",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91814741666667,
+      "longitude": 151.230121175
+    }
   },
   {
     "coordinates": [
@@ -1882,7 +1986,11 @@
     ],
     "holes": [],
     "name": "Physics Theatre - K14",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91836552,
+      "longitude": 151.23015759999998
+    }
   },
   {
     "coordinates": [
@@ -1913,7 +2021,11 @@
     ],
     "holes": [],
     "name": "John Lions Garden",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.918561399999994,
+      "longitude": 151.23106533333336
+    }
   },
   {
     "coordinates": [
@@ -2072,7 +2184,11 @@
     ],
     "holes": [],
     "name": "Old Main - K15",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91841902631579,
+      "longitude": 151.2300463842105
+    }
   },
   {
     "coordinates": [
@@ -2111,7 +2227,11 @@
     ],
     "holes": [],
     "name": "Naked Lady Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.918340037499995,
+      "longitude": 151.2305208875
+    }
   },
   {
     "coordinates": [
@@ -2206,7 +2326,11 @@
     ],
     "holes": [],
     "name": "June Griffith Building - F10",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91721463636364,
+      "longitude": 151.22875852272728
+    }
   },
   {
     "coordinates": [
@@ -2249,7 +2373,11 @@
     ],
     "holes": [],
     "name": "Matthews Theatres",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91718215555556,
+      "longitude": 151.23405557777778
+    }
   },
   {
     "coordinates": [
@@ -2292,7 +2420,11 @@
     ],
     "holes": [],
     "name": "Warrane College - M7",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91917554444444,
+      "longitude": 151.2267996
+    }
   },
   {
     "coordinates": [
@@ -2379,7 +2511,11 @@
     ],
     "holes": [],
     "name": "New College Village - H3",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91752267,
+      "longitude": 151.22568584000004
+    }
   },
   {
     "coordinates": [
@@ -2474,7 +2610,11 @@
     ],
     "holes": [],
     "name": "New College - L6",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91836779090909,
+      "longitude": 151.22669405454545
+    }
   },
   {
     "coordinates": [
@@ -2581,7 +2721,11 @@
     ],
     "holes": [],
     "name": "Shalom College - N9",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.919310384,
+      "longitude": 151.22799582
+    }
   },
   {
     "coordinates": [
@@ -2968,7 +3112,11 @@
     ],
     "holes": [],
     "name": "Barker Street Apartments - N13",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91946530736841,
+      "longitude": 151.22894901578948
+    }
   },
   {
     "coordinates": [
@@ -3011,7 +3159,11 @@
     ],
     "holes": [],
     "name": "SDN House at Pooh Corner",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.919268,
+      "longitude": 151.2273677222222
+    }
   },
   {
     "coordinates": [
@@ -3086,7 +3238,11 @@
     ],
     "holes": [],
     "name": "John Goodsell - F20",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91752704117647,
+      "longitude": 151.2326728117647
+    }
   },
   {
     "coordinates": [
@@ -3141,7 +3297,11 @@
     ],
     "holes": [],
     "name": "Swimming Pool - B4",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91537304166667,
+      "longitude": 151.2262447916667
+    }
   },
   {
     "coordinates": [
@@ -3220,7 +3380,11 @@
     ],
     "holes": [],
     "name": "Gym - B5, B6, B7",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91539031111111,
+      "longitude": 151.2269170722222
+    }
   },
   {
     "coordinates": [
@@ -3275,7 +3439,11 @@
     ],
     "holes": [],
     "name": "Helen Maguire Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.917013975,
+      "longitude": 151.2312115
+    }
   },
   {
     "coordinates": [
@@ -3314,7 +3482,11 @@
     ],
     "holes": [],
     "name": "Vallentine Annexe - H22",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9182767375,
+      "longitude": 151.23326456249998
+    }
   },
   {
     "coordinates": [
@@ -3341,7 +3513,11 @@
     ],
     "holes": [],
     "name": "Solar Industrial Research Facility (SIRF) - G23",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91807648,
+      "longitude": 151.23416512
+    }
   },
   {
     "coordinates": [
@@ -3440,7 +3616,11 @@
     ],
     "holes": [],
     "name": "Tyree Energy Technologies Building - H6",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91778108695652,
+      "longitude": 151.226713126087
+    }
   },
   {
     "coordinates": [
@@ -3475,7 +3655,11 @@
     ],
     "holes": [],
     "name": "Goldstein Dining Hall - D16",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91655747142857,
+      "longitude": 151.23130728571428
+    }
   },
   {
     "coordinates": [
@@ -3658,7 +3842,11 @@
     ],
     "holes": [],
     "name": "Australian Graduate School of Management - G27",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91855777272727,
+      "longitude": 151.23564003636363
+    }
   },
   {
     "coordinates": [
@@ -3685,7 +3873,11 @@
     ],
     "holes": [],
     "name": "Fig Tree Theatre - B14d",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91586942,
+      "longitude": 151.2307355
+    }
   },
   {
     "coordinates": [
@@ -3712,7 +3904,11 @@
     ],
     "holes": [],
     "name": "University Regiment - H1",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91726786,
+      "longitude": 151.22470624
+    }
   },
   {
     "coordinates": [
@@ -3739,7 +3935,11 @@
     ],
     "holes": [],
     "name": "J2",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9174553,
+      "longitude": 151.22491552000002
+    }
   },
   {
     "coordinates": [
@@ -3766,7 +3966,11 @@
     ],
     "holes": [],
     "name": "J2",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91746706,
+      "longitude": 151.22516458
+    }
   },
   {
     "coordinates": [
@@ -3957,7 +4161,11 @@
     ],
     "holes": [],
     "name": "UNSW Libary",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91761346086957,
+      "longitude": 151.23331683695653
+    }
   },
   {
     "coordinates": [
@@ -4004,7 +4212,11 @@
     ],
     "holes": [],
     "name": "The White House - C15",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91626638,
+      "longitude": 151.23074536
+    }
   },
   {
     "coordinates": [
@@ -4139,7 +4351,11 @@
     ],
     "holes": [],
     "name": "Roundhouse - E6",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91650899374999,
+      "longitude": 151.22691851875004
+    }
   },
   {
     "coordinates": [
@@ -4166,7 +4382,11 @@
     ],
     "holes": [],
     "name": "Michael Birt Gardens",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91653924,
+      "longitude": 151.23452872000001
+    }
   },
   {
     "coordinates": [
@@ -4269,7 +4489,11 @@
     ],
     "holes": [],
     "name": "Chancellery Building - C25",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.916580775,
+      "longitude": 151.23388927500002
+    }
   },
   {
     "coordinates": [
@@ -4312,7 +4536,11 @@
     ],
     "holes": [],
     "name": "Squarehouse",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91622773333333,
+      "longitude": 151.22619805555553
+    }
   },
   {
     "coordinates": [
@@ -4347,7 +4575,11 @@
     ],
     "holes": [],
     "name": "Hilmer Building (E10)",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91652331428572,
+      "longitude": 151.22846301428575
+    }
   },
   {
     "coordinates": [
@@ -4422,7 +4654,11 @@
     ],
     "holes": [],
     "name": "Rex Vowels Theatre",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91746371764707,
+      "longitude": 151.2315124117647
+    }
   },
   {
     "coordinates": [
@@ -4477,7 +4713,11 @@
     ],
     "holes": [],
     "name": "Samuels Building - F25",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917909658333336,
+      "longitude": 151.23523704166666
+    }
   },
   {
     "coordinates": [
@@ -4528,7 +4768,11 @@
     ],
     "holes": [],
     "name": "Mathews Building - F23",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.917669127272724,
+      "longitude": 151.23430734545457
+    }
   },
   {
     "coordinates": [
@@ -4591,7 +4835,11 @@
     ],
     "holes": [],
     "name": "Alumni Park",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.9162964,
+      "longitude": 151.22933397857142
+    }
   },
   {
     "coordinates": [
@@ -4626,7 +4874,11 @@
     ],
     "holes": [],
     "name": "Colombo House - B16",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.915998457142855,
+      "longitude": 151.23144671428574
+    }
   },
   {
     "coordinates": [
@@ -4665,7 +4917,11 @@
     ],
     "holes": [],
     "name": "Goldstein College - D17",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9160431,
+      "longitude": 151.231878125
+    }
   },
   {
     "coordinates": [
@@ -4700,7 +4956,11 @@
     ],
     "holes": [],
     "name": "Fig Tree Hall - B18",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91602928571429,
+      "longitude": 151.23217698571426
+    }
   },
   {
     "coordinates": [
@@ -4783,7 +5043,11 @@
     ],
     "holes": [],
     "name": "Philip Baxter College - D18",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91658659473684,
+      "longitude": 151.23211393157897
+    }
   },
   {
     "coordinates": [
@@ -4874,7 +5138,11 @@
     ],
     "holes": [],
     "name": "Basser College - D17",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91658247142858,
+      "longitude": 151.23175620476195
+    }
   },
   {
     "coordinates": [
@@ -4917,7 +5185,11 @@
     ],
     "holes": [],
     "name": "Old Tote Building - B15",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.9158808,
+      "longitude": 151.23103063333332
+    }
   },
   {
     "coordinates": [
@@ -4944,7 +5216,11 @@
     ],
     "holes": [],
     "name": "Campus Village Cafe",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91578208,
+      "longitude": 151.22855588000002
+    }
   },
   {
     "coordinates": [
@@ -4971,7 +5247,11 @@
     ],
     "holes": [],
     "name": "C Block Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91625932000001,
+      "longitude": 151.23014746
+    }
   },
   {
     "coordinates": [
@@ -5022,7 +5302,11 @@
     ],
     "holes": [],
     "name": "Biological Sciences North",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91745673636364,
+      "longitude": 151.23530450909092
+    }
   },
   {
     "coordinates": [
@@ -5085,7 +5369,11 @@
     ],
     "holes": [],
     "name": "Biological Sciences South",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91768356428572,
+      "longitude": 151.23575727142858
+    }
   },
   {
     "coordinates": [
@@ -5148,7 +5436,11 @@
     ],
     "holes": [],
     "name": "Wallace Wurth",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91691656428572,
+      "longitude": 151.23603730714285
+    }
   },
   {
     "coordinates": [
@@ -5191,7 +5483,11 @@
     ],
     "holes": [],
     "name": "Ainsworth Building J17",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.918505188888886,
+      "longitude": 151.2312767
+    }
   },
   {
     "coordinates": [
@@ -5234,7 +5530,11 @@
     ],
     "holes": [],
     "name": "Building K17",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91893268888889,
+      "longitude": 151.23119276666662
+    }
   },
   {
     "coordinates": [
@@ -5289,7 +5589,11 @@
     ],
     "holes": [],
     "name": "Science and Engineering Building (E8)",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91640268333333,
+      "longitude": 151.22782043333333
+    }
   },
   {
     "coordinates": [
@@ -5316,7 +5620,11 @@
     ],
     "holes": [],
     "name": "Esme Timbery Creative Studio (D8)",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.916041140000004,
+      "longitude": 151.22769098
+    }
   },
   {
     "coordinates": [
@@ -5431,7 +5739,11 @@
     ],
     "holes": [],
     "name": "Alumni Park",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91616588888889,
+      "longitude": 151.2286237888889
+    }
   },
   {
     "coordinates": [
@@ -5458,7 +5770,11 @@
     ],
     "holes": [],
     "name": "Globe Lawn",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91801108,
+      "longitude": 151.23123228
+    }
   },
   {
     "coordinates": [
@@ -5533,7 +5849,11 @@
     ],
     "holes": [],
     "name": "Village Green Precinct",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.91774731176471,
+      "longitude": 151.22828490588233
+    }
   },
   {
     "coordinates": [
@@ -5760,7 +6080,11 @@
     ],
     "holes": [],
     "name": "The Village Green",
-    "type": "grass"
+    "type": "grass",
+    "center": {
+      "latitude": -33.918215694545445,
+      "longitude": 151.2278814745454
+    }
   },
   {
     "coordinates": [
@@ -5867,7 +6191,11 @@
     ],
     "holes": [],
     "name": "Moya Dodd Grandstand",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.918422295999996,
+      "longitude": 151.227336708
+    }
   },
   {
     "coordinates": [
@@ -5914,7 +6242,11 @@
     ],
     "holes": [],
     "name": "H11",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.918054520000005,
+      "longitude": 151.22855805
+    }
   },
   {
     "coordinates": [
@@ -6008,7 +6340,11 @@
       ]
     ],
     "name": "Rupert Myers Building",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91934179,
+      "longitude": 151.23027776
+    }
   },
   {
     "coordinates": [
@@ -6058,7 +6394,11 @@
       ]
     ],
     "name": "International House",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.915771819999996,
+      "longitude": 151.22721602
+    }
   },
   {
     "coordinates": [
@@ -6136,7 +6476,11 @@
       ]
     ],
     "name": "Morven Brown - C20",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.91667786,
+      "longitude": 151.23280974
+    }
   },
   {
     "coordinates": [
@@ -6786,6 +7130,10 @@
       ]
     ],
     "name": "UNSW Village",
-    "type": "building"
+    "type": "building",
+    "center": {
+      "latitude": -33.915780815624984,
+      "longitude": 151.22985214999997
+    }
   }
 ]
