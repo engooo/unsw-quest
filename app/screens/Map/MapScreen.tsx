@@ -50,6 +50,13 @@ const MapScreen = () => {
     loadVisitedLocations();
   }, []);
 
+  // Fix initial unlock state
+  useEffect(() => {
+    if (currentBuilding) {
+      setCanUnlock(!is_visited(currentBuilding.name, visited));
+    }
+  }, [visited, currentBuilding]);
+
   useEffect(() => {
     (async () => {
       const { status } = await Location.requestForegroundPermissionsAsync();
@@ -104,7 +111,7 @@ const MapScreen = () => {
         animationTimeoutRef.current = null;
       }
     };
-  }, [visited]);
+  }, []); // Remove visited dependency
 
   // Check if user is inside any building
   const checkUserInBuilding = (userPos: LatLng) => {
