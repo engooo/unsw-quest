@@ -44,3 +44,102 @@ export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
   const lastAnswerDateSplit = lastAnswerDate.split('T')[0];
   return lastAnswerDateSplit === today;
 }
+
+// ======================================
+// Fun Fact Challenge Question Management
+// ======================================
+export const fetchAllQuestions = async () => {
+  try {
+    const querySnapshot = await getDocs(collection(firestore, 'questions'));
+    const questions = querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      text: doc.data().text
+    }));
+    return questions;
+  } catch (error) {
+    console.error("Error fetching questions:", error);
+    return [];
+  }
+}
+
+export const fetchAllUsedQuestions = async (userId: string) => {
+  try {
+    const userDocRef = doc(firestore, 'users', userId);
+    const userDoc = await getDoc(userDocRef);
+    if (!userDoc.exists()) {
+      console.error("User document does not exist");
+      return [];
+    }
+    const usedQuestions = userDoc.data()?.questmateInfo?.questions?.usedQuestions || [];
+    return usedQuestions;
+  } catch (error) {
+    console.error("Error fetching used questions:", error);
+    return [];
+  }
+}
+
+const hasGeneratedQuestionToday = (userDoc: any): boolean => {
+  const today = new Date().toISOString().split('T')[0];
+  const lastGeneratedDate = userDoc.questmateInfo?.questions?.lastQuestionGeneratedDate;
+
+  if (!lastGeneratedDate) return false;
+
+  const lastGeneratedDateSplit = lastGeneratedDate.split('T')[0];
+  return lastGeneratedDateSplit === today;
+}
+
+const getLastQuestion = async (userDoc: any): Promise<{ id: string; text: string } | null> => {
+  const lastQuestionGeneratedId = userDoc.data()?.questmateInfo?.questions?.lastQuestionGeneratedId;
+  if (lastQuestionGeneratedId) {
+    const questionDoc = await getDoc(doc(firestore, 'questions', lastQuestionGeneratedId));
+    if (questionDoc.exists()) {
+      return { id: questionDoc.id, text: questionDoc.data().text };
+    } else {
+      console.error("Last generated question does not exist");
+      return null;
+    }
+  } else {
+    console.error("No last generated question ID found");
+    return null;
+  }
+}
+
+export const getRandomQuestion = async (
+  userId: string,
+): Promise<{ id: string; text: string } | null> => {
+
+  const userDocRef = doc(firestore, 'users', userId);
+  const userDoc = await getDoc(userDocRef);
+
+  // Check if the question has already been generated today
+  if (hasGeneratedQuestionToday(userDoc.data())) {
+    return getLastQuestion(userDoc);
+  } 
+
+  const questions = await fetchAllQuestions();
+  const usedQuestionIds = await fetchAllUsedQuestions(userId);
+  const unusedQuestionIds = questions.filter(q => !usedQuestionIds.includes(q.id))
+
+  
+  const randomQuestion = unusedQuestionIds.length > 0
+    ? unusedQuestionIds[Math.floor(Math.random() * unusedQuestionIds.length)]
+    : questions[Math.floor(Math.random() * questions.length)];
+    
+  // Reset usedQuestions if all have been used
+  if (unusedQuestionIds.length === 0) {
+    const userDocRef = doc(firestore, 'users', userId);
+    await updateDoc(userDocRef, {
+      'questmateInfo.questions.usedQuestions': []
+    });
+  }
+
+  // Mark the question as used for the user 
+  await updateDoc(userDocRef, {
+    'questmateInfo.questions.usedQuestions': arrayUnion(randomQuestion.id),
+    'questmateInfo.questions.lastQuestionGeneratedId': randomQuestion.id,
+    'questmateInfo.questions.lastQuestionGeneratedDate': new Date().toISOString()
+  });
+
+  return randomQuestion;
+};
+
