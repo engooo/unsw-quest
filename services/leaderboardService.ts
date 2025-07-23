@@ -3,8 +3,22 @@ import { firestore, realTimeDB } from "@/firebaseConfig";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import { User } from "@/types/User";
 import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
-import { onValue, ref } from "firebase/database";
+import { get, onValue, ref } from "firebase/database";
 import { collection, onSnapshot } from "firebase/firestore";
+
+/**
+ * Retrieves the user's points from the all-time points leaderboard.
+ * @param {string} userId - The ID of the user.
+ * @returns {Promise<number>} The user's points from the all-time leaderboard.
+ */
+export const getUserFromAllTimePointsLeaderboard = async (userId: string): Promise<number> => {
+  const snapshot = await get(ref(realTimeDB, `leaderboards/allTime/users/${PointActivity.AllPoints}/${userId}`));
+  if (!snapshot.exists()) {
+    console.warn(`User with ID ${userId} does not exist in all-time leaderboard.`);
+    return 0;
+  }
+  return snapshot.val().points ?? 0;
+};
 
 /**
  * Sets up a real-time listener for a specific time period leaderboard
@@ -71,31 +85,6 @@ export const subscribeToLeaderboard = (
         }
     };
 };
-
-/**
- * Sets up a real-time listener for a user's total points
- * @param {string} uid - the UID for the current student
- * @param {Function} callback - Callback function to handle updates
- * @returns {Function} - Unsubscribe function
- */
-export const subscribeToUserAllTimePoints = (
-  callback: (points: number) => void,
-  uid?: string,
-): (() => void) => {
-  const userPointsRef = ref(realTimeDB, `leaderboards/allTime/users/${PointActivity.AllPoints}/${uid}`);
-
-  const unsubscribe = onValue(userPointsRef, (snapshot) => {
-    if (snapshot.exists()) {
-      const data = snapshot.val();
-      callback(data.points ?? 0);
-    } else {
-      callback(0);
-    }
-  });
-
-  return () => unsubscribe();
-};
-
 
 /**
  * Sets up a real-time listener for a specific time period college leaderboard
