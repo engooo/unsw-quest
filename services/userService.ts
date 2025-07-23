@@ -587,4 +587,3 @@ export const addTaskForCurrentUser = async (
 
   await addDoc(tasksCollectionRef, formattedTask);
 };
-
