@@ -1,109 +1,315 @@
-import { Text } from '@/components/ui/text';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import MapView, { LatLng, Marker, Overlay, Polygon, Region } from 'react-native-maps';
-import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import MapView, { LatLng, Polygon, Region } from 'react-native-maps';
+import { useEffect, useRef, useState } from 'react';
+import * as Location from 'expo-location';
 import React from 'react';
-
-const buildingData = require('@/mapdata/locations.json');
-const buildingInfo = require('@/mapdata/buildingInfo.json');
-
-interface Location {
-  coordinates: LatLng[];
-  holes: LatLng[][];
-  name: string;
-  type: string;
-  center: LatLng;
-}
-
-const determineColour = (type: string, visited: boolean): string => {
-  if (visited == false) return "rgba(75, 75, 75, 0.6)"
-
-  switch (type) {
-    case "building":
-      return `rgba(142, 209, 240, 0.8)`
-    case "grass":
-      return `rgba(80, 210, 135, 0.8)`
-    default:
-      return `rgba(218, 81, 95, 0.8)` // Red for oh no!
-  }
-}
-
-const is_visited = (location: string) => {
-  return true
-}
-
-const UNSW_BOUNDS = {
-  north: -33.9138,
-  south: -33.9205,
-  east: 151.2357,
-  west: 151.2249,
-  minDelta: 0,      // min zoom
-  maxDelta: 0.01    // max zoom out
-};
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.max(min, Math.min(value, max));
-
-const clampRegion = (region: Region): Region => {
-  const latitude = clamp(region.latitude, UNSW_BOUNDS.south, UNSW_BOUNDS.north);
-  const longitude = clamp(region.longitude, UNSW_BOUNDS.west, UNSW_BOUNDS.east);
-  const latitudeDelta = clamp(region.latitudeDelta, UNSW_BOUNDS.minDelta, UNSW_BOUNDS.maxDelta);
-  const longitudeDelta = clamp(region.longitudeDelta, UNSW_BOUNDS.minDelta, UNSW_BOUNDS.maxDelta);
-
-  return { latitude, longitude, latitudeDelta, longitudeDelta };
-};
+import { View, TouchableOpacity } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import {
+  addCurrentUserBadges,
+  addCurrentUserPoints,
+  getCurrentUserVisitedLocations,
+  setCurrentUserVisitedLocations
+} from '@/services/userService';
+import LocationData from '../../../constants/LocationData';
+import {
+  clampRegion,
+  determineColour,
+  determineStrokeColor,
+  EXPLORER_BADGE,
+  is_visited,
+  isPointInPolygon,
+  UNSW_REGION
+} from './mapUtils';
+import InfoModal from './InfoModal';
+import MapScreenHeader from './MapScreenHeader';
+import UnlockButton from './UnlockButton';
+import ExplorePrompt from './ExplorePrompt';
+import buildingData from '@/mapdata/locations.json';
+import { PointActivity } from '@/constants/pointActivity';
+import ProgressBar from './ProgessBar';
+import RewardModal from './RewardModal';
+import { Text } from '@/components/ui/text';
+import PermissionError from './PermissionError';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
+  const [userLocation, setUserLocation] = useState<LatLng | null>(null);
+  const [currentBuilding, setCurrentBuilding] = useState<LocationData | null>(null);
+  const locationIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [canUnlock, setCanUnlock] = useState(false);
+  const [showInfoModal, setShowInfoModal] = useState(false);
+  const isAnimatingRef = useRef(false);
+  const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [visited, setVisited] = useState<string[]>([])
+  const [overlappingBuildings, setOverlappingBuildings] = useState<LocationData[]>([])
+  const [showRewardModal, setShowRewardModal] = useState(false);
+  const [locationPermissionGranted, setLocationPermissionGranted] = useState<boolean>(false);
+  const [rewardData, setRewardData] = useState<{
+    location: LocationData,
+    points: number,
+    isAllUnlocked?: boolean,
+    basePoints?: number,
+    bonusPoints?: number
+  } | null>(null);
+
+  // Load visited locations from Firestore
+  useEffect(() => {
+    const loadVisitedLocations = async () => {
+      try {
+        const visitedLocations = await getCurrentUserVisitedLocations();
+        setVisited(visitedLocations);
+      } catch (error) {
+        console.warn('Error loading visited locations:', error);
+      }
+    };
+
+    loadVisitedLocations();
+  }, []);
+
+  // Re-check unlock status when visited locations change
+  useEffect(() => {
+    if (currentBuilding) {
+      setCanUnlock(!is_visited(currentBuilding.name, visited));
+    }
+  }, [visited, currentBuilding]);
+
+  // Select the best building from overlapping buildings when visited data changes
+  useEffect(() => {
+    if (overlappingBuildings.length > 0) {
+      // Sort unvisited first but only when we have visited data
+      const sortedBuildings = [...overlappingBuildings].sort((a, b) => {
+        const aVisited = is_visited(a.name, visited);
+        const bVisited = is_visited(b.name, visited);
+        return aVisited === bVisited ? 0 : aVisited ? 1 : -1;
+      });
+      setCurrentBuilding(sortedBuildings[0]);
+    }
+  }, [overlappingBuildings, visited]);
+
+  // Location tracking with proper cleanup when screen loses focus
+  useFocusEffect(
+    React.useCallback(() => {
+      const startLocationTracking = async () => {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          console.warn('Permission to access location was denied');
+          setLocationPermissionGranted(false);
+          return; // Stop here - don't start polling
+        }
+        setLocationPermissionGranted(true);
+
+        // Get initial location
+        const location = await Location.getCurrentPositionAsync({});
+        const initialLocation = {
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        };
+        setUserLocation(initialLocation);
+        checkUserInBuilding(initialLocation);
+
+        // Poll location as it works for both simulator and real device
+        const interval = setInterval(async () => {
+          try {
+            const currentLocation = await Location.getCurrentPositionAsync({});
+            const newLocation = {
+              latitude: currentLocation.coords.latitude,
+              longitude: currentLocation.coords.longitude,
+            };
+
+            // Only update if location actually changed
+            setUserLocation(prevLocation => {
+              if (prevLocation &&
+                (Math.abs(newLocation.latitude - prevLocation.latitude) > 0.00001 ||
+                  Math.abs(newLocation.longitude - prevLocation.longitude) > 0.00001)) {
+                checkUserInBuilding(newLocation);
+                return newLocation;
+              }
+              return prevLocation;
+            });
+          } catch (error) {
+            console.warn('Location polling error:', error);
+          }
+        }, 2000);
+
+        locationIntervalRef.current = interval;
+      };
+
+      startLocationTracking();
+
+      // Cleanup function that runs when screen loses focus
+      return () => {
+        if (locationIntervalRef.current) {
+          clearInterval(locationIntervalRef.current);
+          locationIntervalRef.current = null;
+        }
+        if (animationTimeoutRef.current) {
+          clearTimeout(animationTimeoutRef.current);
+          animationTimeoutRef.current = null;
+        }
+      };
+    }, [])
+  );
+
+  // Check if user is inside any building
+  const checkUserInBuilding = (userPos: LatLng) => {
+    let insideBuildings = []
+    for (const building of buildingData) {
+      if (isPointInPolygon(userPos, building.coordinates)) insideBuildings.push(building)
+    }
+
+    if (insideBuildings.length > 0) {
+      // Store overlapping buildings
+      // The useEffect will handle sorting and selection
+      setOverlappingBuildings(insideBuildings);
+    } else {
+      // User isn't in any building
+      setOverlappingBuildings([]);
+      setCurrentBuilding(null);
+      setCanUnlock(false);
+    }
+  };
+
+  // 50 points awarded for unlocking a new building
+  // 500 point bonus for unlocking all buildings + Christopher Colombo badge
+  const applyRewards = async (location: LocationData) => {
+    const basePoints = 50;
+    const newVisitedCount = visited.length + 1; // +1 because we just unlocked a new building
+    const totalBuildings = buildingData.length;
+
+    let totalPoints = basePoints;
+    let isAllUnlocked = false;
+
+    // Check if this unlock completes all buildings
+    if (newVisitedCount >= totalBuildings) {
+      totalPoints += 500; // Bonus points for completing all buildings
+      isAllUnlocked = true;
+    }
+
+    setRewardData({
+      location,
+      points: totalPoints,
+      isAllUnlocked,
+      basePoints,
+      bonusPoints: isAllUnlocked ? 500 : 0
+    });
+    setShowRewardModal(true);
+
+    // Award points
+    await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap)
+      .catch(() => {
+        alert('Failed to award points. Please try again later.');
+      });
+
+    // Award badge if all buildings unlocked
+    if (isAllUnlocked) {
+      await addCurrentUserBadges([EXPLORER_BADGE])
+        .catch(() => {
+          alert('Failed to award badge. Please try again later.');
+        });
+    }
+  }
+
+  const handleUnlockBuilding = () => {
+    if (currentBuilding && canUnlock) {
+      setCanUnlock(false);
+      setCurrentUserVisitedLocations([...visited, currentBuilding.name])
+        .then(() => {
+          setVisited(prev => [...prev, currentBuilding.name]);
+          applyRewards(currentBuilding);
+        }).catch(() => {
+          alert('Failed to unlock building. Please try again later.');
+          setCanUnlock(true);
+        });
+    }
+  };
 
   const handleRegionChangeComplete = (newRegion: Region) => {
+    // Skip if we are currently animating to avoid infinite loops
+    if (isAnimatingRef.current) {
+      return;
+    }
+
     const clamped = clampRegion(newRegion);
 
     const hasChanged =
-      clamped.latitude !== newRegion.latitude ||
-      clamped.longitude !== newRegion.longitude ||
-      clamped.latitudeDelta !== newRegion.latitudeDelta ||
-      clamped.longitudeDelta !== newRegion.longitudeDelta;
+      Math.abs(clamped.latitude - newRegion.latitude) > 0.0001 ||
+      Math.abs(clamped.longitude - newRegion.longitude) > 0.0001 ||
+      Math.abs(clamped.latitudeDelta - newRegion.latitudeDelta) > 0.0001 ||
+      Math.abs(clamped.longitudeDelta - newRegion.longitudeDelta) > 0.0001;
 
     if (hasChanged && mapRef.current) {
-      mapRef.current.animateToRegion(clamped, 100);
+      isAnimatingRef.current = true;
+
+      // Clear any existing timeout
+      if (animationTimeoutRef.current) {
+        clearTimeout(animationTimeoutRef.current);
+      }
+
+      mapRef.current.animateToRegion(clamped, 300);
+
+      // Reset animation flag after a delay
+      animationTimeoutRef.current = setTimeout(() => {
+        isAnimatingRef.current = false;
+      }, 500);
     }
   };
 
   return (
-    <SafeAreaView>
-      <Text>Journey Map</Text>
-      <MapView
-        ref={mapRef}
-        style={{ width: '100%', height: 600 }}
-        initialRegion={{
-          latitude: -33.917347,  // this is UNSW
-          longitude: 151.231267,
-          latitudeDelta: 0.01,
-          longitudeDelta: 0.01,
-        }}
-        // showsPointsOfInterest={false}
-        showsBuildings={false}
-        rotateEnabled={false} // often when rotating the camera, the clamping functionality freaks out and changes back to north facing. to avoid this (temp fix) we disable rotation.
-        onRegionChangeComplete={handleRegionChangeComplete}
+    <SafeAreaView className="flex-1">
+      <MapScreenHeader setShowInfoModal={setShowInfoModal} />
+      {locationPermissionGranted === false && (
+        <PermissionError />
+      )}
 
-      >
-        {buildingData.map((location: Location, index: number) => (
-          <Polygon
-            key={`polygon-${index}`}
-            coordinates={location.coordinates}
-            holes={location.holes}
-            fillColor={determineColour(location.type, is_visited(location.name))}
-            strokeColor="rgba(0, 0, 0, 0)"
-            strokeWidth={1}
-            tappable={true}
-            onPress={() => {
-              console.log(location.name);
-            }}
-          />
-        ))}
-      </MapView>
+      <View className="relative flex-1">
+        <MapView
+          ref={mapRef}
+          style={{ width: '100%', height: '100%' }}
+          initialRegion={UNSW_REGION}
+          rotateEnabled={false}
+          onRegionChangeComplete={handleRegionChangeComplete}
+          showsUserLocation={locationPermissionGranted === true}
+        >
+          {buildingData.map((location: LocationData, index: number) => (
+            <Polygon
+              key={`polygon-${index}`}
+              coordinates={location.coordinates}
+              holes={location.holes}
+              fillColor={determineColour(location, visited)}
+              strokeColor={determineStrokeColor(location, currentBuilding, visited)}
+              strokeWidth={2}
+              tappable={true}
+              onPress={() => {
+                console.log(location.name);
+              }}
+            />
+          ))}
+        </MapView>
+        
+        {locationPermissionGranted === true && (
+          <>
+            <ProgressBar visited={visited} buildingData={buildingData} />
+            {canUnlock ?
+              <UnlockButton
+                currentBuilding={currentBuilding}
+                handleUnlockBuilding={handleUnlockBuilding}
+              />
+              :
+              <ExplorePrompt isAllUnlocked={visited.length >= buildingData.length} />
+            }
+          </>
+        )}
+      </View>
+      <InfoModal
+        showInfoModal={showInfoModal}
+        setShowInfoModal={setShowInfoModal}
+      />
+      <RewardModal
+        showRewardModal={showRewardModal}
+        setShowRewardModal={setShowRewardModal}
+        rewardData={rewardData}
+      />
     </SafeAreaView >
   );
 };
