@@ -20,6 +20,8 @@ export interface User {
   avatarUrl?:  string
   events?: string[];
   visited?: string[];
+  currentStreak?: number;
+  streakGoal?: number;
 }
 
 // export const exampleUser: User = {
