@@ -11,7 +11,6 @@ import { HStack } from "@/components/ui/hstack";
 import RewardCard from "@/app/components/RewardCard";
 import EditProfileButton from "./EditProfileButton";
 import { Ionicons } from "@expo/vector-icons";
-import { auth } from "@/firebaseConfig";
 import {
   Avatar,
   AvatarImage,
@@ -25,12 +24,11 @@ import {
   getCurrentUserCollege, 
   getCurrentUserEmail, 
   getCurrentUserJoinDate, 
-  getCurrentUserName 
+  getCurrentUserName, 
+  getCurrentUserQuestPoints
 } from "@/services/userService";
 import { useFocusEffect } from "expo-router";
 import { Heading } from "@/components/ui/heading";
-import { subscribeToUserAllTimePoints } from "@/services/leaderboardService";
-
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -49,11 +47,11 @@ export const AccountScreen: React.FC = () => {
       : '';
 
       setAvatarUrl(clearCacheUrl);
-
       setName(await getCurrentUserName());
       setEmail(await getCurrentUserEmail());
       setCollege(await getCurrentUserCollege());
       setJoinDate(await getCurrentUserJoinDate());
+      setPoints(await getCurrentUserQuestPoints());
       setBadges(await getCurrentUserBadges());
     } catch (error) {
       console.error("Error fetching user data:", error);
@@ -65,15 +63,6 @@ export const AccountScreen: React.FC = () => {
       refreshUserData();
     }, [refreshUserData])
   );
-
-  useEffect(() => {
-  const uid = auth.currentUser?.uid;
-  const unsubscribe = subscribeToUserAllTimePoints((points: number) => {
-    setPoints(points);
-  }, uid);
-
-  return () => unsubscribe();
-}, []);
 
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>

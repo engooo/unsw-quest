@@ -7,6 +7,7 @@ import { User } from "@/types/User";
 import { format } from 'date-fns';
 import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
+import { getUserFromAllTimePointsLeaderboard } from "./leaderboardService";
 
 /**
  * Retrieves the current user's ID from Firebase Authentication.
@@ -379,7 +380,7 @@ export const getCurrentUserQuestPoints = async (): Promise<number> => {
     return 0;
   }
 
-  return userDoc.data()?.points ?? 0;
+  return getUserFromAllTimePointsLeaderboard(user.uid);
 };
 
 /**
