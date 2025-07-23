@@ -16,32 +16,36 @@ import {
 import { getCurrentUserCollege } from "@/services/userService";
 import { User } from "@/types/User";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import UserLeaderBoard from "./UserLeaderboard";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import CollegeLeaderboardList from "./CollegeLeaderboardList";
+import ActivityFilterComponent, { ActivityFilter } from "@/app/components/ActivityFilter";
+import { PointActivity } from "@/constants/pointActivity";
+import { useFocusEffect } from "expo-router";
+import { Text } from "@/components/ui/text";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
   const [users, setUsers] = useState<User[]>([]);
   const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
-  
-  useEffect(() => {
-    const fetchUserCollege = async () => {
-      try {
-        const college = await getCurrentUserCollege();
-        if (college) {
-          setUserCollege(college);
-        }
-      } catch (error) {
-        console.error('Error fetching user college:', error);
-      }
-    };
-    
-    fetchUserCollege();
+  const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
+
+  const refreshUserCollege = useCallback(async () => {
+    try {
+      setUserCollege(await getCurrentUserCollege());
+    } catch (error) {
+      console.error("Error fetching user's college:", error);
+    }
   }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      refreshUserCollege();
+    }, [refreshUserCollege])
+  );
   
   useEffect(() => {
     let unsubscribe: (() => void) | null = null;
@@ -52,7 +56,12 @@ const LeaderboardScreen = () => {
         setUsers(sortedUsers);
       };
 
-      const subscriptionMap: { [key in TimeFilter]: (callback: (users: User[]) => void) => () => void } = {
+      const subscriptionMap: {
+        [key in TimeFilter]: (
+          callback: (users: User[]) => void,
+          activityFilter: ActivityFilter
+        ) => () => void;
+      } = {
         'All-Time': subscribeToAllTimeLeaderboard,
         'Daily': subscribeToDailyLeaderboard,
         'Weekly': subscribeToWeeklyLeaderboard,
@@ -61,7 +70,7 @@ const LeaderboardScreen = () => {
 
       const subscriptionFunction = subscriptionMap[timeFilter];
       if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate);
+        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
       }
     };
     
@@ -72,7 +81,7 @@ const LeaderboardScreen = () => {
         unsubscribe();
       }
     };
-  }, [timeFilter]);
+  }, [timeFilter, activityFilter]);
 
   useEffect(() => {
     let unsubscribe: (() => void) | null = null;
@@ -83,7 +92,12 @@ const LeaderboardScreen = () => {
         setColleges(sortedColleges);
       };
 
-      const subscriptionMap: { [key in TimeFilter]: (callback: (colleges: CollegeLeaderboard[]) => void) => () => void } = {
+      const subscriptionMap: {
+        [key in TimeFilter]: (
+          callback: (colleges: CollegeLeaderboard[]) => void,
+          activityFilter: ActivityFilter
+        ) => () => void;
+      } = {
         'All-Time': subscribeToAllTimeCollegeLeaderboard,
         'Daily': subscribeToDailyCollegeLeaderboard,
         'Weekly': subscribeToWeeklyCollegeLeaderboard,
@@ -92,7 +106,7 @@ const LeaderboardScreen = () => {
 
       const subscriptionFunction = subscriptionMap[timeFilter];
       if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate);
+        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
       }
     };
     
@@ -103,22 +117,40 @@ const LeaderboardScreen = () => {
         unsubscribe();
       }
     };
-  }, [timeFilter]);
+  }, [timeFilter, activityFilter]);
   
   const tabs = [
-    {
-      title: userCollege,
-      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} displayCollege={false}/>
-    },
-    {
-      title: "Overall",
-      content: <UserLeaderBoard users={users} displayCollege={true}/>
-    },
-    {
-      title: "Colleges",
-      content: <CollegeLeaderboardList colleges={colleges}/>
-    }
-  ];
+  {
+    title: userCollege,
+    content: users.filter((user: User) => user.college === userCollege).length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <UserLeaderBoard 
+        users={users.filter((user: User) => user.college === userCollege)} 
+        displayCollege={false} 
+      />
+    )
+  },
+  {
+    title: "Overall",
+    content: users.length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <UserLeaderBoard 
+        users={users} 
+        displayCollege={true} 
+      />
+    )
+  },
+  {
+    title: "Colleges",
+    content: colleges.length === 0 ? (
+      <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+    ) : (
+      <CollegeLeaderboardList colleges={colleges} />
+    )
+  }
+];
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
     <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
@@ -132,7 +164,14 @@ const LeaderboardScreen = () => {
     onFilterChange={(filter: TimeFilter) => setTimeFilter(filter)}
     showLabel={false}
     />
+
     
+    <ActivityFilterComponent
+      selectedFilter={activityFilter}
+      onFilterChange={(filter: ActivityFilter) => setActivityFilter(filter)}
+      showLabel={true}
+    />
+
     <Tabs tabs={tabs} defaultTab="Overall" />
     
     </VStack>
