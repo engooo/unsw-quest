@@ -3,7 +3,7 @@ import MapView, { LatLng, Polygon, Region } from 'react-native-maps';
 import { useEffect, useRef, useState } from 'react';
 import * as Location from 'expo-location';
 import React from 'react';
-import { View } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   addCurrentUserBadges,
@@ -29,6 +29,8 @@ import buildingData from '@/mapdata/locations.json';
 import { PointActivity } from '@/constants/pointActivity';
 import ProgressBar from './ProgessBar';
 import RewardModal from './RewardModal';
+import { Text } from '@/components/ui/text';
+import PermissionError from './PermissionError';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
@@ -42,6 +44,7 @@ const MapScreen = () => {
   const [visited, setVisited] = useState<string[]>([])
   const [overlappingBuildings, setOverlappingBuildings] = useState<LocationData[]>([])
   const [showRewardModal, setShowRewardModal] = useState(false);
+  const [locationPermissionGranted, setLocationPermissionGranted] = useState<boolean>(false);
   const [rewardData, setRewardData] = useState<{
     location: LocationData,
     points: number,
@@ -57,10 +60,10 @@ const MapScreen = () => {
         const visitedLocations = await getCurrentUserVisitedLocations();
         setVisited(visitedLocations);
       } catch (error) {
-        console.error('Error loading visited locations:', error);
+        console.warn('Error loading visited locations:', error);
       }
     };
-    
+
     loadVisitedLocations();
   }, []);
 
@@ -91,8 +94,10 @@ const MapScreen = () => {
         const { status } = await Location.requestForegroundPermissionsAsync();
         if (status !== 'granted') {
           console.warn('Permission to access location was denied');
-          return;
+          setLocationPermissionGranted(false);
+          return; // Stop here - don't start polling
         }
+        setLocationPermissionGranted(true);
 
         // Get initial location
         const location = await Location.getCurrentPositionAsync({});
@@ -123,7 +128,7 @@ const MapScreen = () => {
               return prevLocation;
             });
           } catch (error) {
-            console.error('Location polling error:', error);
+            console.warn('Location polling error:', error);
           }
         }, 2000);
 
@@ -253,6 +258,10 @@ const MapScreen = () => {
   return (
     <SafeAreaView className="flex-1">
       <MapScreenHeader setShowInfoModal={setShowInfoModal} />
+      {locationPermissionGranted === false && (
+        <PermissionError />
+      )}
+
       <View className="relative flex-1">
         <MapView
           ref={mapRef}
@@ -260,7 +269,7 @@ const MapScreen = () => {
           initialRegion={UNSW_REGION}
           rotateEnabled={false}
           onRegionChangeComplete={handleRegionChangeComplete}
-          showsUserLocation={true}
+          showsUserLocation={locationPermissionGranted === true}
         >
           {buildingData.map((location: LocationData, index: number) => (
             <Polygon
@@ -277,15 +286,20 @@ const MapScreen = () => {
             />
           ))}
         </MapView>
-        <ProgressBar visited={visited} buildingData={buildingData} />
-        {canUnlock ?
-          <UnlockButton
-            currentBuilding={currentBuilding}
-            handleUnlockBuilding={handleUnlockBuilding}
-          />
-          :
-          <ExplorePrompt isAllUnlocked={visited.length >= buildingData.length} />
-        }
+        
+        {locationPermissionGranted === true && (
+          <>
+            <ProgressBar visited={visited} buildingData={buildingData} />
+            {canUnlock ?
+              <UnlockButton
+                currentBuilding={currentBuilding}
+                handleUnlockBuilding={handleUnlockBuilding}
+              />
+              :
+              <ExplorePrompt isAllUnlocked={visited.length >= buildingData.length} />
+            }
+          </>
+        )}
       </View>
       <InfoModal
         showInfoModal={showInfoModal}
