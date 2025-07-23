@@ -5,10 +5,12 @@ import {
   ModalContent,
   ModalCloseButton,
   ModalHeader,
-  ModalBody,
   ModalFooter,
+  ModalBody,
 } from "@/components/ui/modal"
 import { Text } from '@/components/ui/text';
+import { Image } from "@/components/ui/image"
+import { Box } from "@/components/ui/box"
 
 interface BuildingInfoModalProps {
   isOpen: boolean;
@@ -16,6 +18,7 @@ interface BuildingInfoModalProps {
   name: string;
   description?: string;
   faculty?: string;
+  image: any;
 }
 
 const BuildingInfoModal: React.FC<BuildingInfoModalProps> = ({
@@ -24,19 +27,35 @@ const BuildingInfoModal: React.FC<BuildingInfoModalProps> = ({
   name,
   description = 'No description available.',
   faculty = 'N/A',
+  image,
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
+      <ModalBackdrop />
       <ModalContent>
-        <ModalHeader>{name}</ModalHeader>
-        <ModalCloseButton />
-        <ModalBody>
-          <Text>{description}</Text>
-          <Text mt="$2">
-            <Text bold>Faculty: </Text>
-            {faculty}
+        <ModalHeader>
+          <Text size="lg" bold>
+            {name}
           </Text>
+          <ModalCloseButton />
+        </ModalHeader>
+
+        <ModalBody>
+            <Box>
+                <Image
+                source={image}
+                alt={`${name} image`}
+                style={{
+                    width: 100,
+                    height: 150,
+                    borderRadius: 8,
+                    marginBottom: 12,
+                }}
+                />
+            </Box>
         </ModalBody>
+
+        <ModalFooter />
       </ModalContent>
     </Modal>
   );
