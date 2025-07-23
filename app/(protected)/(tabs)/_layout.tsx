@@ -69,6 +69,12 @@ export default function TabLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="games"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
