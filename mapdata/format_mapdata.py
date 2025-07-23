@@ -3,6 +3,7 @@
 import json
 from argparse import ArgumentParser
 import sys
+from collections import defaultdict
 
 def form_coord(lat, long):
   return {"latitude": lat, "longitude": long}
@@ -22,7 +23,7 @@ def get_type(tags):
     return "building"
 
 def run(data):
-  locations = []
+  locations_dict = {}
 
   for element in data.get("elements", []):
     tags = element.get("tags", {})
@@ -48,15 +49,19 @@ def run(data):
     avg_long = sum(longs) / len(longs)
 
     if "name" in tags and coordinates:
-      locations.append({
-        "coordinates": coordinates,
-        "holes": holes,
-        "name": tags["name"],
-        "type": get_type(tags),
-        "center": form_coord(avg_lat, avg_long)
-      })
-
-  json.dump(locations, sys.stdout, indent=2)
+      name = tags["name"]
+      if name in locations_dict:
+        locations_dict[name]["coordinates"].extend(coordinates)
+      else:
+        locations_dict[name] = {
+          "coordinates": coordinates,
+          "holes": holes,
+          "name": name,
+          "type": get_type(tags),
+          "center": form_coord(avg_lat, avg_long)
+        }
+  from pprint import pprint
+  json.dump(list(locations_dict.values()), sys.stdout, indent=2)
 
 parser = ArgumentParser()
 parser.add_argument('infile', nargs='?')

@@ -1,6 +1,9 @@
 import { LatLng, Region } from "react-native-maps";
-import LocationData from "./LocationData";
+import LocationData from "../../../constants/LocationData";
 import * as turf from '@turf/turf';
+import { Badge } from "@/types/Badge";
+
+export const EXPLORER_BADGE: Badge = "Christopher Colombo";
 
 export const UNSW_BOUNDS = {
   north: -33.9138,

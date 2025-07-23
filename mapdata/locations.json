@@ -3931,18 +3931,7 @@
       {
         "latitude": -33.9173845,
         "longitude": 151.2248214
-      }
-    ],
-    "holes": [],
-    "name": "J2",
-    "type": "building",
-    "center": {
-      "latitude": -33.9174553,
-      "longitude": 151.22491552000002
-    }
-  },
-  {
-    "coordinates": [
+      },
       {
         "latitude": -33.9175635,
         "longitude": 151.2250945
@@ -3968,8 +3957,8 @@
     "name": "J2",
     "type": "building",
     "center": {
-      "latitude": -33.91746706,
-      "longitude": 151.22516458
+      "latitude": -33.9174553,
+      "longitude": 151.22491552000002
     }
   },
   {
@@ -4831,6 +4820,114 @@
       {
         "latitude": -33.9160981,
         "longitude": 151.2292098
+      },
+      {
+        "latitude": -33.9164679,
+        "longitude": 151.2290035
+      },
+      {
+        "latitude": -33.9163479,
+        "longitude": 151.228119
+      },
+      {
+        "latitude": -33.9163039,
+        "longitude": 151.2281287
+      },
+      {
+        "latitude": -33.9162907,
+        "longitude": 151.2281303
+      },
+      {
+        "latitude": -33.916273,
+        "longitude": 151.2281345
+      },
+      {
+        "latitude": -33.9162613,
+        "longitude": 151.2281361
+      },
+      {
+        "latitude": -33.9160124,
+        "longitude": 151.2281861
+      },
+      {
+        "latitude": -33.9159872,
+        "longitude": 151.2281911
+      },
+      {
+        "latitude": -33.9159882,
+        "longitude": 151.2282286
+      },
+      {
+        "latitude": -33.9159839,
+        "longitude": 151.2282576
+      },
+      {
+        "latitude": -33.9159704,
+        "longitude": 151.2283109
+      },
+      {
+        "latitude": -33.9159708,
+        "longitude": 151.2283494
+      },
+      {
+        "latitude": -33.9159843,
+        "longitude": 151.2283841
+      },
+      {
+        "latitude": -33.9159924,
+        "longitude": 151.228402
+      },
+      {
+        "latitude": -33.9160009,
+        "longitude": 151.2284397
+      },
+      {
+        "latitude": -33.9160829,
+        "longitude": 151.2290103
+      },
+      {
+        "latitude": -33.9160953,
+        "longitude": 151.2290363
+      },
+      {
+        "latitude": -33.9161005,
+        "longitude": 151.2290411
+      },
+      {
+        "latitude": -33.9161092,
+        "longitude": 151.2290492
+      },
+      {
+        "latitude": -33.9161217,
+        "longitude": 151.2290583
+      },
+      {
+        "latitude": -33.9161337,
+        "longitude": 151.2290629
+      },
+      {
+        "latitude": -33.9161501,
+        "longitude": 151.2290661
+      },
+      {
+        "latitude": -33.9161678,
+        "longitude": 151.2290664
+      },
+      {
+        "latitude": -33.916388,
+        "longitude": 151.2290183
+      },
+      {
+        "latitude": -33.9164064,
+        "longitude": 151.2290156
+      },
+      {
+        "latitude": -33.9164203,
+        "longitude": 151.2290127
+      },
+      {
+        "latitude": -33.9164679,
+        "longitude": 151.2290035
       }
     ],
     "holes": [],
@@ -5624,125 +5721,6 @@
     "center": {
       "latitude": -33.916041140000004,
       "longitude": 151.22769098
-    }
-  },
-  {
-    "coordinates": [
-      {
-        "latitude": -33.9164679,
-        "longitude": 151.2290035
-      },
-      {
-        "latitude": -33.9163479,
-        "longitude": 151.228119
-      },
-      {
-        "latitude": -33.9163039,
-        "longitude": 151.2281287
-      },
-      {
-        "latitude": -33.9162907,
-        "longitude": 151.2281303
-      },
-      {
-        "latitude": -33.916273,
-        "longitude": 151.2281345
-      },
-      {
-        "latitude": -33.9162613,
-        "longitude": 151.2281361
-      },
-      {
-        "latitude": -33.9160124,
-        "longitude": 151.2281861
-      },
-      {
-        "latitude": -33.9159872,
-        "longitude": 151.2281911
-      },
-      {
-        "latitude": -33.9159882,
-        "longitude": 151.2282286
-      },
-      {
-        "latitude": -33.9159839,
-        "longitude": 151.2282576
-      },
-      {
-        "latitude": -33.9159704,
-        "longitude": 151.2283109
-      },
-      {
-        "latitude": -33.9159708,
-        "longitude": 151.2283494
-      },
-      {
-        "latitude": -33.9159843,
-        "longitude": 151.2283841
-      },
-      {
-        "latitude": -33.9159924,
-        "longitude": 151.228402
-      },
-      {
-        "latitude": -33.9160009,
-        "longitude": 151.2284397
-      },
-      {
-        "latitude": -33.9160829,
-        "longitude": 151.2290103
-      },
-      {
-        "latitude": -33.9160953,
-        "longitude": 151.2290363
-      },
-      {
-        "latitude": -33.9161005,
-        "longitude": 151.2290411
-      },
-      {
-        "latitude": -33.9161092,
-        "longitude": 151.2290492
-      },
-      {
-        "latitude": -33.9161217,
-        "longitude": 151.2290583
-      },
-      {
-        "latitude": -33.9161337,
-        "longitude": 151.2290629
-      },
-      {
-        "latitude": -33.9161501,
-        "longitude": 151.2290661
-      },
-      {
-        "latitude": -33.9161678,
-        "longitude": 151.2290664
-      },
-      {
-        "latitude": -33.916388,
-        "longitude": 151.2290183
-      },
-      {
-        "latitude": -33.9164064,
-        "longitude": 151.2290156
-      },
-      {
-        "latitude": -33.9164203,
-        "longitude": 151.2290127
-      },
-      {
-        "latitude": -33.9164679,
-        "longitude": 151.2290035
-      }
-    ],
-    "holes": [],
-    "name": "Alumni Park",
-    "type": "grass",
-    "center": {
-      "latitude": -33.91616588888889,
-      "longitude": 151.2286237888889
     }
   },
   {

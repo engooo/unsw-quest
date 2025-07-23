@@ -1,6 +1,6 @@
 import { Text } from "@/components/ui/text";
 import { TouchableOpacity, View } from "react-native";
-import LocationData from "./LocationData";
+import LocationData from "../../../constants/LocationData";
 
 interface UnlockButtonProps {
   currentBuilding: LocationData | null;

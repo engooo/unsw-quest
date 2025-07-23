@@ -6,14 +6,17 @@ import React from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
+  addCurrentUserBadges,
+  addCurrentUserPoints,
   getCurrentUserVisitedLocations,
   setCurrentUserVisitedLocations
 } from '@/services/userService';
-import LocationData from './LocationData';
+import LocationData from '../../../constants/LocationData';
 import {
   clampRegion,
   determineColour,
   determineStrokeColor,
+  EXPLORER_BADGE,
   is_visited,
   isPointInPolygon,
   UNSW_REGION
@@ -22,8 +25,10 @@ import InfoModal from './InfoModal';
 import MapScreenHeader from './MapScreenHeader';
 import UnlockButton from './UnlockButton';
 import ExplorePrompt from './ExplorePrompt';
-
 import buildingData from '@/mapdata/locations.json';
+import { PointActivity } from '@/constants/pointActivity';
+import ProgressBar from './ProgessBar';
+import RewardModal from './RewardModal';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
@@ -35,6 +40,14 @@ const MapScreen = () => {
   const isAnimatingRef = useRef(false);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [visited, setVisited] = useState<string[]>([])
+  const [showRewardModal, setShowRewardModal] = useState(false);
+  const [rewardData, setRewardData] = useState<{
+    location: LocationData,
+    points: number,
+    isAllUnlocked?: boolean,
+    basePoints?: number,
+    bonusPoints?: number
+  } | null>(null);
 
   // Load visited locations from Firestore
   useEffect(() => {
@@ -135,12 +148,42 @@ const MapScreen = () => {
   };
 
   // 50 points awarded for unlocking a new building
-  // 1000 point bonus for unlocking all buildings
-  const determineRewards = (location: LocationData) => {
-    alert(`You have unlocked ${location.name}! Here's 50 points!`);
+  // 500 point bonus for unlocking all buildings + Christopher Colombo badge
+  const applyRewards = async (location: LocationData) => {
+    const basePoints = 50;
+    const newVisitedCount = visited.length + 1; // +1 because we just unlocked a new building
+    const totalBuildings = buildingData.length;
 
-    if (visited.length === 3) {
-      alert('Congratulations! You have unlocked every location at UNSW!\nYou have earned the Explored Badge and 1000 points!');
+    let totalPoints = basePoints;
+    let isAllUnlocked = false;
+
+    // Check if this unlock completes all buildings
+    if (newVisitedCount >= totalBuildings) {
+      totalPoints += 500; // Bonus points for completing all buildings
+      isAllUnlocked = true;
+    }
+
+    setRewardData({
+      location,
+      points: totalPoints,
+      isAllUnlocked,
+      basePoints,
+      bonusPoints: isAllUnlocked ? 500 : 0
+    });
+    setShowRewardModal(true);
+
+    // Award points
+    await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap)
+      .catch(() => {
+        alert('Failed to award points. Please try again later.');
+      });
+
+    // Award badge if all buildings unlocked
+    if (isAllUnlocked) {
+      await addCurrentUserBadges([EXPLORER_BADGE])
+        .catch(() => {
+          alert('Failed to award badge. Please try again later.');
+        });
     }
   }
 
@@ -150,7 +193,7 @@ const MapScreen = () => {
       setCurrentUserVisitedLocations([...visited, currentBuilding.name])
         .then(() => {
           setVisited(prev => [...prev, currentBuilding.name]);
-          determineRewards(currentBuilding);
+          applyRewards(currentBuilding);
         }).catch(() => {
           alert('Failed to unlock building. Please try again later.');
           setCanUnlock(true);
@@ -216,19 +259,24 @@ const MapScreen = () => {
             />
           ))}
         </MapView>
-
+        <ProgressBar visited={visited} buildingData={buildingData} />
         {canUnlock ?
           <UnlockButton
             currentBuilding={currentBuilding}
             handleUnlockBuilding={handleUnlockBuilding}
           />
           :
-          <ExplorePrompt />
+          <ExplorePrompt isAllUnlocked={visited.length >= buildingData.length} />
         }
       </View>
       <InfoModal
         showInfoModal={showInfoModal}
         setShowInfoModal={setShowInfoModal}
+      />
+      <RewardModal
+        showRewardModal={showRewardModal}
+        setShowRewardModal={setShowRewardModal}
+        rewardData={rewardData}
       />
     </SafeAreaView >
   );
