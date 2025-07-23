@@ -40,6 +40,7 @@ const MapScreen = () => {
   const isAnimatingRef = useRef(false);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [visited, setVisited] = useState<string[]>([])
+  const [overlappingBuildings, setOverlappingBuildings] = useState<LocationData[]>([])
   const [showRewardModal, setShowRewardModal] = useState(false);
   const [rewardData, setRewardData] = useState<{
     location: LocationData,
@@ -59,7 +60,7 @@ const MapScreen = () => {
         console.error('Error loading visited locations:', error);
       }
     };
-
+    
     loadVisitedLocations();
   }, []);
 
@@ -69,6 +70,19 @@ const MapScreen = () => {
       setCanUnlock(!is_visited(currentBuilding.name, visited));
     }
   }, [visited, currentBuilding]);
+
+  // Select the best building from overlapping buildings when visited data changes
+  useEffect(() => {
+    if (overlappingBuildings.length > 0) {
+      // Sort unvisited first but only when we have visited data
+      const sortedBuildings = [...overlappingBuildings].sort((a, b) => {
+        const aVisited = is_visited(a.name, visited);
+        const bVisited = is_visited(b.name, visited);
+        return aVisited === bVisited ? 0 : aVisited ? 1 : -1;
+      });
+      setCurrentBuilding(sortedBuildings[0]);
+    }
+  }, [overlappingBuildings, visited]);
 
   // Location tracking with proper cleanup when screen loses focus
   useFocusEffect(
@@ -134,17 +148,21 @@ const MapScreen = () => {
 
   // Check if user is inside any building
   const checkUserInBuilding = (userPos: LatLng) => {
+    let insideBuildings = []
     for (const building of buildingData) {
-      const isInside = isPointInPolygon(userPos, building.coordinates);
-      if (isInside) {
-        setCurrentBuilding(building);
-        setCanUnlock(!is_visited(building.name, visited))
-        // Buildings may overlap, return on the first one
-        return
-      }
+      if (isPointInPolygon(userPos, building.coordinates)) insideBuildings.push(building)
     }
-    // User isnt in a building
-    setCurrentBuilding(null);
+
+    if (insideBuildings.length > 0) {
+      // Store overlapping buildings
+      // The useEffect will handle sorting and selection
+      setOverlappingBuildings(insideBuildings);
+    } else {
+      // User isn't in any building
+      setOverlappingBuildings([]);
+      setCurrentBuilding(null);
+      setCanUnlock(false);
+    }
   };
 
   // 50 points awarded for unlocking a new building
