@@ -1,69 +1,120 @@
-import { firestore } from "@/firebaseConfig";
+import { firestore, realTimeDB } from "@/firebaseConfig";
+import { User } from "@/types/User";
 import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
-import { doc, getDoc } from "firebase/firestore";
+import { get, onValue, ref } from "firebase/database";
+import { collection, onSnapshot } from "firebase/firestore";
 
 /**
- * Retrieves a specific user's daily points for the current day
- * @param {string} uid - The user's unique identifier
- * @returns {Promise<number>} - The user's daily points
+ * Retrieves the user's points from the all-time points leaderboard.
+ * @param {string} userId - The ID of the user.
+ * @returns {Promise<number>} The user's points from the all-time leaderboard.
  */
-export const getUserDailyPoints = async (uid: string): Promise<number> => {
-    try {
-        const day = getDay();
-        const userRef = doc(firestore, `leaderboards/${day}/users/${uid}`);
-        const docSnap = await getDoc(userRef);
-        
-        if (docSnap.exists()) {
-            return docSnap.data().points || 0;
-        }
-        
-        return 0;
-    } catch (error) {
-        console.error("Error fetching user daily points:", error);
-        throw error;
-    }
+export const getUserFromAllTimePointsLeaderboard = async (userId: string): Promise<number> => {
+  const snapshot = await get(ref(realTimeDB, `leaderboards/allTime/users/${userId}`));
+  if (!snapshot.exists()) {
+    console.warn(`User with ID ${userId} does not exist in all-time leaderboard.`);
+    return 0;
+  }
+  return snapshot.val().points ?? 0;
 };
 
 /**
- * Retrieves a specific user's weekly points for the current week
- * @param {string} uid - The user's unique identifier
- * @returns {Promise<number>} - The user's weekly points
+ * Sets up a real-time listener for a specific time period leaderboard
+ * @param {string} timePeriod - The time period (day, week, or term)
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
  */
-export const getUserWeeklyPoints = async (uid: string): Promise<number> => {
-    try {
-        const week = getWeek();
-        const userRef = doc(firestore, `leaderboards/${week}/users/${uid}`);
-        const docSnap = await getDoc(userRef);
+export const subscribeToLeaderboard = (timePeriod: string, callback: (users: User[]) => void): (() => void) => {
+    const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/users`);
+    const usersCollection = collection(firestore, "users");
+    
+    let leaderboardData: any = {};
+    let usersData: { [key: string]: User } = {};
+    let leaderboardUnsubscribe: (() => void) | null = null;
+    let usersUnsubscribe: (() => void) | null = null;
+    
+    const mergeAndCallback = () => {
         
-        if (docSnap.exists()) {
-            return docSnap.data().points || 0;
+        const mergedUsers: User[] = [];
+        
+        Object.keys(leaderboardData).forEach(uid => {
+            const userData = usersData[uid];
+            if (userData) {
+                mergedUsers.push({
+                    ...userData,
+                    points: leaderboardData[uid].points || 0
+                });
+            } else {
+                console.log(`No user data found for uid: ${uid}`);
+            }
+        });
+        
+        callback(mergedUsers);
+    };
+    
+    leaderboardUnsubscribe = onValue(leaderboardRef, (snapshot) => {
+        if (snapshot.exists()) {
+            leaderboardData = snapshot.val();
+        } else {
+            leaderboardData = {};
         }
-        
-        return 0;
-    } catch (error) {
-        console.error("Error fetching user weekly points:", error);
-        throw error;
-    }
+        mergeAndCallback();
+    });
+    
+    usersUnsubscribe = onSnapshot(usersCollection, (snapshot) => {
+        usersData = {};
+        snapshot.forEach((doc) => {
+            const userData = doc.data() as Omit<User, "id">;
+            usersData[doc.id] = { id: doc.id, ...userData };
+        });
+        mergeAndCallback();
+    });
+    
+    return () => {
+        if (leaderboardUnsubscribe) {
+            leaderboardUnsubscribe();
+        }
+        if (usersUnsubscribe) {
+            usersUnsubscribe();
+        }
+    };
 };
 
 /**
- * Retrieves a specific user's term points for the current term
- * @param {string} uid - The user's unique identifier
- * @returns {Promise<number>} - The user's term points
+ * Sets up a real-time listener for daily leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
  */
-export const getUserTermPoints = async (uid: string): Promise<number> => {
-    try {
-        const term = getTerm();
-        const userRef = doc(firestore, `leaderboards/${term}/users/${uid}`);
-        const docSnap = await getDoc(userRef);
-        
-        if (docSnap.exists()) {
-            return docSnap.data().points || 0;
-        }
-        
-        return 0;
-    } catch (error) {
-        console.error("Error fetching user term points:", error);
-        throw error;
-    }
+export const subscribeToDailyLeaderboard = (callback: (users: User[]) => void): (() => void) => {
+    const day = getDay();
+    return subscribeToLeaderboard(day, callback);
+};
+
+/**
+ * Sets up a real-time listener for weekly leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToWeeklyLeaderboard = (callback: (users: User[]) => void): (() => void) => {
+    const week = getWeek();
+    return subscribeToLeaderboard(week, callback);
+};
+
+/**
+ * Sets up a real-time listener for term leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToTermLeaderboard = (callback: (users: User[]) => void): (() => void) => {
+    const term = getTerm();
+    return subscribeToLeaderboard(term, callback);
+};
+
+/**
+ * Sets up a real-time listener for all-time leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToAllTimeLeaderboard = (callback: (users: User[]) => void): (() => void) => {
+    return subscribeToLeaderboard('allTime', callback);
 };
