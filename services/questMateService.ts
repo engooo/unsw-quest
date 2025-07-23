@@ -143,3 +143,41 @@ export const getRandomQuestion = async (
   return randomQuestion;
 };
 
+
+// ======================================
+// Photo Management
+// ======================================
+export const hasPhotoTakenToday = async (userId: string): Promise<boolean> => {
+  const userDocRef = doc(firestore, 'users', userId);
+  const userDoc = await getDoc(userDocRef);
+  if (!userDoc.exists()) {        
+    throw new Error('User does not exist');
+  }
+  const lastPhotoDate = userDoc.data()?.questmateInfo?.photos?.lastPhotoDate;
+  if (!lastPhotoDate) return false;   
+  const today = new Date().toISOString().split('T')[0];
+  const lastPhotoDateSplit = lastPhotoDate.split('T')[0];
+  return lastPhotoDateSplit === today;
+} 
+
+export const savePhotoTaken = async (userId: string, photoUri: string): Promise<void> => {
+  const userDocRef = doc(firestore, 'users', userId);
+  const userDoc = await getDoc(userDocRef);
+  if (!userDoc.exists()) {
+    throw new Error('User does not exist');
+  }
+  await updateDoc(userDocRef, {
+    'questmateInfo.photos.photoUri': photoUri,
+    'questmateInfo.photos.lastPhotoDate': new Date().toISOString()
+  });
+} 
+
+export const fetchPhotoTaken = async (userId: string): Promise<string | null> => {
+  const userDocRef = doc(firestore, 'users', userId);
+  const userDoc = await getDoc(userDocRef);
+  if (!userDoc.exists()) {
+    throw new Error('User does not exist');
+  }         
+  return userDoc.data()?.questmateInfo?.photos?.photoUri || null;
+} 
+
