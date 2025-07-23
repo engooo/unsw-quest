@@ -2,8 +2,22 @@ import { firestore, realTimeDB } from "@/firebaseConfig";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import { User } from "@/types/User";
 import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
-import { onValue, ref } from "firebase/database";
+import { get, onValue, ref } from "firebase/database";
 import { collection, onSnapshot } from "firebase/firestore";
+
+/**
+ * Retrieves the user's points from the all-time points leaderboard.
+ * @param {string} userId - The ID of the user.
+ * @returns {Promise<number>} The user's points from the all-time leaderboard.
+ */
+export const getUserFromAllTimePointsLeaderboard = async (userId: string): Promise<number> => {
+  const snapshot = await get(ref(realTimeDB, `leaderboards/allTime/users/${userId}`));
+  if (!snapshot.exists()) {
+    console.warn(`User with ID ${userId} does not exist in all-time leaderboard.`);
+    return 0;
+  }
+  return snapshot.val().points ?? 0;
+};
 
 /**
  * Sets up a real-time listener for a specific time period leaderboard
