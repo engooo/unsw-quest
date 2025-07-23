@@ -4,9 +4,13 @@ import { Heading } from "@/components/ui/heading";
 import { HStack } from "@/components/ui/hstack";
 import { VStack } from "@/components/ui/vstack";
 import {
+  subscribeToAllTimeCollegeLeaderboard,
   subscribeToAllTimeLeaderboard,
+  subscribeToDailyCollegeLeaderboard,
   subscribeToDailyLeaderboard,
+  subscribeToTermCollegeLeaderboard,
   subscribeToTermLeaderboard,
+  subscribeToWeeklyCollegeLeaderboard,
   subscribeToWeeklyLeaderboard
 } from "@/services/leaderboardService";
 import { getCurrentUserCollege } from "@/services/userService";
@@ -14,12 +18,14 @@ import { User } from "@/types/User";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import CollegeLeaderboard from "./HouseLeaderboard";
 import UserLeaderBoard from "./UserLeaderboard";
+import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
+import CollegeLeaderboardList from "./CollegeLeaderboardList";
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
   const [users, setUsers] = useState<User[]>([]);
+  const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   
   useEffect(() => {
@@ -67,22 +73,52 @@ const LeaderboardScreen = () => {
       }
     };
   }, [timeFilter]);
+
+  useEffect(() => {
+    let unsubscribe: (() => void) | null = null;
+    
+    const setupRealtimeListener = () => {
+      const handleUpdate = (updatedColleges: CollegeLeaderboard[]) => {
+        const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
+        setColleges(sortedColleges);
+      };
+
+      const subscriptionMap: { [key in TimeFilter]: (callback: (colleges: CollegeLeaderboard[]) => void) => () => void } = {
+        'All-Time': subscribeToAllTimeCollegeLeaderboard,
+        'Daily': subscribeToDailyCollegeLeaderboard,
+        'Weekly': subscribeToWeeklyCollegeLeaderboard,
+        'Term': subscribeToTermCollegeLeaderboard,
+      };
+
+      const subscriptionFunction = subscriptionMap[timeFilter];
+      if (subscriptionFunction) {
+        unsubscribe = subscriptionFunction(handleUpdate);
+      }
+    };
+    
+    setupRealtimeListener();
+    
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, [timeFilter]);
   
   const tabs = [
     {
       title: userCollege,
-      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} />
+      content: <UserLeaderBoard users={users.filter((user: User) => user.college === userCollege)} displayCollege={false}/>
     },
     {
       title: "Overall",
-      content: <UserLeaderBoard users={users} displayCollege={true} />
+      content: <UserLeaderBoard users={users} displayCollege={true}/>
     },
     {
       title: "Colleges",
-      content: <CollegeLeaderboard />
+      content: <CollegeLeaderboardList colleges={colleges}/>
     }
   ];
-  
   return (
     <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
     <SafeAreaView edges={["top"]} style={{ flex: 1 }}>

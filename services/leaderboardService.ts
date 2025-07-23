@@ -1,4 +1,5 @@
 import { firestore, realTimeDB } from "@/firebaseConfig";
+import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
 import { User } from "@/types/User";
 import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
 import { get, onValue, ref } from "firebase/database";
@@ -81,6 +82,37 @@ export const subscribeToLeaderboard = (timePeriod: string, callback: (users: Use
 };
 
 /**
+ * Sets up a real-time listener for a specific time period college leaderboard
+ * @param {string} timePeriod - The time period (day, week, or term)
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToCollegeLeaderboard = (
+  timePeriod: string,
+  callback: (colleges: CollegeLeaderboard[]) => void
+): (() => void) => {
+  const collegesRef = ref(realTimeDB, `leaderboards/${timePeriod}/colleges`);
+
+  const unsubscribe = onValue(collegesRef, (snapshot) => {
+    const colleges: CollegeLeaderboard[] = [];
+
+    if (snapshot.exists()) {
+      const data = snapshot.val();
+      for (const name in data) {
+        colleges.push({
+          name,
+          points: data[name].points || 0,
+        });
+      }
+    }
+
+    callback(colleges);
+  });
+
+  return () => unsubscribe();
+};
+
+/**
  * Sets up a real-time listener for daily leaderboard
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
@@ -88,6 +120,16 @@ export const subscribeToLeaderboard = (timePeriod: string, callback: (users: Use
 export const subscribeToDailyLeaderboard = (callback: (users: User[]) => void): (() => void) => {
     const day = getDay();
     return subscribeToLeaderboard(day, callback);
+};
+
+/**
+ * Sets up a real-time listener for daily college leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToDailyCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void): (() => void) => {
+    const day = getDay();
+    return subscribeToCollegeLeaderboard(day, callback);
 };
 
 /**
@@ -101,6 +143,16 @@ export const subscribeToWeeklyLeaderboard = (callback: (users: User[]) => void):
 };
 
 /**
+ * Sets up a real-time listener for weekly college leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToWeeklyCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void): (() => void) => {
+    const week = getWeek();
+    return subscribeToCollegeLeaderboard(week, callback);
+};
+
+/**
  * Sets up a real-time listener for term leaderboard
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
@@ -111,10 +163,29 @@ export const subscribeToTermLeaderboard = (callback: (users: User[]) => void): (
 };
 
 /**
+ * Sets up a real-time listener for term leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToTermCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void): (() => void) => {
+    const term = getTerm();
+    return subscribeToCollegeLeaderboard(term, callback);
+};
+
+/**
  * Sets up a real-time listener for all-time leaderboard
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
 export const subscribeToAllTimeLeaderboard = (callback: (users: User[]) => void): (() => void) => {
     return subscribeToLeaderboard('allTime', callback);
+};
+
+/**
+ * Sets up a real-time listener for all-time college leaderboard
+ * @param {Function} callback - Callback function to handle updates
+ * @returns {Function} - Unsubscribe function
+ */
+export const subscribeToAllTimeCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void): (() => void) => {
+    return subscribeToCollegeLeaderboard('allTime', callback);
 };
