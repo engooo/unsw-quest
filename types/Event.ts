@@ -1,24 +1,28 @@
 // Event template for UNSW Quest
 import { exampleUserId, UserId } from "./UserId";
-import { exampleReward, Reward } from "./Reward";
 import { exampleTag, Tag } from "./Tag";
+import { College, exampleCollege } from "./College";
 
 export interface Event {
+  id?: string;
   title: string;
   description: string;
   location: string;
   date: Date;
   members: UserId[];
   tags: Tag[];
-  rewards: Reward[];
+  reward: number;
+  college: College;
 }
 
 export const exampleEvent: Event = {
+  id: "example-event-id",
   title: "Example Event",
   description: "Description of example event",
   location: "Location of event",
   date: new Date(),
   members: [exampleUserId],
   tags: [exampleTag],
-  rewards: [exampleReward],
+  reward: 350,
+  college: exampleCollege,
 }

@@ -26,11 +26,13 @@ import MapScreenHeader from './MapScreenHeader';
 import UnlockButton from './UnlockButton';
 import ExplorePrompt from './ExplorePrompt';
 import buildingData from '@/mapdata/locations.json';
+import buildingInfo from '@/mapdata/buildingInfo.json';
 import { PointActivity } from '@/constants/pointActivity';
 import ProgressBar from './ProgessBar';
 import RewardModal from './RewardModal';
-import { Text } from '@/components/ui/text';
 import PermissionError from './PermissionError';
+import BuildingInfoModal from '../../components/BuildingInfoModal';
+import { getBuildingImage } from './buildingImageMap';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
@@ -51,6 +53,13 @@ const MapScreen = () => {
     isAllUnlocked?: boolean,
     basePoints?: number,
     bonusPoints?: number
+  } | null>(null);
+  const [showBuildingInfoModal, setShowBuildingInfoModal] = useState(false);
+  const [selectedBuildingInfo, setSelectedBuildingInfo] = useState<{
+    name: string;
+    faculty?: string | null;
+    description?: string;
+    image: string;
   } | null>(null);
 
   // Load visited locations from Firestore
@@ -281,7 +290,13 @@ const MapScreen = () => {
               strokeWidth={2}
               tappable={true}
               onPress={() => {
-                console.log(location.name);
+                console.log(location.name)
+                const info = buildingInfo.find(b => b.name === location.name);
+                if (info) {
+                  const imageSource = getBuildingImage(info.image);
+                  setSelectedBuildingInfo({ ...info, image: imageSource });
+                  setShowBuildingInfoModal(true);
+                }
               }}
             />
           ))}
@@ -305,12 +320,20 @@ const MapScreen = () => {
         showInfoModal={showInfoModal}
         setShowInfoModal={setShowInfoModal}
       />
+      <BuildingInfoModal
+        isOpen={showBuildingInfoModal}
+        onClose={() => setShowBuildingInfoModal(false)}
+        name={selectedBuildingInfo?.name ?? ''}
+        faculty={selectedBuildingInfo?.faculty ?? ''}
+        description={selectedBuildingInfo?.description ?? ''}
+        image={selectedBuildingInfo?.image ?? ''}
+      />
       <RewardModal
         showRewardModal={showRewardModal}
         setShowRewardModal={setShowRewardModal}
         rewardData={rewardData}
       />
-    </SafeAreaView >
+    </SafeAreaView>
   );
 };
 
