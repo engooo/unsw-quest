@@ -32,7 +32,7 @@ export default function LoginForm({
   return (
     <VStack space="md" className="-m-2.5">
       <Text size="sm" className="text-gray-700 font-medium text-left">
-        Enter your zID and zPassword
+        Enter your username and password.
       </Text>
 
       {/* Email Input */}

@@ -2,7 +2,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 
-export const QuestMateHeader = () => {
+const QuestMateHeader = () => {
   const handleClose = () => {
     router.back();
   };
@@ -26,3 +26,5 @@ return (
   </>
   
 )};
+
+export default QuestMateHeader;
