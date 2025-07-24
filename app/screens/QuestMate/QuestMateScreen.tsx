@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform, Alert, Text } from "react-native";
+import { View, ScrollView, KeyboardAvoidingView, Platform, Text } from "react-native";
 import QuestMateHeader from "./components/QuestMateHeader";
 import QuestMateProfileCard from "./components/QuestMateProfileCard";
 import QuestMatePhotoChallenge from "./components/QuestMatePhotoChallenge";
