@@ -5,16 +5,25 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { HStack } from "@/components/ui/hstack";
+import { Button, ButtonText } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { PlusIcon } from "lucide-react-native";
 import { Event } from "@/types/Event";
 import { getUpcomingEvents } from "@/services/eventService";
+import { getCurrentUserCollege } from "@/services/userService";
 import EventCard from "@/app/components/EventCard";
 import EventDetailsModal from "@/app/components/EventDetailsModal";
+import CreateEventModal from "@/app/components/CreateEventModal";
 
 const EventsTab = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const [userCollege, setUserCollege] = useState<string>("");
 
   const handleEventPress = (event: Event) => {
     setSelectedEvent(event);
@@ -26,19 +35,43 @@ const EventsTab = () => {
     setSelectedEvent(null);
   };
 
+  const handleCreateEvent = () => {
+    setIsCreateModalOpen(true);
+  };
+
+  const handleCloseCreateModal = () => {
+    setIsCreateModalOpen(false);
+  };
+
+  const handleEventCreated = async () => {
+    console.log("Event created, refreshing events list...");
+    const upcomingEvents = await getUpcomingEvents();
+    console.log("New events list:", upcomingEvents.length);
+    setEvents(upcomingEvents);
+    setShowSuccessToast(true);
+  };
+
+  const handleHideToast = () => {
+    setShowSuccessToast(false);
+  };
+
   useEffect(() => {
-    const loadEvents = () => {
+    const loadData = async () => {
       try {
-        const upcomingEvents = getUpcomingEvents();
+        const [upcomingEvents, college] = await Promise.all([
+          getUpcomingEvents(),
+          getCurrentUserCollege()
+        ]);
         setEvents(upcomingEvents);
+        setUserCollege(college);
       } catch (error) {
-        console.error("Error loading events:", error);
+        console.error("Error loading data:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    loadEvents();
+    loadData();
   }, []);
 
   if (loading) {
@@ -59,36 +92,55 @@ const EventsTab = () => {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <VStack className="flex-1">
             <Box className="bg-white px-4 py-6 border-b border-gray-200">
-              <Text className="text-2xl font-bold text-gray-900">Events</Text>
+              <HStack className="justify-between items-center">
+                <Text className="text-2xl font-bold text-gray-900">Events</Text>
+                <Button 
+                  onPress={handleCreateEvent}
+                  className="bg-black"
+                  size="sm"
+                >
+                  <HStack className="items-center gap-2">
+                    <Icon as={PlusIcon} className="w-4 h-4 text-white" />
+                    <ButtonText className="text-white">Create Event</ButtonText>
+                  </HStack>
+                </Button>
+              </HStack>
             </Box>
 
             <Box className="px-4 py-4">
               {events.length > 0 ? (
                 <VStack className="gap-0">
-                  {events.map((event, index) => (
-                  <EventCard 
-                    key={index} 
-                    event={event} 
-                    onPress={() => handleEventPress(event)}
-                  />
-                ))}
-              </VStack>
-            ) : (
-              <Box className="flex-1 justify-center items-center py-20">
-                <Text className="text-lg text-gray-500 text-center">
-                  No upcoming events
-                </Text>
-              </Box>
-            )}
-          </Box>
-      </VStack>
-        </ScrollView>
+                  {events.map((event) => (
+                    <EventCard 
+                      key={event.id || event.title} 
+                      event={event} 
+                      onPress={() => handleEventPress(event)}
+                    />
+                  ))}
+                </VStack>
+              ) : (
+                <Box className="flex-1 justify-center items-center py-20">
+                  <Text className="text-lg text-gray-500 text-center">
+                    No upcoming events
+                  </Text>
+                </Box>
+              )}
+            </Box>
 
-      <EventDetailsModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        event={selectedEvent}
-      />
+            <EventDetailsModal
+              isOpen={isModalOpen}
+              onClose={handleCloseModal}
+              event={selectedEvent}
+            />
+
+            <CreateEventModal
+              isOpen={isCreateModalOpen}
+              onClose={handleCloseCreateModal}
+              onEventCreated={handleEventCreated}
+              userCollege={userCollege}
+            />
+          </VStack>
+        </ScrollView>
       </SafeAreaView>
     </LinearGradient>
   );
