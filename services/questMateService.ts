@@ -5,9 +5,11 @@ import {
   getDocs,
   collection, 
   updateDoc, 
-  arrayUnion
+  arrayUnion,
+  runTransaction
 } from 'firebase/firestore';
 
+import { format } from "date-fns"
 // ======================================
 // Fun Fact Challenge Answer Management
 // ======================================
@@ -181,3 +183,88 @@ export const fetchPhotoTaken = async (userId: string): Promise<string | null> =>
   return userDoc.data()?.questmateInfo?.photos?.photoUri || null;
 } 
 
+// ======================================
+// Match Making Service
+// ======================================
+
+export const getCurrentWeekId = () => {
+  return format(new Date(), "yyyy-'W'II");
+}
+
+export const tryMatchQuestMate = async (userId: string) => {
+  const weekId = format(new Date(), "yyyy-'W'II");
+  const weekRef = doc(firestore, "questMateWeek", weekId);
+  const userMatchRef = doc(firestore, "questMateWeek", weekId, "matches", userId);
+
+  const matchSnapshot = await getDoc(userMatchRef);
+  if (matchSnapshot.exists()) return; // already matched this week
+
+  await runTransaction(firestore, async (transaction) => {
+    const weekSnap = await transaction.get(weekRef);
+    let queue = [];
+
+    if (weekSnap.exists()) {
+      queue = weekSnap.data().waitingQueue || [];
+    }
+
+    if (queue.length > 0) {
+      const partnerId = queue[0];
+      const partnerRef = doc(firestore, "questMateWeek", weekId, "matches", partnerId);
+
+      transaction.set(userMatchRef, { partnerId });
+      transaction.set(partnerRef, { partnerId: userId });
+
+      // Remove the matched partner from the queue
+      transaction.update(weekRef, {
+        waitingQueue: queue.slice(1),
+      });
+    } else {
+      // No one waiting, add self to queue
+      transaction.set(weekRef, {
+        waitingQueue: arrayUnion(userId),
+      }, { merge: true });
+    }
+  });
+}
+
+export const getQuestMate = async (userId: string) => {
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, "questMateWeek", weekId, "matches", userId);
+  const matchSnap = await getDoc(matchRef);
+  return matchSnap.exists() ? matchSnap.data().partnerId : null;
+}
+
+export const optInForWeek = async (userId: string) => {
+  const weekId = getCurrentWeekId();
+
+  const userRef = doc(firestore, "users", userId);
+
+  await updateDoc(userRef, {
+    "questMateStatus.optedInWeeks": arrayUnion(weekId),
+  });
+}
+
+export const hasOptedInForWeek = async (userId: string): Promise<boolean> => {
+  const weekId = getCurrentWeekId();
+  const userSnap = await getDoc(doc(firestore, "users", userId));
+  const data = userSnap.data();
+  return data?.questMateStatus?.optedInWeeks?.includes(weekId) ?? false;
+}
+
+export const markChallengeComplete = async (userId: string): Promise<void> => {
+  const weekId = getCurrentWeekId();
+  const userRef = doc(firestore, "users", userId);
+
+  await updateDoc(userRef, {
+    "questMateStatus.completedWeeks": arrayUnion(weekId),
+  });
+};
+
+export const hasCompletedChallenge = async (userId: string): Promise<boolean> => {
+  const weekId = getCurrentWeekId();
+  const userSnap = await getDoc(doc(firestore, "users", userId));
+
+  const data = userSnap.data();
+  console.log(weekId)
+  return data?.questMateStatus?.completedWeeks?.includes(weekId) ?? false;
+};
