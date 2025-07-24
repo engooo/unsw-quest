@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform, Text } from "react-native";
+import { View, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
 import QuestMateHeader from "./components/QuestMateHeader";
 import QuestMateProfileCard from "./components/QuestMateProfileCard";
 import QuestMatePhotoChallenge from "./components/QuestMatePhotoChallenge";
@@ -7,15 +7,18 @@ import QuestMateFactChallenge from "./components/QuestMateFactChallenge";
 import QuestMateSubmit from "./components/QuestMateSubmit";
 import QuestMateOptIn from './components/QuestMateOptIn';
 import QuestMateComplete from './components/QuestMateComplete';
+import QuestMateLoading from './components/QuestMateLoading';
 import { hasCompletedChallenge, 
   hasOptedInForWeek, 
   optInForWeek, 
   tryMatchQuestMate, 
   markChallengeComplete, 
-  addQuestMatePoints
+  addQuestMatePoints,
+  getQuestMate
 } from '@/services/questMateService'; 
 import { getUserId } from '@/services/userService';
 import { useRouter } from 'expo-router';
+
 
 const QuestMateScreen = () => {
   const [isPhotoTaken, setIsPhotoTaken] = useState(false);
@@ -56,7 +59,7 @@ const QuestMateScreen = () => {
     setShowOptIn(false);
     router.back();
   }
-
+  
   useEffect(() => {
     const fetchOptInAndCompleteStatus = async () => {
       const id = await getUserId();
@@ -67,8 +70,11 @@ const QuestMateScreen = () => {
       }
       const completedStatus = await hasCompletedChallenge(id)
       setChallengeCompleted(completedStatus)
-
+      const questMate = await getQuestMate(id);
       setIsLoading(false);
+      if (!questMate) {
+        setIsLoading(true)
+      }
     }
     
     fetchOptInAndCompleteStatus();
@@ -76,9 +82,7 @@ const QuestMateScreen = () => {
 
   if (isLoading) {
     return (
-      <View className="flex-1 justify-center items-center bg-purple-700">
-        <Text className="text-white text-lg font-bold">Loading QuestMate...</Text>
-      </View>
+      <QuestMateLoading/>
     )
   }
   

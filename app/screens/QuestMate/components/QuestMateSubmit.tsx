@@ -18,6 +18,8 @@ const QuestMateSubmit = ({
 }: QuestMateSubmitProps) => {
   const [isAnswer, setIsAnswer] = useState<boolean>(false);
   const [isPhotoTaken, setIsPhotoTaken] = useState<boolean>(false);
+
+  
   useEffect(() => {
     const fetchData = async () => {
       const userId = await getUserId();
