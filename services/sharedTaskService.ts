@@ -1,6 +1,6 @@
 import { auth, firestore } from "@/firebaseConfig";
 import { Task } from "@/types/Task";
-import { addDoc, collection, doc, getDoc, updateDoc } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, updateDoc, Timestamp } from "firebase/firestore";
 
 /**
  * Adds a new shared task to the `sharedTasks` collection in Firestore.
@@ -82,6 +82,6 @@ export const completeSharedTask = async (taskId: string): Promise<void> => {
 
   await updateDoc(taskRef, {
     complete: true,
+    completedDate: Timestamp.fromDate(new Date())
   });
 }
-

@@ -5,7 +5,7 @@ import { VStack } from "@/components/ui/vstack";
 import {
   getCurrentUserAllTasks,
   getCurrentUserQuestPoints,
-  getCurrentUserSubscribedEvents
+  //getCurrentUserSubscribedEvents
 } from "@/services/userService";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -17,7 +17,7 @@ import EventTile from "./EventTile";
 import QuickAccessCard, { QuickAccessItem } from "./QuickAccess";
 import StatCard from "./StatCard";
 import { Task } from "@/types/Task";
-import PendingTaskCard from "../Tasks/PendingTaskCard/PendingTasksProps";
+import PendingTaskCard from "./PendingTaskCard";
 
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();

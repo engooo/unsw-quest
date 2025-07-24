@@ -19,6 +19,9 @@ export interface User {
   join_date: Timestamp;
   avatarUrl?:  string
   events?: string[];
+  visited?: string[];
+  currentStreak?: number;
+  streakGoal?: number;
 }
 
 // export const exampleUser: User = {

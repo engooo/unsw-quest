@@ -7,6 +7,7 @@ import { User } from "@/types/User";
 import { format } from 'date-fns';
 import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
+import { getUserFromAllTimePointsLeaderboard } from "./leaderboardService";
 
 /**
  * Retrieves the current user's ID from Firebase Authentication.
@@ -148,7 +149,7 @@ export const getCurrentUserBadges = async (): Promise<Badge[]> => {
  * @returns {Promise<string>} A promise that resolves to an array of event IDs the user is subscribed to.
  * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
  */
-export const getCurrentUserPoints= async (): Promise<string> => {
+export const getCurrentUserPoints = async (): Promise<string> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("Could not retrieve current user. User is not authenticated.");
@@ -214,7 +215,10 @@ export const completeUserIndividualTask = async (taskId: string): Promise<void> 
   const individualTaskDoc = await getDoc(individualTaskRef);
 
   if (individualTaskDoc.exists()) {
-    await updateDoc(individualTaskRef, { complete: true });
+    await updateDoc(individualTaskRef, {
+      complete: true,
+      completedDate: Timestamp.fromDate(new Date())
+    });
     return;
   }
 
@@ -306,7 +310,7 @@ export const subscribUserToQuestChallenge = async (questId: string): Promise<voi
 
   await setDoc(
     doc(firestore, "users", user.uid, "questChallenges", questId),
-    {completed: false }
+    { completed: false }
   );
 }
 
@@ -379,7 +383,7 @@ export const getCurrentUserQuestPoints = async (): Promise<number> => {
     return 0;
   }
 
-  return userDoc.data()?.points ?? 0;
+  return getUserFromAllTimePointsLeaderboard(user.uid);
 };
 
 /**
@@ -496,19 +500,19 @@ export const searchUsersByName = async (searchQuery: string): Promise<string[]> 
   try {
     const usersCollection = collection(firestore, "users");
     const querySnapshot = await getDocs(usersCollection);
-    
+
     const matchingUserIds: string[] = [];
-    
+
     // Get all users and filter client-side
     for (const doc of querySnapshot.docs) {
       const userData = doc.data();
       const userName = userData.name?.toLowerCase() || '';
-      
+
       if (userName.includes(searchQuery.toLowerCase())) {
         matchingUserIds.push(doc.id);
       }
     }
-    
+
     return matchingUserIds;
   } catch (error) {
     console.error("Error searching users by name:", error);
@@ -517,29 +521,29 @@ export const searchUsersByName = async (searchQuery: string): Promise<string[]> 
 };
 
 /**
- * Adds points to the current user's account.
+ * Creates a points event for the current user.
  * 
- * @param {number} points - The number of points to add.
+ * @param {number} points - The number of points for the event.
+ * @param {number} activity - THe activity that the points were gained from
  * @returns {Promise<void>}
- * @throws {Error} If the user is not authenticated or if there is an error updating the user document.
+ * @throws {Error} If the user is not authenticated.
  */
-export const addCurrentUserPoints = async (points: number) => {
+export const addCurrentUserPoints = async (points: number, activity: string): Promise<void> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("No user is logged in!");
   }
 
-  const userDocRef = doc(firestore, "users", user.uid);
-  const userDoc = await getDoc(userDocRef);
+  const college = await getCurrentUserCollege();
 
-  if (!userDoc.exists()) {
-    console.warn(`User document for user ${user.uid} not found.`);
-    return;
-  }
-
-  const currentPoints = userDoc.data()?.points ?? 0;
-  await updateDoc(userDocRef, { points: currentPoints + points });
-}
+  const pointsEventsCollectionRef = collection(firestore, "pointsEvents");
+  await addDoc(pointsEventsCollectionRef, {
+    uid: user.uid,
+    points: points,
+    college: college,
+    activity: activity,
+  });
+};
 
 /**
  * Adds badges to the current user's account.
@@ -592,3 +596,58 @@ export const addTaskForCurrentUser = async (
   await addDoc(tasksCollectionRef, formattedTask);
 };
 
+/**
+ * Retrieves the current user's visited locations from Firestore.
+ * 
+ * @returns {Promise<string[]>} A promise that resolves to an array of location names the user has visited.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the user document.
+ */
+export const getCurrentUserVisitedLocations = async (): Promise<string[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return [];
+  }
+
+  return userDoc.data()?.visited ?? [];
+};
+
+/**
+ * Sets the current user's visited locations in Firestore.
+ * 
+ * @param {string[]} visitedLocations - An array of location names the user has visited.
+ * @returns {Promise<void>} A promise that resolves when the visited locations are set.
+ * @throws {Error} If the user is not authenticated or if there is an error setting the user document.
+ */
+export const setCurrentUserVisitedLocations = async (visitedLocations: string[]): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+  await setDoc(
+    doc(firestore, "users", user.uid),
+    { visited: visitedLocations },
+    { merge: true }
+  );
+};
+
+/**
+ * Gets the current user's current streak count.
+ * @returns { Promise<number> } The current streak count
+ */
+export const getCurrentUserStreak = async (): Promise<number> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return 0;
+  }
+
+  return userDoc.data()?.currentStreak ?? 0;
+};

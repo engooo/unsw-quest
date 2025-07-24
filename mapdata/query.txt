@@ -1,0 +1,22 @@
+// Run this query at https://overpass-turbo.eu/
+
+[out:json][timeout:25];
+
+area["name"="University of New South Wales"]["amenity"="university"]->.a;
+
+(
+  way["building"][name](area.a);
+  relation["building"][name](area.a);
+  
+  way["landuse"="grass"][name](area.a);
+  way["leisure"="park"][name](area.a);
+  way["leisure"="grass"][name](area.a);
+  way["landuse"="recreation_ground"][name](area.a);
+
+  
+  relation["landuse"="grass"][name](area.a);
+  relation["leisure"="park"][name](area.a);
+  relation["leisure"="grass"][name](area.a);
+);
+
+out geom;
