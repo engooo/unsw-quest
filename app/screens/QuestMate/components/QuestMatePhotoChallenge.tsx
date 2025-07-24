@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, Image, Alert } from "react-native";
+import { View, Text, TouchableOpacity, Image, Alert, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from '@/components/ui/button';
 import * as ImagePicker from 'expo-image-picker';
 import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from "@/services/questMateService";
 import { getUserId } from "@/services/userService";
+import * as Device from 'expo-device';
 
 type QuestMatePhotoChallengeProps = {
   onPhotoSubmission: (uri: string) => void;
@@ -15,7 +16,8 @@ const QuestMatePhotoChallenge = ({
 }: QuestMatePhotoChallengeProps) => {
   const [photoTaken, setPhotoTaken] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
-  
+  const isRealDevice = Device.isDevice && Platform.OS !== 'web';
+
   useEffect(() => {
     const fetchData = async () => {
       const userId = await getUserId();
@@ -23,7 +25,7 @@ const QuestMatePhotoChallenge = ({
         console.error("User ID not found");
         return;
       }
-
+      
       // Check if the user has taken photo today
       try {
         const hasTakenPhoto = await hasPhotoTakenToday(userId);
@@ -35,13 +37,11 @@ const QuestMatePhotoChallenge = ({
       } catch (error) {
         console.error("Error checking if answered today:", error);
       }
-
+      
     };
     fetchData();
   }, []);
-
   
-
   const takePhoto = async () => {
     console.log("Taking photo...");
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
@@ -50,18 +50,20 @@ const QuestMatePhotoChallenge = ({
       return;
     }
     
-    // Uncomment the following lines to use camera instead of image library
-    // const result = await ImagePicker.launchCameraAsync({
-    //   allowsEditing: true,
-    //   aspect: [4, 3],
-    //   quality: 1,
-    // });
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 1,
-    });
+    let result;
+    if (isRealDevice) {
+      result = await ImagePicker.launchCameraAsync({
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+    } else {
+      result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+    }
 
     if (!result.canceled) {
       setPhoto(result.assets[0].uri);

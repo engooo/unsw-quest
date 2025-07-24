@@ -13,12 +13,11 @@ import { hasCompletedChallenge,
   optInForWeek, 
   tryMatchQuestMate, 
   markChallengeComplete, 
-  addQuestMatePoints,
   getQuestMate
 } from '@/services/questMateService'; 
-import { getUserId } from '@/services/userService';
+import { getUserId, addCurrentUserPoints } from '@/services/userService';
 import { useRouter } from 'expo-router';
-
+import { PointActivity } from '@/constants/pointActivity';
 
 const QuestMateScreen = () => {
   const [isPhotoTaken, setIsPhotoTaken] = useState(false);
@@ -43,16 +42,25 @@ const QuestMateScreen = () => {
   
   const handleChallengeSubmit = async () => {
     await markChallengeComplete(userId);
-    await addQuestMatePoints(100)
+    await addCurrentUserPoints(100, PointActivity.QuestMate)
     setChallengeCompleted(true); 
   };
 
   const handleOptInComplete = async () => {
-    const userId = await getUserId();
-    await optInForWeek(userId);
-    await tryMatchQuestMate(userId);
+    const id = await getUserId();
+    await optInForWeek(id);
+    await tryMatchQuestMate(id);
+
+    const questMate = await getQuestMate(id);
+    if (!questMate) {
+      setIsLoading(true); // show loading while waiting for match
+    } else {
+      setIsLoading(false); // immediately found a match
+    }
+
     setShowOptIn(false);
-  }
+  };
+
 
   const handleDecline = () => {
     setHasDeclined(true);
@@ -61,24 +69,31 @@ const QuestMateScreen = () => {
   }
   
   useEffect(() => {
-    const fetchOptInAndCompleteStatus = async () => {
-      const id = await getUserId();
-      setUserId(id)
-      const optInStatus = await hasOptedInForWeek(id)
-      if (optInStatus) {
-        setShowOptIn(false);
-      }
-      const completedStatus = await hasCompletedChallenge(id)
-      setChallengeCompleted(completedStatus)
+  const fetchOptInAndCompleteStatus = async () => {
+    const id = await getUserId();
+    setUserId(id);
+
+    const optInStatus = await hasOptedInForWeek(id);
+    const completedStatus = await hasCompletedChallenge(id);
+
+    setChallengeCompleted(completedStatus);
+    setShowOptIn(!optInStatus);
+
+    if (optInStatus) {
       const questMate = await getQuestMate(id);
-      setIsLoading(false);
       if (!questMate) {
-        setIsLoading(true)
+        setIsLoading(true); // still waiting for a match
+      } else {
+        setIsLoading(false); // match found
       }
+    } else {
+      setIsLoading(false); // no loading needed if showing opt-in screen
     }
-    
-    fetchOptInAndCompleteStatus();
-  }, [])
+  };
+
+  fetchOptInAndCompleteStatus();
+}, []);
+
 
   if (isLoading) {
     return (
