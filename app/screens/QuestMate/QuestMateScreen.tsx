@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform, Alert } from "react-native";
+import { View, ScrollView, KeyboardAvoidingView, Platform, Alert, Text } from "react-native";
 import QuestMateHeader from "./components/QuestMateHeader";
 import QuestMateProfileCard from "./components/QuestMateProfileCard";
 import QuestMatePhotoChallenge from "./components/QuestMatePhotoChallenge";
@@ -24,6 +24,7 @@ const QuestMateScreen = () => {
   const [hasDeclined, setHasDeclined] = useState(false);
   const [userId, setUserId] = useState('')
   const [challengeCompleted, setChallengeCompleted] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const router = useRouter()
 
   const handlePhotoSubmission = (uri: string | null) => {
@@ -66,10 +67,20 @@ const QuestMateScreen = () => {
       }
       const completedStatus = await hasCompletedChallenge(id)
       setChallengeCompleted(completedStatus)
+
+      setIsLoading(false);
     }
     
     fetchOptInAndCompleteStatus();
   }, [])
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center items-center bg-purple-700">
+        <Text className="text-white text-lg font-bold">Loading QuestMate...</Text>
+      </View>
+    )
+  }
   
   return (
     
