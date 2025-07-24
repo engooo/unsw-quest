@@ -74,9 +74,6 @@ const QuestMatePhotoChallenge = ({
       }
       await savePhotoTaken(userId, result.assets[0].uri);
     }
-
-    
-    
   };
   
   return (
