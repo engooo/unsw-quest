@@ -333,7 +333,7 @@ const MapScreen = () => {
         setShowRewardModal={setShowRewardModal}
         rewardData={rewardData}
       />
-1    </SafeAreaView >
+    </SafeAreaView>
   );
 };
 
