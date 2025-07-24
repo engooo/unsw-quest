@@ -8,10 +8,23 @@ import { VStack } from "@/components/ui/vstack";
 import { Event } from "@/types/Event";
 import { getUpcomingEvents } from "@/services/eventService";
 import EventCard from "@/app/components/EventCard";
+import EventDetailsModal from "@/app/components/EventDetailsModal";
 
 const EventsTab = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleEventPress = (event: Event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
 
   useEffect(() => {
     const loadEvents = () => {
@@ -53,19 +66,29 @@ const EventsTab = () => {
               {events.length > 0 ? (
                 <VStack className="gap-0">
                   {events.map((event, index) => (
-                    <EventCard key={index} event={event} />
-                  ))}
-                </VStack>
-              ) : (
-                <Box className="flex-1 justify-center items-center py-20">
-                  <Text className="text-lg text-gray-500 text-center">
-                    No upcoming events
-                  </Text>
-                </Box>
-              )}
-            </Box>
-          </VStack>
+                  <EventCard 
+                    key={index} 
+                    event={event} 
+                    onPress={() => handleEventPress(event)}
+                  />
+                ))}
+              </VStack>
+            ) : (
+              <Box className="flex-1 justify-center items-center py-20">
+                <Text className="text-lg text-gray-500 text-center">
+                  No upcoming events
+                </Text>
+              </Box>
+            )}
+          </Box>
+      </VStack>
         </ScrollView>
+
+      <EventDetailsModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        event={selectedEvent}
+      />
       </SafeAreaView>
     </LinearGradient>
   );
