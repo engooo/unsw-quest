@@ -2,9 +2,9 @@ import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from '@/components/ui/button';
 import { getUserId } from "@/services/userService";
-import { hasAnsweredToday, hasPhotoTakenToday, markChallengeComplete } from "@/services/questMateService";
+import { hasAnsweredToday, hasPhotoTakenToday } from "@/services/questMateService";
 import { useState, useEffect } from "react";
-import { useRouter } from 'expo-router'
+
 type QuestMateSubmitProps = {
   hasPhotoTaken: boolean;
   hasAnswer: boolean;
@@ -18,8 +18,6 @@ const QuestMateSubmit = ({
 }: QuestMateSubmitProps) => {
   const [isAnswer, setIsAnswer] = useState<boolean>(false);
   const [isPhotoTaken, setIsPhotoTaken] = useState<boolean>(false);
-
-  const router = useRouter();
   useEffect(() => {
     const fetchData = async () => {
       const userId = await getUserId();
@@ -69,11 +67,6 @@ const QuestMateSubmit = ({
         </View>
       </View>
       <Button 
-        // onPress={async () => {
-        //   const userId = await getUserId();
-        //   await markChallengeComplete(userId)
-        //   router.back();
-        // }}
         onPress={onSubmitChallenge}
         isDisabled={isPhotoTaken && isAnswer ? false : true}
         className="flex-row items-center justify-center w-full bg-white text-purple-600 font-bold h-14 text-lg rounded-2xl shadow-lg disabled:bg-gray-400 disabled:text-gray-600">

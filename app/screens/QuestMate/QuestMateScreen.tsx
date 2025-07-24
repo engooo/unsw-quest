@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
+import { View, ScrollView, KeyboardAvoidingView, Platform, Alert } from "react-native";
 import QuestMateHeader from "./components/QuestMateHeader";
 import QuestMateProfileCard from "./components/QuestMateProfileCard";
 import QuestMatePhotoChallenge from "./components/QuestMatePhotoChallenge";
@@ -11,11 +11,11 @@ import { hasCompletedChallenge,
   hasOptedInForWeek, 
   optInForWeek, 
   tryMatchQuestMate, 
-  markChallengeComplete 
+  markChallengeComplete, 
+  addQuestMatePoints
 } from '@/services/questMateService'; 
 import { getUserId } from '@/services/userService';
 import { useRouter } from 'expo-router';
-
 
 const QuestMateScreen = () => {
   const [isPhotoTaken, setIsPhotoTaken] = useState(false);
@@ -36,8 +36,10 @@ const QuestMateScreen = () => {
     setIsFactAnswered(answer.length > 0);
   }
 
+  
   const handleChallengeSubmit = async () => {
     await markChallengeComplete(userId);
+    await addQuestMatePoints(100)
     setChallengeCompleted(true); 
   };
 

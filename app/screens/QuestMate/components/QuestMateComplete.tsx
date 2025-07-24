@@ -25,7 +25,7 @@ const QuestMateComplete = () => {
         </Heading>
 
         <Text size="lg" className="text-center text-purple-100">
-          You’ve smashed this week’s QuestMate challenge 🎉
+          You have earned yourself 100 Quest Points for smashing this challenge! 🎉
         </Text>
 
         <Text size="md" className="text-center text-purple-200 px-4">
