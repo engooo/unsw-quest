@@ -9,15 +9,16 @@ import {
   ModalBody,
 } from "@/components/ui/modal"
 import { Text } from '@/components/ui/text';
-import { Image } from "@/components/ui/image"
-import { Box } from "@/components/ui/box"
+import { Image } from "@/components/ui/image";
+import { Box } from "@/components/ui/box";
+import { VStack } from '@/components/ui/vstack';
 
 interface BuildingInfoModalProps {
   isOpen: boolean;
   onClose: () => void;
   name: string;
   description?: string;
-  faculty?: string;
+  faculty?: string | null;
   image: any;
 }
 
@@ -32,27 +33,36 @@ const BuildingInfoModal: React.FC<BuildingInfoModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalBackdrop />
-      <ModalContent>
-        <ModalHeader>
-          <Text size="lg" bold>
+      <ModalContent className="max-w-2xl relative">
+        <ModalHeader className="pb-0">
+          <Text size="xl" bold>
             {name}
           </Text>
-          <ModalCloseButton />
+          <ModalCloseButton className="absolute top-4 right-4" />
         </ModalHeader>
 
         <ModalBody>
+          <VStack space="md">
             <Box>
-                <Image
+              <Image
                 source={image}
                 alt={`${name} image`}
-                style={{
-                    width: 100,
-                    height: 150,
-                    borderRadius: 8,
-                    marginBottom: 12,
-                }}
-                />
+                className="w-full h-[200px] rounded-xl mb-3"
+              />
             </Box>
+            <Box>
+              <Text size="md">
+                <Text bold>Description: </Text>
+                {description}
+              </Text>
+              {faculty && (
+                <Text size="md">
+                  <Text bold>Faculty: </Text>
+                  {faculty}
+                </Text>
+              )}
+            </Box>
+          </VStack>
         </ModalBody>
 
         <ModalFooter />
