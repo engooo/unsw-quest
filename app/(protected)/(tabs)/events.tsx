@@ -1,28 +1,33 @@
-import React, { useState, useEffect } from "react";
-import { ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
-import { Box } from "@/components/ui/box";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Button, ButtonText } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
-import { PlusIcon } from "lucide-react-native";
-import { Event } from "@/types/Event";
-import { getUpcomingEvents } from "@/services/eventService";
-import { getCurrentUserCollege } from "@/services/userService";
+import CreateEventModal from "@/app/components/CreateEventModal";
 import EventCard from "@/app/components/EventCard";
 import EventDetailsModal from "@/app/components/EventDetailsModal";
-import CreateEventModal from "@/app/components/CreateEventModal";
+import Tabs from "@/app/components/Tabs";
+import { Box } from "@/components/ui/box";
+import { Button, ButtonText } from "@/components/ui/button";
+import { HStack } from "@/components/ui/hstack";
+import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import { getCategorizedEvents } from "@/services/eventService";
+import { getCurrentUserCollege } from "@/services/userService";
+import { Event } from "@/types/Event";
+import { useFocusEffect } from "@react-navigation/native";
+import { LinearGradient } from "expo-linear-gradient";
+import { PlusIcon } from "lucide-react-native";
+import React, { useCallback, useState } from "react";
+import { ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const EventsTab = () => {
-  const [events, setEvents] = useState<Event[]>([]);
+  const [categorizedEvents, setCategorizedEvents] = useState({
+    upcoming: [] as Event[],
+    new: [] as Event[],
+    completed: [] as Event[]
+  });
   const [loading, setLoading] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [showSuccessToast, setShowSuccessToast] = useState(false);
   const [userCollege, setUserCollege] = useState<string>("");
 
   const handleEventPress = (event: Event) => {
@@ -43,36 +48,51 @@ const EventsTab = () => {
     setIsCreateModalOpen(false);
   };
 
+  const loadEvents = useCallback(async () => {
+    try {
+      const events = await getCategorizedEvents();
+      setCategorizedEvents(events);
+    } catch (error) {
+      console.error("Error loading events:", error);
+    }
+  }, []);
+
   const handleEventCreated = async () => {
     console.log("Event created, refreshing events list...");
-    const upcomingEvents = await getUpcomingEvents();
-    console.log("New events list:", upcomingEvents.length);
-    setEvents(upcomingEvents);
-    setShowSuccessToast(true);
+    await loadEvents();
   };
 
-  const handleHideToast = () => {
-    setShowSuccessToast(false);
+  const handleEventAttended = async () => {
+    console.log("Event attended, refreshing events list...");
+    await loadEvents();
   };
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        const [upcomingEvents, college] = await Promise.all([
-          getUpcomingEvents(),
-          getCurrentUserCollege()
-        ]);
-        setEvents(upcomingEvents);
-        setUserCollege(college);
-      } catch (error) {
-        console.error("Error loading data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const handleTabChange = async (tabTitle: string) => {
+    console.log(`Tab changed to: ${tabTitle}, refreshing events...`);
+    await loadEvents();
+  };
 
-    loadData();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      const loadData = async () => {
+        try {
+          setLoading(true);
+          const [events, college] = await Promise.all([
+            getCategorizedEvents(),
+            getCurrentUserCollege()
+          ]);
+          setCategorizedEvents(events);
+          setUserCollege(college);
+        } catch (error) {
+          console.error("Error loading data:", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadData();
+    }, [])
+  );
 
   if (loading) {
     return (
@@ -108,23 +128,84 @@ const EventsTab = () => {
             </Box>
 
             <Box className="px-4 py-4">
-              {events.length > 0 ? (
-                <VStack className="gap-0">
-                  {events.map((event) => (
-                    <EventCard 
-                      key={event.id || event.title} 
-                      event={event} 
-                      onPress={() => handleEventPress(event)}
-                    />
-                  ))}
-                </VStack>
-              ) : (
-                <Box className="flex-1 justify-center items-center py-20">
-                  <Text className="text-lg text-gray-500 text-center">
-                    No upcoming events
-                  </Text>
-                </Box>
-              )}
+              <Tabs 
+                showCounts={true}
+                onTabChange={handleTabChange}
+                tabs={[
+                  {
+                    title: "Upcoming",
+                    count: categorizedEvents.upcoming.length,
+                    content: (
+                      <VStack className="gap-0">
+                        {categorizedEvents.upcoming.length > 0 ? (
+                          categorizedEvents.upcoming.map((event) => (
+                            <EventCard 
+                              key={event.id || event.title} 
+                              event={event} 
+                              onPress={() => handleEventPress(event)}
+                            />
+                          ))
+                        ) : (
+                          <Box className="flex-1 justify-center items-center py-20">
+                            <Text className="text-lg text-gray-500 text-center">
+                              No upcoming events
+                            </Text>
+                          </Box>
+                        )}
+                      </VStack>
+                    )
+                  },
+                  {
+                    title: "New",
+                    count: categorizedEvents.new.length,
+                    content: (
+                      <VStack className="gap-0">
+                        {categorizedEvents.new.length > 0 ? (
+                          categorizedEvents.new.map((event) => (
+                            <EventCard 
+                              key={event.id || event.title} 
+                              event={event} 
+                              onPress={() => handleEventPress(event)}
+                              showAttendButton={true}
+                              onAttend={handleEventAttended}
+                            />
+                          ))
+                        ) : (
+                          <Box className="flex-1 justify-center items-center py-20">
+                            <Text className="text-lg text-gray-500 text-center">
+                              No new events
+                            </Text>
+                          </Box>
+                        )}
+                      </VStack>
+                    )
+                  },
+                  {
+                    title: "Completed",
+                    count: categorizedEvents.completed.length,
+                    content: (
+                      <VStack className="gap-0">
+                        {categorizedEvents.completed.length > 0 ? (
+                          categorizedEvents.completed.map((event) => (
+                            <EventCard 
+                              key={event.id || event.title} 
+                              event={event} 
+                              onPress={() => handleEventPress(event)}
+                            />
+                          ))
+                        ) : (
+                          <Box className="flex-1 justify-center items-center py-20">
+                            <Text className="text-lg text-gray-500 text-center">
+                              No completed events
+                            </Text>
+                          </Box>
+                        )}
+                      </VStack>
+                    )
+                  }
+                ]}
+                defaultTab="Upcoming"
+              />
             </Box>
 
             <EventDetailsModal

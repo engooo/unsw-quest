@@ -5,9 +5,9 @@ import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
 import { Task } from "@/types/Task";
 import { User } from "@/types/User";
 import { format } from 'date-fns';
-import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
-import { getQuestChallenge } from "./questChallengeService";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getUserFromAllTimePointsLeaderboard } from "./leaderboardService";
+import { getQuestChallenge } from "./questChallengeService";
 
 /**
  * Retrieves the current user's ID from Firebase Authentication.
@@ -652,4 +652,150 @@ export const getCurrentUserStreak = async (): Promise<number> => {
 
   return userDoc.data()?.currentStreak ?? 0;
 };
+
+/**
+ * Interface for user event tracking
+ */
+export interface UserEvent {
+  id: string;
+  eventId: string;
+  completed: boolean;
+}
+
+/**
+ * Adds an event to the current user's events subcollection.
+ * 
+ * @param {string} eventId - The ID of the event to add.
+ * @returns {Promise<void>} A promise that resolves when the event is added.
+ * @throws {Error} If the user is not authenticated or if there is an error adding the event.
+ */
+export const addEventForCurrentUser = async (eventId: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  const userEventRef = doc(firestore, "users", user.uid, "events", eventId);
+  
+  // Check if the event is already added
+  const existingDoc = await getDoc(userEventRef);
+  if (existingDoc.exists()) {
+    console.log(`Event ${eventId} is already added for user ${user.uid}`);
+    return;
+  }
+
+  await setDoc(userEventRef, {
+    eventId: eventId,
+    completed: false
+  });
+};
+
+/**
+ * Marks an event as completed for the current user.
+ * 
+ * @param {string} eventId - The ID of the event to mark as completed.
+ * @returns {Promise<void>} A promise that resolves when the event is marked as completed.
+ * @throws {Error} If the user is not authenticated or if there is an error updating the event.
+ */
+export const completeEventForCurrentUser = async (eventId: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  const userEventRef = doc(firestore, "users", user.uid, "events", eventId);
+  const eventDoc = await getDoc(userEventRef);
+  
+  if (!eventDoc.exists()) {
+    throw new Error(`Event ${eventId} not found for user ${user.uid}`);
+  }
+
+  await updateDoc(userEventRef, {
+    completed: true
+  });
+};
+
+/**
+ * Retrieves all events for the current user from their events subcollection.
+ * 
+ * @returns {Promise<UserEvent[]>} A promise that resolves to an array of UserEvent objects.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the events.
+ */
+export const getCurrentUserEvents = async (): Promise<UserEvent[]> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const eventsCol = collection(firestore, "users", user.uid, "events");
+  const snapshot = await getDocs(eventsCol);
+  
+  return snapshot.docs.map(doc => ({
+    id: doc.id,
+    ...(doc.data() as Omit<UserEvent, "id">),
+  }));
+};
+
+/**
+ * Retrieves completed events for the current user.
+ * 
+ * @returns {Promise<UserEvent[]>} A promise that resolves to an array of completed UserEvent objects.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the events.
+ */
+export const getCurrentUserCompletedEvents = async (): Promise<UserEvent[]> => {
+  const userEvents = await getCurrentUserEvents();
+  return userEvents.filter(event => event.completed);
+};
+
+/**
+ * Retrieves pending (not completed) events for the current user.
+ * 
+ * @returns {Promise<UserEvent[]>} A promise that resolves to an array of pending UserEvent objects.
+ * @throws {Error} If the user is not authenticated or if there is an error retrieving the events.
+ */
+export const getCurrentUserPendingEvents = async (): Promise<UserEvent[]> => {
+  const userEvents = await getCurrentUserEvents();
+  return userEvents.filter(event => !event.completed);
+};
+
+/**
+ * Checks if a specific event is completed by the current user.
+ * 
+ * @param {string} eventId - The ID of the event to check.
+ * @returns {Promise<boolean>} A promise that resolves to true if the event is completed, false otherwise.
+ * @throws {Error} If the user is not authenticated or if there is an error checking the event.
+ */
+export const isEventCompletedByCurrentUser = async (eventId: string): Promise<boolean> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("Could not retrieve current user. User is not authenticated.");
+  }
+
+  const userEventRef = doc(firestore, "users", user.uid, "events", eventId);
+  const eventDoc = await getDoc(userEventRef);
+  
+  if (!eventDoc.exists()) {
+    return false;
+  }
+
+  return eventDoc.data()?.completed ?? false;
+};
+
+/**
+ * Removes an event from the current user's events subcollection.
+ * 
+ * @param {string} eventId - The ID of the event to remove.
+ * @returns {Promise<void>} A promise that resolves when the event is removed.
+ * @throws {Error} If the user is not authenticated or if there is an error removing the event.
+ */
+export const removeEventForCurrentUser = async (eventId: string): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  const userEventRef = doc(firestore, "users", user.uid, "events", eventId);
+  await deleteDoc(userEventRef);
+};
+
 
