@@ -49,6 +49,8 @@ const buildingImageMap: Record<string, any> = {
   'j2': require('../../../assets/images/buildings/j2.jpg'),
   'the_white_house_c15': require('../../../assets/images/buildings/the_white_house_c15.jpg'),
   'roundhouse_e6': require('../../../assets/images/buildings/roundhouse_e6.jpg'),
+  'the_village_green': require('../../../assets/images/buildings/the_village_green.jpg'),
+  'moya_dodd_grandstand': require('../../../assets/images/buildings/moya_dodd_grandstand.jpg'),
   'default': require('../../../assets/images/no-image-found.png')
 };
 

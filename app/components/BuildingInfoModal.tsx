@@ -34,7 +34,7 @@ const BuildingInfoModal: React.FC<BuildingInfoModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalBackdrop />
       <ModalContent className="max-w-2xl relative">
-        <ModalHeader className="pb-0">
+        <ModalHeader className="pb-0 relative">
           <Text size="xl" bold>
             {name}
           </Text>
@@ -51,16 +51,16 @@ const BuildingInfoModal: React.FC<BuildingInfoModalProps> = ({
               />
             </Box>
             <Box>
-              <Text size="md">
-                <Text bold>Description: </Text>
-                {description}
-              </Text>
               {faculty && (
                 <Text size="md">
                   <Text bold>Faculty: </Text>
                   {faculty}
                 </Text>
               )}
+              <Text size="md">
+                <Text bold>Description: </Text>
+                {description}
+              </Text>
             </Box>
           </VStack>
         </ModalBody>

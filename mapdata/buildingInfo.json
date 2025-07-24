@@ -457,14 +457,14 @@
   },
   {
     "name": "The Village Green",
-    "description": "A vibrant outdoor space for community events and gatherings.",
-    "faculty": "Administration",
+    "description": "Managed by Arc Sports, Village Green is a vibrant space home to many UNSW sport activities. Having been revamped in 2023, there is an impressive array of new facilities including running track, bouldering wall, outdoor gym, multipurpose courts and an all weather field.",
+    "faculty": null,
     "image": "the_village_green"
   },
   {
     "name": "Moya Dodd Grandstand",
-    "description": "A modern grandstand providing seating for outdoor events.",
-    "faculty": "Administration",
+    "description": "Moya Dodd Grandstand provides elevated, covered seating for 500 spectators. It is set into an earth mound with dedicated seating overlooking the field, and grass slopes for relaxation and casual viewing of surrounding sports activities.",
+    "faculty": null,
     "image": "moya_dodd_grandstand"
   },
   {
