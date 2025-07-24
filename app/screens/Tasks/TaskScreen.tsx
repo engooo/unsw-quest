@@ -1,3 +1,4 @@
+import StreakCard from '@/app/components/StreakCard';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel } from '@/components/ui/checkbox';
 import { Heading } from '@/components/ui/heading';
@@ -19,11 +20,10 @@ import { Timestamp } from 'firebase/firestore';
 import React, { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
+import Tabs, { Tab } from '../../components/Tabs';
 import { CompletedTasksList } from './CompletedTasksList';
 import { QuestChallengesList } from './QuestChallenges';
-import Tabs, { Tab } from '../../components/Tabs';
 import { UpcomingTasksList } from './UpcomingTasksList';
-import StreakCard from '@/app/components/StreakCard';
 
 const TaskScreen = () => {
   const [allTasks, setAllTasks] = useState<Task[]>([]);
@@ -103,14 +103,17 @@ const TaskScreen = () => {
   const tabs: Tab[] = [
     {
       title: 'Upcoming',
+      count: upcomingTasks.length,
       content: <UpcomingTasksList tasks={upcomingTasks} onRefresh={fetchTasks} onStreakRefresh={refreshStreak} />
     },
     {
       title: 'Quest Challenges',
+      count: allQuestChallenges.length,
       content: <QuestChallengesList allQuests={allQuestChallenges} subscribedQuestChallenges={subscribedQuestChallenges} onRefresh={fetchTasks} />
     },
     {
       title: 'Completed',
+      count: completedTasks.length,
       content: <CompletedTasksList tasks={completedTasks} onRefresh={fetchTasks} />
     }
   ];
@@ -184,7 +187,7 @@ const TaskScreen = () => {
             </ModalContent>
           </Modal>
 
-          <Tabs tabs={tabs} defaultTab='Upcoming' />
+          <Tabs tabs={tabs} defaultTab='Upcoming' showCounts={true} />
           
         </VStack>
       </SafeAreaView>
