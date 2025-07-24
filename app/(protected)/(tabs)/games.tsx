@@ -17,7 +17,7 @@ const GamesScreen = () => {
       description: 'Match a peer from the same college to find and interact with other residents',
       qp: 100,
       image: require('../../../assets/images/unsw_lion_highfive.png'),
-      route: '/screens/games/questmate',
+      route: '/screens/QuestMate/QuestMateScreen',      
       instructions: `Welcome to QuestMate!
 
 Your mission is to find your assigned college mate and complete the challenge together.

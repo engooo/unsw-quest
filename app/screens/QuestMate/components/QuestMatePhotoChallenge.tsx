@@ -1,15 +1,81 @@
-import { useState } from "react";
-import { View, Text, TouchableOpacity, Image } from "react-native";
+import { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity, Image, Alert, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from '@/components/ui/button';
+import * as ImagePicker from 'expo-image-picker';
+import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from "@/services/questMateService";
+import { getUserId } from "@/services/userService";
+import * as Device from 'expo-device';
 
-export const QuestMatePhotoChallenge = () => {
+type QuestMatePhotoChallengeProps = {
+  onPhotoSubmission: (uri: string) => void;
+};
+
+const QuestMatePhotoChallenge = ({
+  onPhotoSubmission,
+}: QuestMatePhotoChallengeProps) => {
   const [photoTaken, setPhotoTaken] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
+  const isRealDevice = Device.isDevice && Platform.OS !== 'web';
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const userId = await getUserId();
+      if (!userId) {
+        console.error("User ID not found");
+        return;
+      }
+      
+      // Check if the user has taken photo today
+      try {
+        const hasTakenPhoto = await hasPhotoTakenToday(userId);
+        if (hasTakenPhoto) {
+          const photoUri = await fetchPhotoTaken(userId);
+          setPhoto(photoUri);
+          setPhotoTaken(true);
+        } 
+      } catch (error) {
+        console.error("Error checking if answered today:", error);
+      }
+      
+    };
+    fetchData();
+  }, []);
+  
   const takePhoto = async () => {
-    // TODO: Implement photo taking logic
+    console.log("Taking photo...");
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permissionResult.granted) {
+      Alert.alert("Permission to access camera is required!");
+      return;
+    }
+    
+    let result;
+    if (isRealDevice) {
+      result = await ImagePicker.launchCameraAsync({
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+    } else {
+      result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+    }
 
+    if (!result.canceled) {
+      setPhoto(result.assets[0].uri);
+      setPhotoTaken(true);
+      onPhotoSubmission(result.assets[0].uri);
+      const userId = await getUserId();
+      if (!userId) {
+        console.error("User ID not found");
+        return;
+      }
+      await savePhotoTaken(userId, result.assets[0].uri);
+    }
   };
   
   return (
@@ -54,3 +120,5 @@ export const QuestMatePhotoChallenge = () => {
       </View>
     </>  
 )};
+
+export default QuestMatePhotoChallenge;

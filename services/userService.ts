@@ -596,6 +596,7 @@ export const addTaskForCurrentUser = async (
   await addDoc(tasksCollectionRef, formattedTask);
 };
 
+
 /**
  * Retrieves the current user's visited locations from Firestore.
  * 
