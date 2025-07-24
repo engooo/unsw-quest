@@ -1,0 +1,48 @@
+import React from "react";
+import { Box } from "@/components/ui/box";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import { HStack } from "@/components/ui/hstack";
+import { Event } from "@/types/Event";
+import TagPill from "./TagPill";
+import formatDateTime from "@/utils/formatDateTime";
+
+interface EventCardProps {
+  event: Event;
+}
+
+const EventCard: React.FC<EventCardProps> = ({ event }) => {
+  return (
+    <Box className="bg-white rounded-xl p-4 mb-4 shadow-sm border border-gray-100">
+      <VStack className="gap-3">
+        <VStack className="gap-2">
+          <HStack className="justify-between items-start">
+            <Text className="text-lg font-bold text-gray-900 flex-1">
+              {event.title}
+            </Text>
+            <Text className="text-sm font-semibold text-yellow-400 ml-2">
+              +{event.reward} pts
+            </Text>
+          </HStack>
+          <Text className="text-sm text-gray-600 leading-5">
+            {event.description}
+          </Text>
+        </VStack>
+
+        {event.tags.length > 0 && (
+          <HStack className="gap-2 flex-wrap">
+            {event.tags.map((tag, index) => (
+              <TagPill key={index} label={tag} />
+            ))}
+          </HStack>
+        )}
+
+        <Text className="text-sm font-medium text-blue-600">
+          {formatDateTime(event.date)}
+        </Text>
+      </VStack>
+    </Box>
+  );
+};
+
+export default EventCard;
