@@ -1,4 +1,4 @@
-import { firestore } from '../firebaseConfig';
+import { auth, firestore } from '../firebaseConfig';
 import { 
   doc, 
   getDoc,
@@ -6,7 +6,8 @@ import {
   collection, 
   updateDoc, 
   arrayUnion,
-  runTransaction
+  runTransaction,
+  increment
 } from 'firebase/firestore';
 
 import { format } from "date-fns"
@@ -267,4 +268,17 @@ export const hasCompletedChallenge = async (userId: string): Promise<boolean> =>
   const data = userSnap.data();
   console.log(weekId)
   return data?.questMateStatus?.completedWeeks?.includes(weekId) ?? false;
+};
+
+export const addQuestMatePoints = async (points: number): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  const userDocRef = doc(firestore, "users", user.uid);
+
+  await updateDoc(userDocRef, {
+    points: increment(points),
+  });
 };
