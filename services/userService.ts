@@ -524,19 +524,24 @@ export const searchUsersByName = async (searchQuery: string): Promise<string[]> 
  * Creates a points event for the current user.
  * 
  * @param {number} points - The number of points for the event.
+ * @param {number} activity - THe activity that the points were gained from
  * @returns {Promise<void>}
  * @throws {Error} If the user is not authenticated.
  */
-export const addCurrentUserPoints = async (points: number): Promise<void> => {
+export const addCurrentUserPoints = async (points: number, activity: string): Promise<void> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("No user is logged in!");
   }
 
+  const college = await getCurrentUserCollege();
+
   const pointsEventsCollectionRef = collection(firestore, "pointsEvents");
   await addDoc(pointsEventsCollectionRef, {
     uid: user.uid,
     points: points,
+    college: college,
+    activity: activity,
   });
 };
 
