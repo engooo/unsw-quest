@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/select";
 import { collegeList } from "@/constants/CollegeList";
 import { getCurrentUserCollege, getCurrentUserName, setCurrentUserCollege, setCurrentUserName } from "@/services/userService";
-import UploadAvatarButton from "./UploadAvatarButton";
+import UploadAvatarButton from "@/app/components/UploadAvatarButton";
 
 type EditProfileButtonProps = {
   onSave: () => void;

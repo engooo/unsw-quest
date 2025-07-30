@@ -1,32 +1,27 @@
-// import {
-//   Avatar,
-//   AvatarFallbackText,
-//   AvatarImage,
-// } from "@/components/ui/avatar";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { getCurrentUserCollege } from "@/services/userService";
 import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
-import React, { useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import React, { useCallback, useState } from "react";
 
 const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: number }> = ({ college, rank}) => {
   const [userCollege, setUserCollege] = useState<string>('');
     
-  useEffect(() => {
-    const fetchUserCollege = async () => {
-      try {
-        const college = await getCurrentUserCollege();
-        if (college) {
-          setUserCollege(college);
-        }
-      } catch (error) {
-        console.error('Error fetching user college:', error);
-      }
-    };
-    
-    fetchUserCollege();
+  const refreshUserCollege = useCallback(async () => {
+    try {
+      setUserCollege(await getCurrentUserCollege());
+    } catch (error) {
+      console.error("Error fetching user's college:", error);
+    }
   }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      refreshUserCollege();
+    }, [refreshUserCollege])
+  );
 
   return (
     <HStack
@@ -39,8 +34,6 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: numbe
         <Text className="text-lg font-semibold w-6 text-right mr-3">
           {rank}
         </Text>
-
-        {/* AVATAR AS COLLEGE BADGE? */}
 
         <VStack className="flex-shrink max-w-[220px]">
           <Text
