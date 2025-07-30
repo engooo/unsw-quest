@@ -3,11 +3,13 @@ import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
+import { Button, ButtonText } from "@/components/ui/button";
 import { Event } from "@/types/Event";
 import TagPill from "./TagPill";
 
 interface EventCardProps {
   event: Event;
+  onPress: () => void;
 }
 
 const formatDateTime = (date: Date): string => {
@@ -20,7 +22,7 @@ const formatDateTime = (date: Date): string => {
   });
 };
 
-const EventCard: React.FC<EventCardProps> = ({ event }) => {
+const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
   return (
     <Box className="bg-white rounded-xl p-4 mb-4 shadow-sm border border-gray-100">
       <VStack className="gap-3">
@@ -49,6 +51,16 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
         <Text className="text-sm font-medium text-blue-600">
           {formatDateTime(event.date)}
         </Text>
+
+        <HStack className="justify-end">
+          <Button 
+            onPress={onPress}
+            size="sm"
+            className="bg-black"
+          >
+            <ButtonText className="text-white">View More</ButtonText>
+          </Button>
+        </HStack>
       </VStack>
     </Box>
   );
