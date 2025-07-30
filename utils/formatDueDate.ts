@@ -2,7 +2,7 @@ import { isYesterday, isToday, isTomorrow, format } from 'date-fns';
 
 /**
  * Formats a given Date object into a readible string relative to the current date.
- * 
+ *
  * @param {Date} dueDate - The Date to format.
  * @returns {string} A formatted string decribing the due date.
  */

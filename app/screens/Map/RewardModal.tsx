@@ -1,7 +1,7 @@
-import { Modal, TouchableOpacity, View } from "react-native";
-import LocationData from "../../../constants/LocationData";
-import { Text } from "@/components/ui/text";
-import { Heading } from "@/components/ui/heading";
+import { Modal, TouchableOpacity, View } from 'react-native';
+import LocationData from '../../../constants/LocationData';
+import { Text } from '@/components/ui/text';
+import { Heading } from '@/components/ui/heading';
 
 interface RewardModalProps {
   showRewardModal: boolean;
@@ -39,18 +39,14 @@ const RewardModal = ({ showRewardModal, setShowRewardModal, rewardData }: Reward
               <Text className="text-center text-purple-800 font-bold text-lg mb-1">
                 🏆 Badge Earned!
               </Text>
-              <Text className="text-center text-purple-600 font-semibold">
-                Christopher Colombo
-              </Text>
+              <Text className="text-center text-purple-600 font-semibold">Christopher Colombo</Text>
               <Text className="text-center text-purple-500 text-sm mt-1">
                 Discovered all locations
               </Text>
             </View>
           )}
           <View className="bg-yellow-50 rounded-xl p-4 mb-6 w-full">
-            <Text className="text-center text-gray-700 text-base mb-2">
-              Points Earned:
-            </Text>
+            <Text className="text-center text-gray-700 text-base mb-2">Points Earned:</Text>
             {rewardData?.isAllUnlocked ? (
               <View>
                 <Text className="text-center text-yellow-600 font-semibold">
@@ -75,14 +71,12 @@ const RewardModal = ({ showRewardModal, setShowRewardModal, rewardData }: Reward
             onPress={() => setShowRewardModal(false)}
             className="bg-blue-500 rounded-xl py-4 px-8 w-full"
           >
-            <Text className="text-white font-semibold text-center text-lg">
-              Collect
-            </Text>
+            <Text className="text-white font-semibold text-center text-lg">Collect</Text>
           </TouchableOpacity>
         </View>
       </View>
     </Modal>
   );
-}
+};
 
 export default RewardModal;

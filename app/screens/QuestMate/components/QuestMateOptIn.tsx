@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   Modal,
   ModalBackdrop,
@@ -7,14 +7,14 @@ import {
   ModalBody,
   ModalFooter,
   ModalCloseButton,
-} from "@/components/ui/modal";
-import { Button, ButtonText } from "@/components/ui/button";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Box } from "@/components/ui/box";
-import { Text } from "@/components/ui/text";
-import { Heading } from "@/components/ui/heading";
-import { Ionicons } from "@expo/vector-icons";
+} from '@/components/ui/modal';
+import { Button, ButtonText } from '@/components/ui/button';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
+import { Heading } from '@/components/ui/heading';
+import { Ionicons } from '@expo/vector-icons';
 
 type QuestMateOptInProps = {
   isOpen: boolean;
@@ -49,7 +49,7 @@ const QuestMateOptIn = ({ isOpen, onClose, onConfirm }: QuestMateOptInProps) => 
         </ModalBody>
 
         <ModalFooter className="flex-row justify-between gap-3 bg-gray-100 px-5 py-3 border-t border-gray-200">
-          <Button variant="outline" onPress={(onClose)}>
+          <Button variant="outline" onPress={onClose}>
             <ButtonText>No, thanks</ButtonText>
           </Button>
           <Button onPress={onConfirm}>

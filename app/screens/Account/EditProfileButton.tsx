@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { Text } from "@/components/ui/text";
-import { CloseIcon, Icon , ChevronDownIcon } from "@/components/ui/icon"
-import { SquarePen} from "lucide-react-native";
-import { Heading } from "@/components/ui/heading"
-import { VStack } from "@/components/ui/vstack"
-import { Button, ButtonText, ButtonIcon } from "@/components/ui/button";
-import { Input, InputField } from "@/components/ui/input";
+import React, { useEffect, useState } from 'react';
+import { Text } from '@/components/ui/text';
+import { CloseIcon, Icon, ChevronDownIcon } from '@/components/ui/icon';
+import { SquarePen } from 'lucide-react-native';
+import { Heading } from '@/components/ui/heading';
+import { VStack } from '@/components/ui/vstack';
+import { Button, ButtonText, ButtonIcon } from '@/components/ui/button';
+import { Input, InputField } from '@/components/ui/input';
 import {
   Modal,
   ModalBackdrop,
@@ -14,7 +14,7 @@ import {
   ModalCloseButton,
   ModalBody,
   ModalFooter,
-} from "@/components/ui/modal";
+} from '@/components/ui/modal';
 import {
   Select,
   SelectTrigger,
@@ -26,41 +26,46 @@ import {
   SelectDragIndicator,
   SelectDragIndicatorWrapper,
   SelectItem,
-} from "@/components/ui/select";
-import { collegeList } from "@/constants/CollegeList";
-import { getCurrentUserCollege, getCurrentUserName, setCurrentUserCollege, setCurrentUserName } from "@/services/userService";
-import UploadAvatarButton from "@/app/components/UploadAvatarButton";
+} from '@/components/ui/select';
+import { collegeList } from '@/constants/CollegeList';
+import {
+  getCurrentUserCollege,
+  getCurrentUserName,
+  setCurrentUserCollege,
+  setCurrentUserName,
+} from '@/services/userService';
+import UploadAvatarButton from '@/app/components/UploadAvatarButton';
 
 type EditProfileButtonProps = {
   onSave: () => void;
-}
+};
 
 const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
-   const [showModal, setShowModal] = React.useState(false);
-   const [newName, setNewName] = useState('');
-   const [selectedCollege, setSelectedCollege] = useState('');
+  const [showModal, setShowModal] = React.useState(false);
+  const [newName, setNewName] = useState('');
+  const [selectedCollege, setSelectedCollege] = useState('');
 
-   useEffect(() => {
+  useEffect(() => {
     const loadCurrentUserData = async () => {
       try {
         setNewName(await getCurrentUserName());
         setSelectedCollege(await getCurrentUserCollege());
       } catch (error) {
-        console.error("Failed to load user data:", error);
+        console.error('Failed to load user data:', error);
       }
     };
     if (showModal) loadCurrentUserData();
-   }, [showModal]);
+  }, [showModal]);
 
   const handleSave = async () => {
     try {
       if (newName.trim()) await setCurrentUserName(newName);
-      if(selectedCollege.trim()) await setCurrentUserCollege(selectedCollege);
+      if (selectedCollege.trim()) await setCurrentUserCollege(selectedCollege);
 
       onSave?.();
       setShowModal(false);
     } catch (error) {
-      console.error("Failed to save user data:", error);
+      console.error('Failed to save user data:', error);
     }
   };
 
@@ -72,106 +77,103 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
         size="xs"
         variant="outline"
         onPress={() => {
-          setShowModal(true)
+          setShowModal(true);
         }}
       >
-        <ButtonIcon as={SquarePen} size="sm" color="black"/>
-        <ButtonText size='md' className="text-black">Edit</ButtonText>
-      </Button> 
-      
+        <ButtonIcon as={SquarePen} size="sm" color="black" />
+        <ButtonText size="md" className="text-black">
+          Edit
+        </ButtonText>
+      </Button>
 
       {/* Editing Modal */}
       <Modal
         isOpen={showModal}
         onClose={() => {
-          setShowModal(false)
+          setShowModal(false);
         }}
       >
         <ModalBackdrop />
-          <ModalContent>
-            <ModalHeader className="gap-2 items-start">
-              <Heading className="text-typography-900">Edit Profile</Heading>
-              <ModalCloseButton>
-                <Icon as={CloseIcon} className="stroke-background-500" />
-              </ModalCloseButton>
-            </ModalHeader>
+        <ModalContent>
+          <ModalHeader className="gap-2 items-start">
+            <Heading className="text-typography-900">Edit Profile</Heading>
+            <ModalCloseButton>
+              <Icon as={CloseIcon} className="stroke-background-500" />
+            </ModalCloseButton>
+          </ModalHeader>
 
-            <ModalBody className="mb-4 pt-4 pb-4">
-              
-              <VStack space="lg">
-                {/* Change Avatar */}
-                <UploadAvatarButton 
-                  label="Select New Avatar"
-                  onUploadComplete={onSave}
-                />
-            
-                {/* Change Name */}
-                <VStack space="xs">
-                  <Text className="font-bold">Change Name</Text>
-                  <Input>
-                    <InputField 
-                      type="text" 
-                      placeholder="New Name"
-                      value={newName}
-                      onChangeText={(text) => setNewName(text)}
-                    />
-                  </Input>
-                </VStack>
+          <ModalBody className="mb-4 pt-4 pb-4">
+            <VStack space="lg">
+              {/* Change Avatar */}
+              <UploadAvatarButton label="Select New Avatar" onUploadComplete={onSave} />
 
-                {/* Change College */}
-                <VStack space="xs">
-                  <Text className="font-bold">Change College</Text>
-                  <Select
+              {/* Change Name */}
+              <VStack space="xs">
+                <Text className="font-bold">Change Name</Text>
+                <Input>
+                  <InputField
+                    type="text"
+                    placeholder="New Name"
+                    value={newName}
+                    onChangeText={(text) => setNewName(text)}
+                  />
+                </Input>
+              </VStack>
+
+              {/* Change College */}
+              <VStack space="xs">
+                <Text className="font-bold">Change College</Text>
+                <Select
                   onValueChange={(value) => setSelectedCollege(value)}
                   selectedValue={selectedCollege}
-                  >
-                    <SelectTrigger>
-                      <SelectInput placeholder="Select Option" className="flex-1"/>
-                      <SelectIcon as={ChevronDownIcon} />
-                    </SelectTrigger>
-                    <SelectPortal>
-                      <SelectBackdrop />
-                      <SelectContent>
-                        <SelectDragIndicatorWrapper>
-                          <SelectDragIndicator />
-                        </SelectDragIndicatorWrapper>
-                          <SelectItem className='justify-center' label="Select Option" value="Select" isDisabled={true}/>
-                        {collegeList.map((college) => (
-                          <SelectItem key={college} label={college} value={college} />
-                        ))}
-                      </SelectContent>
-                    </SelectPortal>
-                  </Select>
-                </VStack>
-
+                >
+                  <SelectTrigger>
+                    <SelectInput placeholder="Select Option" className="flex-1" />
+                    <SelectIcon as={ChevronDownIcon} />
+                  </SelectTrigger>
+                  <SelectPortal>
+                    <SelectBackdrop />
+                    <SelectContent>
+                      <SelectDragIndicatorWrapper>
+                        <SelectDragIndicator />
+                      </SelectDragIndicatorWrapper>
+                      <SelectItem
+                        className="justify-center"
+                        label="Select Option"
+                        value="Select"
+                        isDisabled={true}
+                      />
+                      {collegeList.map((college) => (
+                        <SelectItem key={college} label={college} value={college} />
+                      ))}
+                    </SelectContent>
+                  </SelectPortal>
+                </Select>
               </VStack>
-              
-            </ModalBody>
-            <ModalFooter>
-              <Button
-                variant="outline"
-                action="secondary"
-                onPress={() => {
-                  setShowModal(false)
-                }}
-              >
-                <ButtonText>Cancel</ButtonText>
-              </Button>
-              <Button
-                onPress={() => {
-                  handleSave()
-                }}
-              >
-                <ButtonText>Save Changes</ButtonText>
-              </Button>
-            </ModalFooter>
-          </ModalContent>
-        
+            </VStack>
+          </ModalBody>
+          <ModalFooter>
+            <Button
+              variant="outline"
+              action="secondary"
+              onPress={() => {
+                setShowModal(false);
+              }}
+            >
+              <ButtonText>Cancel</ButtonText>
+            </Button>
+            <Button
+              onPress={() => {
+                handleSave();
+              }}
+            >
+              <ButtonText>Save Changes</ButtonText>
+            </Button>
+          </ModalFooter>
+        </ModalContent>
       </Modal>
-
     </>
-
   );
-}
+};
 
 export default EditProfileButton;

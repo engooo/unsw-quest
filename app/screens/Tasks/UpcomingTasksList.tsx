@@ -1,14 +1,18 @@
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { addCurrentUserBadges, addCurrentUserPoints, completeUserIndividualTask } from "@/services/userService";
-import { Task } from "@/types/Task";
-import TaskCard from "./TaskCard/QuestTaskCard";
-import ShareTaskButton from "@/app/components/ShareOptions";
-import { completeSharedTask } from "@/services/sharedTaskService";
-import { processTaskCompletionStreak } from "@/services/streakService";
-import { ScrollView } from "react-native";
-import { Box } from "@/components/ui/box";
-import { PointActivity } from "@/constants/pointActivity";
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import {
+  addCurrentUserBadges,
+  addCurrentUserPoints,
+  completeUserIndividualTask,
+} from '@/services/userService';
+import { Task } from '@/types/Task';
+import TaskCard from './TaskCard/QuestTaskCard';
+import ShareTaskButton from '@/app/components/ShareOptions';
+import { completeSharedTask } from '@/services/sharedTaskService';
+import { processTaskCompletionStreak } from '@/services/streakService';
+import { ScrollView } from 'react-native';
+import { Box } from '@/components/ui/box';
+import { PointActivity } from '@/constants/pointActivity';
 
 interface UpcomingTasksListProps {
   tasks: Task[];
@@ -16,7 +20,11 @@ interface UpcomingTasksListProps {
   onStreakRefresh?: () => void;
 }
 
-export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh, onStreakRefresh }) => {
+export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
+  tasks,
+  onRefresh,
+  onStreakRefresh,
+}) => {
   if (tasks.length === 0) {
     return <Text>No upcoming tasks.</Text>;
   }
@@ -31,7 +39,11 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
               {...task}
               badges={task.badges ?? []}
               active={!task.complete}
-              taskButton={<Text className="bg-black rounded-full text-white font-semibold py-2 px-5">Complete</Text>}
+              taskButton={
+                <Text className="bg-black rounded-full text-white font-semibold py-2 px-5">
+                  Complete
+                </Text>
+              }
               onComplete={async () => {
                 if (task.shared) {
                   await completeSharedTask(task.id);
@@ -46,14 +58,16 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
                   await addCurrentUserBadges(task.badges);
                   alert(`You have collected the following badges: ${task.badges.join(', ')}!`);
                 }
-                
+
                 await processTaskCompletionStreak();
                 onStreakRefresh?.();
-                
+
                 onRefresh();
               }}
             >
-              {task.shared ? <ShareTaskButton taskId={task.id} ownerId={task.ownerId as string} /> : null}
+              {task.shared ? (
+                <ShareTaskButton taskId={task.id} ownerId={task.ownerId as string} />
+              ) : null}
             </TaskCard>
           ))}
         </VStack>

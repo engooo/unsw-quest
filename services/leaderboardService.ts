@@ -1,10 +1,10 @@
-import { PointActivity } from "@/constants/pointActivity";
-import { firestore, realTimeDB } from "@/firebaseConfig";
-import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
-import { User } from "@/types/User";
-import { getDay, getTerm, getWeek } from "@/utils/timeFilterHelpers";
-import { get, onValue, ref } from "firebase/database";
-import { collection, onSnapshot } from "firebase/firestore";
+import { PointActivity } from '@/constants/pointActivity';
+import { firestore, realTimeDB } from '@/firebaseConfig';
+import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
+import { User } from '@/types/User';
+import { getDay, getTerm, getWeek } from '@/utils/timeFilterHelpers';
+import { get, onValue, ref } from 'firebase/database';
+import { collection, onSnapshot } from 'firebase/firestore';
 
 /**
  * Retrieves the user's points from the all-time points leaderboard.
@@ -12,7 +12,9 @@ import { collection, onSnapshot } from "firebase/firestore";
  * @returns {Promise<number>} The user's points from the all-time leaderboard.
  */
 export const getUserFromAllTimePointsLeaderboard = async (userId: string): Promise<number> => {
-  const snapshot = await get(ref(realTimeDB, `leaderboards/allTime/users/${PointActivity.AllPoints}/${userId}`));
+  const snapshot = await get(
+    ref(realTimeDB, `leaderboards/allTime/users/${PointActivity.AllPoints}/${userId}`),
+  );
   if (!snapshot.exists()) {
     console.warn(`User with ID ${userId} does not exist in all-time leaderboard.`);
     return 0;
@@ -27,63 +29,62 @@ export const getUserFromAllTimePointsLeaderboard = async (userId: string): Promi
  * @returns {Function} - Unsubscribe function
  */
 export const subscribeToLeaderboard = (
-    timePeriod: string, 
-    callback: (users: User[]) => void,
-    activity: string,
+  timePeriod: string,
+  callback: (users: User[]) => void,
+  activity: string,
 ): (() => void) => {
-    const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/users/${activity}`);
-    const usersCollection = collection(firestore, "users");
-    
-    let leaderboardData: any = {};
-    let usersData: { [key: string]: User } = {};
-    let leaderboardUnsubscribe: (() => void) | null = null;
-    let usersUnsubscribe: (() => void) | null = null;
-    
-    const mergeAndCallback = () => {
-        
-        const mergedUsers: User[] = [];
-        
-        Object.keys(leaderboardData).forEach(uid => {
-            const userData = usersData[uid];
-            if (userData) {
-                mergedUsers.push({
-                    ...userData,
-                    points: leaderboardData[uid].points || 0
-                });
-            } else {
-                console.log(`No user data found for uid: ${uid}`);
-            }
+  const leaderboardRef = ref(realTimeDB, `leaderboards/${timePeriod}/users/${activity}`);
+  const usersCollection = collection(firestore, 'users');
+
+  let leaderboardData: any = {};
+  let usersData: { [key: string]: User } = {};
+  let leaderboardUnsubscribe: (() => void) | null = null;
+  let usersUnsubscribe: (() => void) | null = null;
+
+  const mergeAndCallback = () => {
+    const mergedUsers: User[] = [];
+
+    Object.keys(leaderboardData).forEach((uid) => {
+      const userData = usersData[uid];
+      if (userData) {
+        mergedUsers.push({
+          ...userData,
+          points: leaderboardData[uid].points || 0,
         });
-        
-        callback(mergedUsers);
-    };
-    
-    leaderboardUnsubscribe = onValue(leaderboardRef, (snapshot) => {
-        if (snapshot.exists()) {
-            leaderboardData = snapshot.val();
-        } else {
-            leaderboardData = {};
-        }
-        mergeAndCallback();
+      } else {
+        console.log(`No user data found for uid: ${uid}`);
+      }
     });
-    
-    usersUnsubscribe = onSnapshot(usersCollection, (snapshot) => {
-        usersData = {};
-        snapshot.forEach((doc) => {
-            const userData = doc.data() as Omit<User, "id">;
-            usersData[doc.id] = { id: doc.id, ...userData };
-        });
-        mergeAndCallback();
+
+    callback(mergedUsers);
+  };
+
+  leaderboardUnsubscribe = onValue(leaderboardRef, (snapshot) => {
+    if (snapshot.exists()) {
+      leaderboardData = snapshot.val();
+    } else {
+      leaderboardData = {};
+    }
+    mergeAndCallback();
+  });
+
+  usersUnsubscribe = onSnapshot(usersCollection, (snapshot) => {
+    usersData = {};
+    snapshot.forEach((doc) => {
+      const userData = doc.data() as Omit<User, 'id'>;
+      usersData[doc.id] = { id: doc.id, ...userData };
     });
-    
-    return () => {
-        if (leaderboardUnsubscribe) {
-            leaderboardUnsubscribe();
-        }
-        if (usersUnsubscribe) {
-            usersUnsubscribe();
-        }
-    };
+    mergeAndCallback();
+  });
+
+  return () => {
+    if (leaderboardUnsubscribe) {
+      leaderboardUnsubscribe();
+    }
+    if (usersUnsubscribe) {
+      usersUnsubscribe();
+    }
+  };
 };
 
 /**
@@ -123,9 +124,12 @@ export const subscribeToCollegeLeaderboard = (
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToDailyLeaderboard = (callback: (users: User[]) => void, activity: string): (() => void) => {
-    const day = getDay();
-    return subscribeToLeaderboard(day, callback, activity);
+export const subscribeToDailyLeaderboard = (
+  callback: (users: User[]) => void,
+  activity: string,
+): (() => void) => {
+  const day = getDay();
+  return subscribeToLeaderboard(day, callback, activity);
 };
 
 /**
@@ -133,9 +137,12 @@ export const subscribeToDailyLeaderboard = (callback: (users: User[]) => void, a
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToDailyCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void, activity: string): (() => void) => {
-    const day = getDay();
-    return subscribeToCollegeLeaderboard(day, callback, activity);
+export const subscribeToDailyCollegeLeaderboard = (
+  callback: (colleges: CollegeLeaderboard[]) => void,
+  activity: string,
+): (() => void) => {
+  const day = getDay();
+  return subscribeToCollegeLeaderboard(day, callback, activity);
 };
 
 /**
@@ -143,9 +150,12 @@ export const subscribeToDailyCollegeLeaderboard = (callback: (colleges: CollegeL
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToWeeklyLeaderboard = (callback: (users: User[]) => void, activity: string): (() => void) => {
-    const week = getWeek();
-    return subscribeToLeaderboard(week, callback, activity);
+export const subscribeToWeeklyLeaderboard = (
+  callback: (users: User[]) => void,
+  activity: string,
+): (() => void) => {
+  const week = getWeek();
+  return subscribeToLeaderboard(week, callback, activity);
 };
 
 /**
@@ -153,9 +163,12 @@ export const subscribeToWeeklyLeaderboard = (callback: (users: User[]) => void, 
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToWeeklyCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void, activity: string): (() => void) => {
-    const week = getWeek();
-    return subscribeToCollegeLeaderboard(week, callback, activity);
+export const subscribeToWeeklyCollegeLeaderboard = (
+  callback: (colleges: CollegeLeaderboard[]) => void,
+  activity: string,
+): (() => void) => {
+  const week = getWeek();
+  return subscribeToCollegeLeaderboard(week, callback, activity);
 };
 
 /**
@@ -163,9 +176,12 @@ export const subscribeToWeeklyCollegeLeaderboard = (callback: (colleges: College
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToTermLeaderboard = (callback: (users: User[]) => void, activity: string): (() => void) => {
-    const term = getTerm();
-    return subscribeToLeaderboard(term, callback, activity);
+export const subscribeToTermLeaderboard = (
+  callback: (users: User[]) => void,
+  activity: string,
+): (() => void) => {
+  const term = getTerm();
+  return subscribeToLeaderboard(term, callback, activity);
 };
 
 /**
@@ -173,9 +189,12 @@ export const subscribeToTermLeaderboard = (callback: (users: User[]) => void, ac
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToTermCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void, activity: string): (() => void) => {
-    const term = getTerm();
-    return subscribeToCollegeLeaderboard(term, callback, activity);
+export const subscribeToTermCollegeLeaderboard = (
+  callback: (colleges: CollegeLeaderboard[]) => void,
+  activity: string,
+): (() => void) => {
+  const term = getTerm();
+  return subscribeToCollegeLeaderboard(term, callback, activity);
 };
 
 /**
@@ -183,8 +202,11 @@ export const subscribeToTermCollegeLeaderboard = (callback: (colleges: CollegeLe
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToAllTimeLeaderboard = (callback: (users: User[]) => void, activity: string): (() => void) => {
-    return subscribeToLeaderboard('allTime', callback, activity);
+export const subscribeToAllTimeLeaderboard = (
+  callback: (users: User[]) => void,
+  activity: string,
+): (() => void) => {
+  return subscribeToLeaderboard('allTime', callback, activity);
 };
 
 /**
@@ -192,6 +214,9 @@ export const subscribeToAllTimeLeaderboard = (callback: (users: User[]) => void,
  * @param {Function} callback - Callback function to handle updates
  * @returns {Function} - Unsubscribe function
  */
-export const subscribeToAllTimeCollegeLeaderboard = (callback: (colleges: CollegeLeaderboard[]) => void, activity: string): (() => void) => {
-    return subscribeToCollegeLeaderboard('allTime', callback, activity);
+export const subscribeToAllTimeCollegeLeaderboard = (
+  callback: (colleges: CollegeLeaderboard[]) => void,
+  activity: string,
+): (() => void) => {
+  return subscribeToCollegeLeaderboard('allTime', callback, activity);
 };

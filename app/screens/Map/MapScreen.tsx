@@ -1,15 +1,14 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { LatLng, Polygon, Region } from 'react-native-maps';
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as Location from 'expo-location';
-import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   addCurrentUserBadges,
   addCurrentUserPoints,
   getCurrentUserVisitedLocations,
-  setCurrentUserVisitedLocations
+  setCurrentUserVisitedLocations,
 } from '@/services/userService';
 import LocationData from '../../../constants/LocationData';
 import {
@@ -19,7 +18,7 @@ import {
   EXPLORER_BADGE,
   is_visited,
   isPointInPolygon,
-  UNSW_REGION
+  UNSW_REGION,
 } from './mapUtils';
 import InfoModal from './InfoModal';
 import MapScreenHeader from './MapScreenHeader';
@@ -36,23 +35,23 @@ import { getBuildingImage } from './buildingImageMap';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
-  const [userLocation, setUserLocation] = useState<LatLng | null>(null);
+  const [, setUserLocation] = useState<LatLng | null>(null);
   const [currentBuilding, setCurrentBuilding] = useState<LocationData | null>(null);
   const locationIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const [canUnlock, setCanUnlock] = useState(false);
   const [showInfoModal, setShowInfoModal] = useState(false);
   const isAnimatingRef = useRef(false);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [visited, setVisited] = useState<string[]>([])
-  const [overlappingBuildings, setOverlappingBuildings] = useState<LocationData[]>([])
+  const [visited, setVisited] = useState<string[]>([]);
+  const [overlappingBuildings, setOverlappingBuildings] = useState<LocationData[]>([]);
   const [showRewardModal, setShowRewardModal] = useState(false);
   const [locationPermissionGranted, setLocationPermissionGranted] = useState<boolean>(false);
   const [rewardData, setRewardData] = useState<{
-    location: LocationData,
-    points: number,
-    isAllUnlocked?: boolean,
-    basePoints?: number,
-    bonusPoints?: number
+    location: LocationData;
+    points: number;
+    isAllUnlocked?: boolean;
+    basePoints?: number;
+    bonusPoints?: number;
   } | null>(null);
   const [showBuildingInfoModal, setShowBuildingInfoModal] = useState(false);
   const [selectedBuildingInfo, setSelectedBuildingInfo] = useState<{
@@ -127,10 +126,12 @@ const MapScreen = () => {
             };
 
             // Only update if location actually changed
-            setUserLocation(prevLocation => {
-              if (prevLocation &&
+            setUserLocation((prevLocation) => {
+              if (
+                prevLocation &&
                 (Math.abs(newLocation.latitude - prevLocation.latitude) > 0.00001 ||
-                  Math.abs(newLocation.longitude - prevLocation.longitude) > 0.00001)) {
+                  Math.abs(newLocation.longitude - prevLocation.longitude) > 0.00001)
+              ) {
                 checkUserInBuilding(newLocation);
                 return newLocation;
               }
@@ -157,14 +158,14 @@ const MapScreen = () => {
           animationTimeoutRef.current = null;
         }
       };
-    }, [])
+    }, []),
   );
 
   // Check if user is inside any building
   const checkUserInBuilding = (userPos: LatLng) => {
-    let insideBuildings = []
+    let insideBuildings = [];
     for (const building of buildingData) {
-      if (isPointInPolygon(userPos, building.coordinates)) insideBuildings.push(building)
+      if (isPointInPolygon(userPos, building.coordinates)) insideBuildings.push(building);
     }
 
     if (insideBuildings.length > 0) {
@@ -200,33 +201,32 @@ const MapScreen = () => {
       points: totalPoints,
       isAllUnlocked,
       basePoints,
-      bonusPoints: isAllUnlocked ? 500 : 0
+      bonusPoints: isAllUnlocked ? 500 : 0,
     });
     setShowRewardModal(true);
 
     // Award points
-    await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap)
-      .catch(() => {
-        alert('Failed to award points. Please try again later.');
-      });
+    await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap).catch(() => {
+      alert('Failed to award points. Please try again later.');
+    });
 
     // Award badge if all buildings unlocked
     if (isAllUnlocked) {
-      await addCurrentUserBadges([EXPLORER_BADGE])
-        .catch(() => {
-          alert('Failed to award badge. Please try again later.');
-        });
+      await addCurrentUserBadges([EXPLORER_BADGE]).catch(() => {
+        alert('Failed to award badge. Please try again later.');
+      });
     }
-  }
+  };
 
   const handleUnlockBuilding = () => {
     if (currentBuilding && canUnlock) {
       setCanUnlock(false);
       setCurrentUserVisitedLocations([...visited, currentBuilding.name])
         .then(() => {
-          setVisited(prev => [...prev, currentBuilding.name]);
+          setVisited((prev) => [...prev, currentBuilding.name]);
           applyRewards(currentBuilding);
-        }).catch(() => {
+        })
+        .catch(() => {
           alert('Failed to unlock building. Please try again later.');
           setCanUnlock(true);
         });
@@ -267,9 +267,7 @@ const MapScreen = () => {
   return (
     <SafeAreaView className="flex-1">
       <MapScreenHeader setShowInfoModal={setShowInfoModal} />
-      {locationPermissionGranted === false && (
-        <PermissionError />
-      )}
+      {locationPermissionGranted === false && <PermissionError />}
 
       <View className="relative flex-1">
         <MapView
@@ -290,8 +288,8 @@ const MapScreen = () => {
               strokeWidth={2}
               tappable={true}
               onPress={() => {
-                console.log(location.name)
-                const info = buildingInfo.find(b => b.name === location.name);
+                console.log(location.name);
+                const info = buildingInfo.find((b) => b.name === location.name);
                 if (info) {
                   const imageSource = getBuildingImage(info.image);
                   setSelectedBuildingInfo({ ...info, image: imageSource });
@@ -301,25 +299,22 @@ const MapScreen = () => {
             />
           ))}
         </MapView>
-        
+
         {locationPermissionGranted === true && (
           <>
             <ProgressBar visited={visited} buildingData={buildingData} />
-            {canUnlock ?
+            {canUnlock ? (
               <UnlockButton
                 currentBuilding={currentBuilding}
                 handleUnlockBuilding={handleUnlockBuilding}
               />
-              :
+            ) : (
               <ExplorePrompt isAllUnlocked={visited.length >= buildingData.length} />
-            }
+            )}
           </>
         )}
       </View>
-      <InfoModal
-        showInfoModal={showInfoModal}
-        setShowInfoModal={setShowInfoModal}
-      />
+      <InfoModal showInfoModal={showInfoModal} setShowInfoModal={setShowInfoModal} />
       <BuildingInfoModal
         isOpen={showBuildingInfoModal}
         onClose={() => setShowBuildingInfoModal(false)}

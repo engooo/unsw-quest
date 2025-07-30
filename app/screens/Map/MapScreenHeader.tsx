@@ -1,8 +1,8 @@
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
-import { router } from "expo-router";
-import { ArrowLeft, Info } from "lucide-react-native";
-import { TouchableOpacity, View } from "react-native";
+import { Heading } from '@/components/ui/heading';
+import { Text } from '@/components/ui/text';
+import { router } from 'expo-router';
+import { ArrowLeft, Info } from 'lucide-react-native';
+import { TouchableOpacity, View } from 'react-native';
 
 interface MapScreenHeaderProps {
   setShowInfoModal: (show: boolean) => void;
@@ -18,12 +18,8 @@ const MapScreenHeader = ({ setShowInfoModal }: MapScreenHeaderProps) => {
         <ArrowLeft size={24} color="#374151" />
       </TouchableOpacity>
       <View className="flex-1 items-center">
-        <Heading className="text-2xl font-bold text-gray-800">
-          Journey Map
-        </Heading>
-        <Text className="text-sm text-gray-600 mt-1">
-          Explore UNSW Campus
-        </Text>
+        <Heading className="text-2xl font-bold text-gray-800">Journey Map</Heading>
+        <Text className="text-sm text-gray-600 mt-1">Explore UNSW Campus</Text>
       </View>
       <TouchableOpacity
         onPress={() => setShowInfoModal(true)}
@@ -33,6 +29,6 @@ const MapScreenHeader = ({ setShowInfoModal }: MapScreenHeaderProps) => {
       </TouchableOpacity>
     </View>
   );
-}
+};
 
 export default MapScreenHeader;

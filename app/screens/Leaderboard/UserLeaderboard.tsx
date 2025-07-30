@@ -1,9 +1,12 @@
-import React from "react";
-import { FlatList } from "react-native";
-import LeaderboardRow from "./LeaderboardRow";
-import { User } from "@/types/User";
+import React from 'react';
+import { FlatList } from 'react-native';
+import LeaderboardRow from './LeaderboardRow';
+import { User } from '@/types/User';
 
-const UserLeaderBoard: React.FC<{ users: User[], displayCollege?: boolean }> = ({ users, displayCollege = false }) => {
+const UserLeaderBoard: React.FC<{ users: User[]; displayCollege?: boolean }> = ({
+  users,
+  displayCollege = false,
+}) => {
   return (
     <FlatList
       data={users}

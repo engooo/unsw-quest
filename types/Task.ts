@@ -1,7 +1,7 @@
 // Task template for UNSW Quest
 
-import { Timestamp } from "firebase/firestore";
-import { Tag } from "./Tag";
+import { Timestamp } from 'firebase/firestore';
+import { Tag } from './Tag';
 
 export interface Task {
   id: string;
@@ -19,10 +19,10 @@ export interface Task {
 }
 
 export const exampleTask: Task = {
-  id: "example-task-1",
-  title: "Example Task",
-  description: "This is an example task description.",
-  dueDate: Timestamp.fromDate(new Date("2023-12-31")),
+  id: 'example-task-1',
+  title: 'Example Task',
+  description: 'This is an example task description.',
+  dueDate: Timestamp.fromDate(new Date('2023-12-31')),
   complete: false,
-  tags: ["Quest Challenge", "O-Week"]
+  tags: ['Quest Challenge', 'O-Week'],
 };

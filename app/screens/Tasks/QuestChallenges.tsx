@@ -1,11 +1,11 @@
-import { VStack } from "@/components/ui/vstack";
-import QuestTaskCard from "./TaskCard/QuestTaskCard";
-import { Task } from "@/types/Task";
-import { Text } from "@/components/ui/text";
-import { subscribUserToQuestChallenge } from "@/services/userService";
-import { SubscribedQuestChallenge } from "@/types/QuestChallenge";
-import { ScrollView } from "react-native";
-import { Box } from "@/components/ui/box";
+import { VStack } from '@/components/ui/vstack';
+import QuestTaskCard from './TaskCard/QuestTaskCard';
+import { Task } from '@/types/Task';
+import { Text } from '@/components/ui/text';
+import { subscribUserToQuestChallenge } from '@/services/userService';
+import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
+import { ScrollView } from 'react-native';
+import { Box } from '@/components/ui/box';
 
 interface QuestChallengesListProps {
   allQuests: Task[];
@@ -13,7 +13,11 @@ interface QuestChallengesListProps {
   onRefresh: () => void;
 }
 
-export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({ allQuests, subscribedQuestChallenges, onRefresh }) => {
+export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({
+  allQuests,
+  subscribedQuestChallenges,
+  onRefresh,
+}) => {
   if (allQuests.length === 0) {
     return <Text>No quest challenges available.</Text>;
   }
@@ -27,17 +31,16 @@ export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({ allQue
               key={challenge.id}
               {...challenge}
               badges={challenge.badges ?? []}
-              active={!subscribedQuestChallenges.some(
-              (sc) => sc.id === challenge.id
-              )}
+              active={!subscribedQuestChallenges.some((sc) => sc.id === challenge.id)}
               taskButton={
                 <Text className="bg-black rounded-full text-white font-semibold py-2 px-5">
-                  {!subscribedQuestChallenges.some(
-                  (sc) => sc.id === challenge.id
-                  ) ? <>Accept</> : <>Accepted</>
-                  }
+                  {!subscribedQuestChallenges.some((sc) => sc.id === challenge.id) ? (
+                    <>Accept</>
+                  ) : (
+                    <>Accepted</>
+                  )}
                 </Text>
-                }
+              }
               onComplete={async () => {
                 await subscribUserToQuestChallenge(challenge.id);
                 onRefresh();

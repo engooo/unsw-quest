@@ -18,11 +18,12 @@ export interface ResourceCardProps {
 // Example Resource Card
 export const exampleResourceCard: ResourceCardProps = {
   title: 'Example Resource',
-  description: 'This is an example description that I am intentionally dragging out to demonstrate the truncated functionality we have for long desriptions',
+  description:
+    'This is an example description that I am intentionally dragging out to demonstrate the truncated functionality we have for long desriptions',
   link: 'https://www.unsw.edu.au/study/help',
   phone: '0412345678',
-  category: ResourceCategory.Wellbeing
-}
+  category: ResourceCategory.Wellbeing,
+};
 
 export const selectResourceCategory = (category: ResourceCategory) => {
   //TODO: ADD OTHER CATEGORIES AND A BACKROUNG COLOR FOR THEM
@@ -36,4 +37,4 @@ export const selectResourceCategory = (category: ResourceCategory) => {
     default:
       return 'bg-white';
   }
-}
+};

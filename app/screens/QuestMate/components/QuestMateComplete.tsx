@@ -1,11 +1,11 @@
-import React from "react";
-import { Box } from "@/components/ui/box";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { Button, ButtonText } from "@/components/ui/button";
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import React from 'react';
+import { Box } from '@/components/ui/box';
+import { Heading } from '@/components/ui/heading';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { Button, ButtonText } from '@/components/ui/button';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 const QuestMateComplete = () => {
   const router = useRouter();
@@ -36,9 +36,7 @@ const QuestMateComplete = () => {
           onPress={() => router.back()}
           className="mt-8 h-14 px-6 bg-white rounded-2xl justify-center items-center"
         >
-          <ButtonText className="text-purple-700 text-base font-semibold ">
-            Return Home
-          </ButtonText>
+          <ButtonText className="text-purple-700 text-base font-semibold ">Return Home</ButtonText>
         </Button>
       </VStack>
     </Box>

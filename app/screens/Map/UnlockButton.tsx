@@ -1,6 +1,6 @@
-import { Text } from "@/components/ui/text";
-import { TouchableOpacity, View } from "react-native";
-import LocationData from "../../../constants/LocationData";
+import { Text } from '@/components/ui/text';
+import { TouchableOpacity, View } from 'react-native';
+import LocationData from '../../../constants/LocationData';
 
 interface UnlockButtonProps {
   currentBuilding: LocationData | null;
@@ -20,6 +20,6 @@ const UnlockButton = ({ currentBuilding, handleUnlockBuilding }: UnlockButtonPro
       </TouchableOpacity>
     </View>
   );
-}
+};
 
 export default UnlockButton;

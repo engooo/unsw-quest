@@ -1,20 +1,39 @@
-import React, { useState } from "react";
-import { Platform, TouchableOpacity } from "react-native";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { Modal, ModalBackdrop, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter } from "@/components/ui/modal";
-import { Box } from "@/components/ui/box";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { HStack } from "@/components/ui/hstack";
-import { Button, ButtonText } from "@/components/ui/button";
-import { Input, InputField } from "@/components/ui/input";
-import { Select, SelectTrigger, SelectInput, SelectIcon, SelectPortal, SelectBackdrop, SelectContent, SelectDragIndicatorWrapper, SelectDragIndicator, SelectItem } from "@/components/ui/select";
-import { Icon } from "@/components/ui/icon";
-import { ChevronDownIcon, XIcon, CalendarIcon, ClockIcon } from "lucide-react-native";
-import { Event } from "@/types/Event";
-import { College } from "@/types/College";
-import { collegeList } from "@/constants/CollegeList";
-import { createEvent } from "@/services/eventService";
+import React, { useState } from 'react';
+import { Platform, TouchableOpacity } from 'react-native';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import {
+  Modal,
+  ModalBackdrop,
+  ModalContent,
+  ModalHeader,
+  ModalCloseButton,
+  ModalBody,
+  ModalFooter,
+} from '@/components/ui/modal';
+import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Button, ButtonText } from '@/components/ui/button';
+import { Input, InputField } from '@/components/ui/input';
+import {
+  Select,
+  SelectTrigger,
+  SelectInput,
+  SelectIcon,
+  SelectPortal,
+  SelectBackdrop,
+  SelectContent,
+  SelectDragIndicatorWrapper,
+  SelectDragIndicator,
+  SelectItem,
+} from '@/components/ui/select';
+import { Icon } from '@/components/ui/icon';
+import { ChevronDownIcon, XIcon, CalendarIcon, ClockIcon } from 'lucide-react-native';
+import { Event } from '@/types/Event';
+import { College } from '@/types/College';
+import { collegeList } from '@/constants/CollegeList';
+import { createEvent } from '@/services/eventService';
 
 interface CreateEventModalProps {
   isOpen: boolean;
@@ -23,19 +42,19 @@ interface CreateEventModalProps {
   userCollege?: College;
 }
 
-const CreateEventModal: React.FC<CreateEventModalProps> = ({ 
-  isOpen, 
-  onClose, 
+const CreateEventModal: React.FC<CreateEventModalProps> = ({
+  isOpen,
+  onClose,
   onEventCreated,
-  userCollege 
+  userCollege,
 }) => {
   const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    location: "",
-    tags: "",
-    college: userCollege || "",
-    reward: ""
+    title: '',
+    description: '',
+    location: '',
+    tags: '',
+    college: userCollege || '',
+    reward: '',
   });
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -47,34 +66,34 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     const newErrors: Record<string, string> = {};
 
     if (!formData.title.trim()) {
-      newErrors.title = "Event title is required";
+      newErrors.title = 'Event title is required';
     }
 
     if (!formData.description.trim()) {
-      newErrors.description = "Description is required";
+      newErrors.description = 'Description is required';
     }
 
     if (!formData.location.trim()) {
-      newErrors.location = "Location is required";
+      newErrors.location = 'Location is required';
     }
 
     const now = new Date();
     if (selectedDate <= now) {
-      newErrors.datetime = "Event date and time must be in the future";
+      newErrors.datetime = 'Event date and time must be in the future';
     }
 
     if (!formData.tags.trim()) {
-      newErrors.tags = "At least one tag is required";
+      newErrors.tags = 'At least one tag is required';
     }
 
     if (!formData.college.trim()) {
-      newErrors.college = "College selection is required";
+      newErrors.college = 'College selection is required';
     }
 
     if (!formData.reward.trim()) {
-      newErrors.reward = "Quest rewards are required";
+      newErrors.reward = 'Quest rewards are required';
     } else if (isNaN(Number(formData.reward)) || Number(formData.reward) <= 0) {
-      newErrors.reward = "Quest rewards must be a positive number";
+      newErrors.reward = 'Quest rewards must be a positive number';
     }
 
     setErrors(newErrors);
@@ -89,7 +108,10 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      const tags = formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+      const tags = formData.tags
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter((tag) => tag.length > 0);
 
       const newEvent: Event = {
         title: formData.title,
@@ -99,14 +121,14 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
         members: [],
         tags,
         reward: Number(formData.reward),
-        college: formData.college as College
+        college: formData.college as College,
       };
 
       await createEvent(newEvent);
       onEventCreated();
       handleClose();
     } catch (error) {
-      console.error("Error creating event:", error);
+      console.error('Error creating event:', error);
     } finally {
       setIsSubmitting(false);
     }
@@ -114,12 +136,12 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
   const handleClose = () => {
     setFormData({
-      title: "",
-      description: "",
-      location: "",
-      tags: "",
-      college: userCollege || "",
-      reward: ""
+      title: '',
+      description: '',
+      location: '',
+      tags: '',
+      college: userCollege || '',
+      reward: '',
     });
     setSelectedDate(new Date());
     setShowDatePicker(false);
@@ -130,9 +152,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
   };
 
   const updateFormData = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: "" }));
+      setErrors((prev) => ({ ...prev, [field]: '' }));
     }
   };
 
@@ -141,7 +163,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     if (selectedDate) {
       setSelectedDate(selectedDate);
       if (errors.datetime) {
-        setErrors(prev => ({ ...prev, datetime: "" }));
+        setErrors((prev) => ({ ...prev, datetime: '' }));
       }
     }
   };
@@ -154,7 +176,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
       newDateTime.setMinutes(selectedTime.getMinutes());
       setSelectedDate(newDateTime);
       if (errors.datetime) {
-        setErrors(prev => ({ ...prev, datetime: "" }));
+        setErrors((prev) => ({ ...prev, datetime: '' }));
       }
     }
   };
@@ -163,7 +185,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     return date.toLocaleDateString('en-AU', {
       year: 'numeric',
       month: '2-digit',
-      day: '2-digit'
+      day: '2-digit',
     });
   };
 
@@ -171,7 +193,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     return date.toLocaleTimeString('en-AU', {
       hour: '2-digit',
       minute: '2-digit',
-      hour12: false
+      hour12: false,
     });
   };
 
@@ -205,7 +227,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
               <HStack className="gap-4">
                 <VStack className="gap-2 flex-1">
                   <TouchableOpacity onPress={() => setShowDatePicker(true)}>
-                    <Box className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}>
+                    <Box
+                      className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}
+                    >
                       <Text className="text-gray-700">{formatDate(selectedDate)}</Text>
                       <Icon as={CalendarIcon} className="w-4 h-4 text-gray-500" />
                     </Box>
@@ -214,7 +238,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
                 <VStack className="gap-2 flex-1">
                   <TouchableOpacity onPress={() => setShowTimePicker(true)}>
-                    <Box className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}>
+                    <Box
+                      className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}
+                    >
                       <Text className="text-gray-700">{formatTime(selectedDate)}</Text>
                       <Icon as={ClockIcon} className="w-4 h-4 text-gray-500" />
                     </Box>
@@ -245,7 +271,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
             <VStack className="gap-2">
               <Text className="text-sm font-medium text-gray-700">Description *</Text>
-              <Input className={`border ${errors.description ? 'border-red-500' : 'border-gray-300'}`}>
+              <Input
+                className={`border ${errors.description ? 'border-red-500' : 'border-gray-300'}`}
+              >
                 <InputField
                   placeholder="Enter event description"
                   value={formData.description}
@@ -254,7 +282,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   numberOfLines={3}
                 />
               </Input>
-              {errors.description && <Text className="text-sm text-red-500">{errors.description}</Text>}
+              {errors.description && (
+                <Text className="text-sm text-red-500">{errors.description}</Text>
+              )}
             </VStack>
 
             <VStack className="gap-2">
@@ -287,7 +317,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 selectedValue={formData.college}
                 onValueChange={(value) => updateFormData('college', value)}
               >
-                <SelectTrigger className={`border ${errors.college ? 'border-red-500' : 'border-gray-300'}`}>
+                <SelectTrigger
+                  className={`border ${errors.college ? 'border-red-500' : 'border-gray-300'}`}
+                >
                   <SelectInput placeholder="Select college" />
                   <SelectIcon className="mr-3">
                     <Icon as={ChevronDownIcon} />
@@ -328,13 +360,9 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
             <Button variant="outline" onPress={handleClose} disabled={isSubmitting}>
               <ButtonText>Cancel</ButtonText>
             </Button>
-            <Button 
-              className="bg-black" 
-              onPress={handleSubmit}
-              disabled={isSubmitting}
-            >
+            <Button className="bg-black" onPress={handleSubmit} disabled={isSubmitting}>
               <ButtonText className="text-white">
-                {isSubmitting ? "Creating..." : "Create Event"}
+                {isSubmitting ? 'Creating...' : 'Create Event'}
               </ButtonText>
             </Button>
           </HStack>

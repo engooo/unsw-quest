@@ -1,12 +1,12 @@
-import { Box } from "@/components/ui/box";
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { getCurrentUserStreakData } from "@/services/streakService";
-import { Ionicons } from "@expo/vector-icons";
-import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useState, useEffect } from "react";
-import { Pressable } from "react-native";
+import { Box } from '@/components/ui/box';
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { getCurrentUserStreakData } from '@/services/streakService';
+import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useState, useEffect } from 'react';
+import { Pressable } from 'react-native';
 
 interface StreakCardProps {
   onPress?: () => void;
@@ -21,14 +21,14 @@ const StreakCard: React.FC<StreakCardProps> = ({ onPress, refreshTrigger }) => {
     const loadData = async () => {
       try {
         const streakData = await getCurrentUserStreakData();
-        
+
         setCurrentStreak(streakData.currentStreak);
         setStreakGoal(streakData.streakGoal);
       } catch (error) {
-        console.error("Error fetching streak data:", error);
+        console.error('Error fetching streak data:', error);
       }
     };
-    
+
     loadData();
   }, []);
 
@@ -45,13 +45,13 @@ const StreakCard: React.FC<StreakCardProps> = ({ onPress, refreshTrigger }) => {
   const daysUntilGoal = Math.max(0, streakGoal - currentStreak);
 
   const getStreakIcon = () => {
-    if (currentStreak >= streakGoal) return "flame";
-    return "calendar";
+    if (currentStreak >= streakGoal) return 'flame';
+    return 'calendar';
   };
 
   const getStreakColor = () => {
-    if (currentStreak >= streakGoal) return "#FF6B35";
-    return "#4ECDC4";
+    if (currentStreak >= streakGoal) return '#FF6B35';
+    return '#4ECDC4';
   };
 
   return (
@@ -60,16 +60,12 @@ const StreakCard: React.FC<StreakCardProps> = ({ onPress, refreshTrigger }) => {
         <VStack className="gap-3">
           <HStack className="justify-between items-center">
             <HStack className="items-center gap-2">
-              <Box 
+              <Box
                 className={`rounded-full p-2 ${
                   currentStreak >= streakGoal ? 'bg-orange-100' : 'bg-teal-100'
                 }`}
               >
-                <Ionicons 
-                  name={getStreakIcon()} 
-                  size={20} 
-                  color={getStreakColor()} 
-                />
+                <Ionicons name={getStreakIcon()} size={20} color={getStreakColor()} />
               </Box>
               <VStack>
                 <Text className="text-lg font-bold">
@@ -82,16 +78,14 @@ const StreakCard: React.FC<StreakCardProps> = ({ onPress, refreshTrigger }) => {
 
           <VStack className="gap-1">
             <HStack className="justify-between">
-              <Text className="text-xs text-gray-500">
-                Progress to {streakGoal} days
-              </Text>
+              <Text className="text-xs text-gray-500">Progress to {streakGoal} days</Text>
               <Text className="text-xs text-gray-500">
                 {daysUntilGoal} day{daysUntilGoal !== 1 ? 's' : ''} to go
               </Text>
             </HStack>
-            
+
             <Box className="h-2 bg-gray-200 rounded-full overflow-hidden">
-              <Box 
+              <Box
                 className={`h-full rounded-full transition-all duration-300 ${
                   currentStreak >= streakGoal ? 'bg-orange-400' : 'bg-teal-400'
                 }`}
@@ -102,9 +96,8 @@ const StreakCard: React.FC<StreakCardProps> = ({ onPress, refreshTrigger }) => {
 
           <Text className="text-xs text-center text-gray-600">
             {currentStreak >= streakGoal
-              ? "Goal achieved! Keep going for bonus rewards!"
-              : `Complete ${daysUntilGoal} more day${daysUntilGoal !== 1 ? 's' : ''} for your next reward!`
-            }
+              ? 'Goal achieved! Keep going for bonus rewards!'
+              : `Complete ${daysUntilGoal} more day${daysUntilGoal !== 1 ? 's' : ''} for your next reward!`}
           </Text>
         </VStack>
       </Box>

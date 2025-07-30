@@ -1,14 +1,17 @@
-import { HStack } from "@/components/ui/hstack";
-import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
-import { getCurrentUserCollege } from "@/services/userService";
-import { CollegeLeaderboard } from "@/types/CollegeLeaderboard";
-import { useFocusEffect } from "expo-router";
-import React, { useCallback, useState } from "react";
+import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
+import { VStack } from '@/components/ui/vstack';
+import { getCurrentUserCollege } from '@/services/userService';
+import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useState } from 'react';
 
-const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: number }> = ({ college, rank}) => {
+const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard; rank: number }> = ({
+  college,
+  rank,
+}) => {
   const [userCollege, setUserCollege] = useState<string>('');
-    
+
   const refreshUserCollege = useCallback(async () => {
     try {
       setUserCollege(await getCurrentUserCollege());
@@ -16,11 +19,11 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: numbe
       console.error("Error fetching user's college:", error);
     }
   }, []);
-  
+
   useFocusEffect(
     useCallback(() => {
       refreshUserCollege();
-    }, [refreshUserCollege])
+    }, [refreshUserCollege]),
   );
 
   return (
@@ -29,27 +32,17 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard, rank: numbe
         college.name === userCollege ? 'border-2 border-blue-500' : ''
       }`}
     >
-
       <HStack className="items-center">
-        <Text className="text-lg font-semibold w-6 text-right mr-3">
-          {rank}
-        </Text>
+        <Text className="text-lg font-semibold w-6 text-right mr-3">{rank}</Text>
 
         <VStack className="flex-shrink max-w-[220px]">
-          <Text
-            size="lg"
-            className="font-extrabold"
-            numberOfLines={2}
-          >
+          <Text size="lg" className="font-extrabold" numberOfLines={2}>
             {college.name}
           </Text>
         </VStack>
       </HStack>
-      
-      <Text className="text-base font-semibold text-right ml-2">
-        {college.points} pts
-      </Text>
 
+      <Text className="text-base font-semibold text-right ml-2">{college.points} pts</Text>
     </HStack>
   );
 };

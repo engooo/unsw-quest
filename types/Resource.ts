@@ -7,7 +7,7 @@ export interface Resource {
 }
 
 export const exampleResource: Resource = {
-  title: "Example Resource",
-  description: "Description of example resouce",
-  href: "/"
-}
+  title: 'Example Resource',
+  description: 'Description of example resouce',
+  href: '/',
+};
