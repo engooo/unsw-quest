@@ -1,6 +1,5 @@
 // Event template for UNSW Quest
 import { exampleUserId, UserId } from "./UserId";
-import { exampleReward, Reward } from "./Reward";
 import { exampleTag, Tag } from "./Tag";
 
 export interface Event {
@@ -10,7 +9,7 @@ export interface Event {
   date: Date;
   members: UserId[];
   tags: Tag[];
-  rewards: Reward[];
+  reward: number;
 }
 
 export const exampleEvent: Event = {
@@ -20,5 +19,5 @@ export const exampleEvent: Event = {
   date: new Date(),
   members: [exampleUserId],
   tags: [exampleTag],
-  rewards: [exampleReward],
+  reward: 350,
 }
