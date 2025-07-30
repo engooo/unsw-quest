@@ -7,6 +7,8 @@ import {
   getCurrentUserQuestPoints,
   //getCurrentUserSubscribedEvents
 } from "@/services/userService";
+import { getUpcomingEvents } from "@/services/eventService";
+import { Event } from "@/types/Event";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -19,9 +21,20 @@ import StatCard from "./StatCard";
 import { Task } from "@/types/Task";
 import PendingTaskCard from "./PendingTaskCard";
 
+const formatEventDateTime = (date: Date): string => {
+  return date.toLocaleDateString("en-AU", {
+    weekday: "short",
+    day: "numeric",
+    month: "long",
+    hour: "numeric",
+    minute: "2-digit"
+  });
+};
+
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
-  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(3);
+  const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
+  const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
   const [questPoints, setQuestPoints] = useState<number>(0);
   const [pendingTasks, setPendingTasks] = useState<Task[]>();
@@ -30,8 +43,9 @@ export const DashboardScreen: React.FC = () => {
     useCallback(() => {
       (async () => {
         try {
-          // const events = (await getCurrentUserSubscribedEvents()).length;
-          // setUpcomingEventsCount(events);
+          const events = await getUpcomingEvents();
+          setUpcomingEvents(events);
+          setUpcomingEventsCount(events.length);
           
           const tasks = (await getCurrentUserAllTasks()).filter(task => !task.complete);
           setPendingTasksCount(tasks.length);
@@ -125,9 +139,20 @@ export const DashboardScreen: React.FC = () => {
                   <Text className="text-sm text-gray-400 font-medium">View All →</Text>
                 </Pressable>
               </HStack>
-              <EventTile title="Welcome BBQ" time="Thu, 18 July • 5:00 PM" />
-              <EventTile title="Trivia Night" time="Fri, 19 July • 7:30 PM" />
-              <EventTile title="Beach Day Outing" time="Sat, 20 July • 10:00 AM" />
+              
+              {upcomingEvents.length > 0 ? (
+                upcomingEvents
+                  .slice(0, 3)
+                  .map((event: Event) => (
+                    <EventTile 
+                      key={event.id || event.title}
+                      title={event.title}
+                      time={formatEventDateTime(event.date)}
+                    />
+                  ))
+              ) : (
+                <Text size='md' className="text-center text-gray-500 mt-4">No upcoming events</Text>
+              )}
             </VStack>
             
             {/* Pending Tasks */}
