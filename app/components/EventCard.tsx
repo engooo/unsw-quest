@@ -10,6 +10,7 @@ import formatDateTime from "@/utils/formatDateTime";
 
 interface EventCardProps {
   event: Event;
+  onPress: () => void;
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
