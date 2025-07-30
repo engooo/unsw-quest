@@ -2,6 +2,7 @@ import { auth, firestore } from "@/firebaseConfig";
 import { Badge } from "@/types/Badge";
 import { doc, getDoc, updateDoc, Timestamp } from "firebase/firestore";
 import { addCurrentUserBadges, addCurrentUserPoints, getCurrentUserAllTasks } from "./userService";
+import { isSameDay, areConsecutiveDays } from "@/utils/dateHelpers";
 
 export interface StreakData {
   currentStreak: number;
@@ -15,16 +16,6 @@ export interface StreakReward {
   badges: Badge[];
   message: string;
 }
-
-/**
- * Checks if two dates are the same day.
- * @param {Date} date1 - First date
- * @param {Date} date2 - Second date
- * @returns {boolean} True if dates are the same day
- */
-const isSameDay = (date1: Date, date2: Date): boolean => {
-  return date1.toDateString() === date2.toDateString();
-};
 
 /**
  * Gets the last task completion date by looking at the user's completed tasks.
@@ -108,23 +99,6 @@ export const updateUserStreakData = async (streakData: Partial<StreakData>): Pro
 
   const userDocRef = doc(firestore, "users", user.uid);
   await updateDoc(userDocRef, streakData);
-};
-
-/**
- * Checks if two dates are consecutive days.
- * @param {Date} date1 - First date
- * @param {Date} date2 - Second date
- * @returns {boolean} True if dates are consecutive days
- */
-const areConsecutiveDays = (date1: Date, date2: Date): boolean => {
-  const day1 = new Date(date1.getFullYear(), date1.getMonth(), date1.getDate());
-  const day2 = new Date(date2.getFullYear(), date2.getMonth(), date2.getDate());
-  
-  const diffTime = Math.abs(day2.getTime() - day1.getTime());
-  
-  const diffDays = diffTime / (1000 * 60 * 60 * 24);
-  
-  return diffDays === 1;
 };
 
 /**
