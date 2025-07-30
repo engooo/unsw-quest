@@ -48,7 +48,7 @@ const EventsTab = () => {
   }
 
   return (
-    <Box className="flex-1 bg-gray-50">
+    <Box className="flex-1" style={{ backgroundColor: '#FFFAE3' }}>
       <VStack className="flex-1">
         <Box className="bg-white px-4 py-6 border-b border-gray-200">
           <Text className="text-2xl font-bold text-gray-900">Events</Text>
