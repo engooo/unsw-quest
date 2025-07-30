@@ -5,20 +5,11 @@ import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { Event } from "@/types/Event";
 import TagPill from "./TagPill";
+import formatDateTime from "@/utils/formatDateTime";
 
 interface EventCardProps {
   event: Event;
 }
-
-const formatDateTime = (date: Date): string => {
-  return date.toLocaleDateString("en-AU", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit"
-  });
-};
 
 const EventCard: React.FC<EventCardProps> = ({ event }) => {
   return (
