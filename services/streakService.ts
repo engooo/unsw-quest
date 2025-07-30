@@ -196,7 +196,7 @@ const generateStreakReward = async (currentStreak: number, streakGoal: number): 
     message += " You've earned the Streak Starter badge!";
   }
 
-  await addCurrentUserPoints(bonusPoints);
+  await addCurrentUserPoints(bonusPoints, 'Streak Reward');
   if (badges.length > 0) {
     await addCurrentUserBadges(badges);
   }
