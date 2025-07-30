@@ -34,9 +34,9 @@ import React, { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Tabs, { Tab } from '../../components/Tabs';
-import { CompletedTasksList } from './CompletedTasksList';
-import { QuestChallengesList } from './QuestChallenges';
-import { UpcomingTasksList } from './UpcomingTasksList';
+import CompletedTasksList from './CompletedTasksList';
+import QuestChallengesList from './QuestChallenges';
+import UpcomingTasksList from './UpcomingTasksList';
 
 const TaskScreen = () => {
   const [allTasks, setAllTasks] = useState<Task[]>([]);

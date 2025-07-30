@@ -1,7 +1,7 @@
-import { LatLng, Region } from 'react-native-maps';
-import LocationData from '../../../constants/LocationData';
-import * as turf from '@turf/turf';
 import { Badge } from '@/types/Badge';
+import * as turf from '@turf/turf';
+import { LatLng, Region } from 'react-native-maps';
+import LocationData from '../constants/LocationData';
 
 export const EXPLORER_BADGE: Badge = 'Christopher Colombo';
 

@@ -10,7 +10,7 @@ interface UpcomingTasksListProps {
   onRefresh: () => void;
 }
 
-export const CompletedTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh }) => {
+const CompletedTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh }) => {
   if (tasks.length === 0) {
     return <Text>No completed tasks.</Text>;
   }
@@ -33,3 +33,5 @@ export const CompletedTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, on
     </ScrollView>
   );
 };
+
+export default CompletedTasksList;

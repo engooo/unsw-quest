@@ -20,7 +20,7 @@ interface UpcomingTasksListProps {
   onStreakRefresh?: () => void;
 }
 
-export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
+const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
   tasks,
   onRefresh,
   onStreakRefresh,
@@ -75,3 +75,6 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
     </ScrollView>
   );
 };
+
+
+export default UpcomingTasksList;

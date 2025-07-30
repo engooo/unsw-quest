@@ -13,7 +13,7 @@ interface QuestChallengesListProps {
   onRefresh: () => void;
 }
 
-export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({
+const QuestChallengesList: React.FC<QuestChallengesListProps> = ({
   allQuests,
   subscribedQuestChallenges,
   onRefresh,
@@ -52,3 +52,5 @@ export const QuestChallengesList: React.FC<QuestChallengesListProps> = ({
     </ScrollView>
   );
 };
+
+export default QuestChallengesList;

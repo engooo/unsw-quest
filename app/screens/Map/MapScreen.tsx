@@ -1,16 +1,20 @@
-import { SafeAreaView } from 'react-native-safe-area-context';
-import MapView, { LatLng, Polygon, Region } from 'react-native-maps';
-import React, { useEffect, useRef, useState } from 'react';
-import * as Location from 'expo-location';
-import { View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { PointActivity } from '@/constants/pointActivity';
+import buildingInfo from '@/mapdata/buildingInfo.json';
+import buildingData from '@/mapdata/locations.json';
 import {
   addCurrentUserBadges,
   addCurrentUserPoints,
   getCurrentUserVisitedLocations,
   setCurrentUserVisitedLocations,
 } from '@/services/userService';
+import { useFocusEffect } from '@react-navigation/native';
+import * as Location from 'expo-location';
+import React, { useEffect, useRef, useState } from 'react';
+import { View } from 'react-native';
+import MapView, { LatLng, Polygon, Region } from 'react-native-maps';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import LocationData from '../../../constants/LocationData';
+import { getBuildingImage } from '../../../utils/buildingImageMap';
 import {
   clampRegion,
   determineColour,
@@ -19,19 +23,15 @@ import {
   is_visited,
   isPointInPolygon,
   UNSW_REGION,
-} from './mapUtils';
+} from '../../../utils/mapUtils';
+import BuildingInfoModal from '../../components/BuildingInfoModal';
+import ExplorePrompt from './ExplorePrompt';
 import InfoModal from './InfoModal';
 import MapScreenHeader from './MapScreenHeader';
-import UnlockButton from './UnlockButton';
-import ExplorePrompt from './ExplorePrompt';
-import buildingData from '@/mapdata/locations.json';
-import buildingInfo from '@/mapdata/buildingInfo.json';
-import { PointActivity } from '@/constants/pointActivity';
+import PermissionError from './PermissionError';
 import ProgressBar from './ProgessBar';
 import RewardModal from './RewardModal';
-import PermissionError from './PermissionError';
-import BuildingInfoModal from '../../components/BuildingInfoModal';
-import { getBuildingImage } from './buildingImageMap';
+import UnlockButton from './UnlockButton';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
