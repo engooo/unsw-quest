@@ -48,9 +48,14 @@ const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
           </HStack>
         )}
 
-        <Text className="text-sm font-medium text-blue-600">
-          {formatDateTime(event.date)}
-        </Text>
+        <VStack className="gap-1">
+          <Text className="text-sm font-medium text-gray-500">
+            {formatDateTime(event.date)}
+          </Text>
+          <Text className="text-sm text-gray-500">
+            {event.college}
+          </Text>
+        </VStack>
 
         <HStack className="justify-end">
           <Button 
