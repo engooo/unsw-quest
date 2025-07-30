@@ -5,15 +5,17 @@ import { Task } from "@/types/Task";
 import TaskCard from "./TaskCard/QuestTaskCard";
 import ShareTaskButton from "@/app/components/ShareOptions";
 import { completeSharedTask } from "@/services/sharedTaskService";
+import { processTaskCompletionStreak } from "@/services/streakService";
 import { ScrollView } from "react-native";
 import { Box } from "@/components/ui/box";
 
 interface UpcomingTasksListProps {
   tasks: Task[];
   onRefresh: () => void;
+  onStreakRefresh?: () => void;
 }
 
-export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh }) => {
+export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh, onStreakRefresh }) => {
   if (tasks.length === 0) {
     return <Text>No upcoming tasks.</Text>;
   }
@@ -43,6 +45,10 @@ export const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onR
                   await addCurrentUserBadges(task.badges);
                   alert(`You have collected the following badges: ${task.badges.join(', ')}!`);
                 }
+                
+                await processTaskCompletionStreak();
+                onStreakRefresh?.();
+                
                 onRefresh();
               }}
             >
