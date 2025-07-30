@@ -215,7 +215,10 @@ export const completeUserIndividualTask = async (taskId: string): Promise<void> 
   const individualTaskDoc = await getDoc(individualTaskRef);
 
   if (individualTaskDoc.exists()) {
-    await updateDoc(individualTaskRef, { complete: true });
+    await updateDoc(individualTaskRef, { 
+      complete: true,
+      completedDate: Timestamp.fromDate(new Date())
+    });
     return;
   }
 
@@ -593,3 +596,20 @@ export const addTaskForCurrentUser = async (
   await addDoc(tasksCollectionRef, formattedTask);
 };
 
+/**
+ * Gets the current user's current streak count.
+ * @returns {Promise<number>} The current streak count
+ */
+export const getCurrentUserStreak = async (): Promise<number> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("No user is logged in!");
+  }
+
+  const userDoc = await getDoc(doc(firestore, "users", user.uid));
+  if (!userDoc.exists()) {
+    return 0;
+  }
+
+  return userDoc.data()?.currentStreak ?? 0;
+};
