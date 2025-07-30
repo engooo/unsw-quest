@@ -12,6 +12,7 @@ export interface Task {
   badges?: string[];
   points?: number;
   complete?: boolean;
+  completedDate?: Timestamp;
   shared?: boolean;
   participants?: string[];
   ownerId?: string;

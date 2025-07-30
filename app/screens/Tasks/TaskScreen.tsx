@@ -23,12 +23,14 @@ import { CompletedTasksList } from './CompletedTasksList';
 import { QuestChallengesList } from './QuestChallenges';
 import Tabs, { Tab } from '../../components/Tabs';
 import { UpcomingTasksList } from './UpcomingTasksList';
+import StreakCard from '@/app/components/StreakCard';
 
 const TaskScreen = () => {
   const [allTasks, setAllTasks] = useState<Task[]>([]);
   const [subscribedQuestChallenges, setSubscribedQuestChallenges] = useState<SubscribedQuestChallenge[]>([]);
   const [allQuestChallenges, setAllQuestChallenges] = useState<Task[]>([]);
   const [showModal, setShowModal] = useState(false);
+  const [streakRefreshTrigger, setStreakRefreshTrigger] = useState(0);
 
   // Form state
   const [title, setTitle] = useState('');
@@ -46,6 +48,10 @@ const TaskScreen = () => {
   }, []);
 
   useFocusEffect(fetchTasks);
+
+  const refreshStreak = useCallback(() => {
+    setStreakRefreshTrigger(prev => prev + 1);
+  }, []);
 
   const handleDateChange = (event: any, selectedDate?: Date) => {
     if (event.type === 'dismissed') {
@@ -97,7 +103,7 @@ const TaskScreen = () => {
   const tabs: Tab[] = [
     {
       title: 'Upcoming',
-      content: <UpcomingTasksList tasks={upcomingTasks} onRefresh={fetchTasks} />
+      content: <UpcomingTasksList tasks={upcomingTasks} onRefresh={fetchTasks} onStreakRefresh={refreshStreak} />
     },
     {
       title: 'Quest Challenges',
@@ -119,6 +125,10 @@ const TaskScreen = () => {
               <Icon as={AddIcon} size="xl" />
             </Pressable>
           </HStack>
+
+          <VStack className="mb-4">
+            <StreakCard refreshTrigger={streakRefreshTrigger} />
+          </VStack>
 
           <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
             <ModalBackdrop />
