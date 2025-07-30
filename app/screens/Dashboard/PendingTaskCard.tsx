@@ -5,7 +5,7 @@ import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 
 import { Timestamp } from "firebase/firestore";
-import getDueDate from "@/app/screens/Tasks/PendingTaskCard/utils/FormatDueDate";
+import getDueDate from "@/utils/formatDueDate";
 
 export interface PendingTasksProps {
   title: string;

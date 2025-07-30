@@ -8,6 +8,7 @@ import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 // https://stackoverflow.com/questions/76961682/typeerror-0-auth-getreactnativepersistence-is-not-a-function
 // @ts-ignore
 import { getReactNativePersistence } from '@firebase/auth/dist/rn/index.js';
+import { getDatabase } from 'firebase/database';
 
 const expoConfig = (Constants as any).expoConfig;
 
@@ -19,6 +20,7 @@ const firebaseConfig = {
   messagingSenderId: expoConfig?.extra?.firebaseMessagingSenderId,
   appId: expoConfig?.extra?.firebaseAppId,
   measurementId: expoConfig?.extra?.firebaseMeasurementId,
+  databaseURL: expoConfig?.extra?.firebaseDatabaseURL
 };
 
 let firebaseApp;
@@ -34,5 +36,6 @@ const auth = initializeAuth(firebaseApp, {
 });
 const firestore = getFirestore(firebaseApp);
 const storage = getStorage(firebaseApp);
+const realTimeDB = getDatabase(firebaseApp);
 
-export { firebaseApp, auth, firestore, storage };
+export { firebaseApp, auth, firestore, storage, realTimeDB };

@@ -7,6 +7,7 @@ import { User } from "@/types/User";
 import { format } from 'date-fns';
 import { addDoc, collection, doc, getDoc, getDocs, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getQuestChallenge } from "./questChallengeService";
+import { getUserFromAllTimePointsLeaderboard } from "./leaderboardService";
 
 /**
  * Retrieves the current user's ID from Firebase Authentication.
@@ -382,7 +383,7 @@ export const getCurrentUserQuestPoints = async (): Promise<number> => {
     return 0;
   }
 
-  return userDoc.data()?.points ?? 0;
+  return getUserFromAllTimePointsLeaderboard(user.uid);
 };
 
 /**
@@ -520,29 +521,24 @@ export const searchUsersByName = async (searchQuery: string): Promise<string[]> 
 };
 
 /**
- * Adds points to the current user's account.
+ * Creates a points event for the current user.
  * 
- * @param {number} points - The number of points to add.
+ * @param {number} points - The number of points for the event.
  * @returns {Promise<void>}
- * @throws {Error} If the user is not authenticated or if there is an error updating the user document.
+ * @throws {Error} If the user is not authenticated.
  */
-export const addCurrentUserPoints = async (points: number) => {
+export const addCurrentUserPoints = async (points: number): Promise<void> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("No user is logged in!");
   }
 
-  const userDocRef = doc(firestore, "users", user.uid);
-  const userDoc = await getDoc(userDocRef);
-
-  if (!userDoc.exists()) {
-    console.warn(`User document for user ${user.uid} not found.`);
-    return;
-  }
-
-  const currentPoints = userDoc.data()?.points ?? 0;
-  await updateDoc(userDocRef, { points: currentPoints + points });
-}
+  const pointsEventsCollectionRef = collection(firestore, "pointsEvents");
+  await addDoc(pointsEventsCollectionRef, {
+    uid: user.uid,
+    points: points,
+  });
+};
 
 /**
  * Adds badges to the current user's account.
