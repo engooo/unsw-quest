@@ -1,4 +1,4 @@
-import { firestore } from '../firebaseConfig';
+import { auth, firestore } from '../firebaseConfig';
 import {
   doc,
   getDoc,
@@ -18,36 +18,38 @@ import { format } from 'date-fns';
 /**
  * Saves a user's answer to the fun fact question in Firestore.
  *
- * @param userId - The unique identifier of the user.
  * @param answer - The answer provided by the user.
  * @returns A promise that resolves when the answer has been saved.
  * @throws Will throw an error if the user does not exist in Firestore.
  */
-export const saveFunFactAnswer = async (userId: string, answer: string): Promise<void> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const saveFunFactAnswer = async (answer: string): Promise<void | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  await updateDoc(userDocRef, {
-    'questmateInfo.answers.answer': answer,
-    'questmateInfo.answers.lastAnswerDate': new Date().toISOString(),
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  await updateDoc(matchRef, {
+    'answer': answer
   });
 };
 
 /**
  * Fetches the user's last submitted fun fact answer.
  *
- * @param userId - The user's ID.
  * @returns A string of the answer or null if not found.
  */
-export const fetchFunFactAnswer = async (userId: string): Promise<string | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const fetchFunFactAnswer = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  return userDoc.data()?.questmateInfo?.answers?.answer || null;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef)
+  return matchDoc.data()?.answer || null;
 };
 
 /**
@@ -57,16 +59,18 @@ export const fetchFunFactAnswer = async (userId: string): Promise<string | null>
  * @returns True if answered today, false otherwise.
  */
 export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  const lastAnswerDate = userDoc.data()?.questmateInfo?.answers?.lastAnswerDate;
-  if (!lastAnswerDate) return false;
-  const today = new Date().toISOString().split('T')[0];
-  const lastAnswerDateSplit = lastAnswerDate.split('T')[0];
-  return lastAnswerDateSplit === today;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef)
+  if (matchDoc.data()?.answer) {
+    return true
+  }
+  return false;
 };
 
 // ======================================
@@ -115,59 +119,29 @@ export const fetchAllUsedQuestions = async (userId: string) => {
 };
 
 /**
- * Checks if the user has already generated a question today.
- *
- * @param userDoc - The user document data.
- * @returns True if a question was generated today, false otherwise.
- */
-const hasGeneratedQuestionToday = (userDoc: any): boolean => {
-  const today = new Date().toISOString().split('T')[0];
-  const lastGeneratedDate = userDoc.questmateInfo?.questions?.lastQuestionGeneratedDate;
-  if (!lastGeneratedDate) return false;
-  const lastGeneratedDateSplit = lastGeneratedDate.split('T')[0];
-  return lastGeneratedDateSplit === today;
-};
-
-/**
- * Gets the most recently generated question for the user.
- *
- * @param userDoc - The user document.
- * @returns The last generated question object.
- */
-const getLastQuestion = async (userDoc: any): Promise<{ id: string; text: string } | null> => {
-  const lastQuestionGeneratedId = userDoc.data()?.questmateInfo?.questions?.lastQuestionGeneratedId;
-  if (lastQuestionGeneratedId) {
-    const questionDoc = await getDoc(doc(firestore, 'questions', lastQuestionGeneratedId));
-    if (questionDoc.exists()) {
-      return { id: questionDoc.id, text: questionDoc.data().text };
-    } else {
-      console.error('Last generated question does not exist');
-      return null;
-    }
-  } else {
-    console.error('No last generated question ID found');
-    return null;
-  }
-};
-
-/**
  * Returns a random fun fact question for the user, avoiding repeats where possible.
  *
+ * If there user already has a fun fact of the week, that question will be returned instead
  * @param userId - The user's ID.
  * @returns A question object or null.
  */
-export const getRandomQuestion = async (
-  userId: string,
-): Promise<{ id: string; text: string } | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
+export const fetchRandomQuestion = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
+  }
 
-  if (hasGeneratedQuestionToday(userDoc.data())) {
-    return getLastQuestion(userDoc);
+  const weekId = await getCurrentWeekId();
+  const userDocRef = doc(firestore, 'users', user.uid);
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef)
+  const question = matchDoc.data()?.question || null;
+  if (question) {
+    return question
   }
 
   const questions = await fetchAllQuestions();
-  const usedQuestionIds = await fetchAllUsedQuestions(userId);
+  const usedQuestionIds = await fetchAllUsedQuestions(user.uid);
   const unusedQuestionIds = questions.filter((q) => !usedQuestionIds.includes(q.id));
 
   const randomQuestion =
@@ -175,6 +149,7 @@ export const getRandomQuestion = async (
       ? unusedQuestionIds[Math.floor(Math.random() * unusedQuestionIds.length)]
       : questions[Math.floor(Math.random() * questions.length)];
 
+  // reset user's seen questions if all questions have been seen
   if (unusedQuestionIds.length === 0) {
     await updateDoc(userDocRef, {
       'questmateInfo.questions.usedQuestions': [],
@@ -183,11 +158,13 @@ export const getRandomQuestion = async (
 
   await updateDoc(userDocRef, {
     'questmateInfo.questions.usedQuestions': arrayUnion(randomQuestion.id),
-    'questmateInfo.questions.lastQuestionGeneratedId': randomQuestion.id,
-    'questmateInfo.questions.lastQuestionGeneratedDate': new Date().toISOString(),
   });
 
-  return randomQuestion;
+  await updateDoc(matchRef, {
+    'question': randomQuestion.text
+  })
+
+  return randomQuestion.text;
 };
 
 // ======================================

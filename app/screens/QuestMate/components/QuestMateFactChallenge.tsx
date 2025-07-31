@@ -4,12 +4,10 @@ import { Input, InputField } from '@/components/ui/input';
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import {
-  getRandomQuestion,
   saveFunFactAnswer,
-  hasAnsweredToday,
   fetchFunFactAnswer,
+  fetchRandomQuestion,
 } from '@/services/questMateService';
-import { getUserId } from '@/services/userService';
 
 type QuestMateFactChallengeProps = {
   onSubmitFact: (answer: string) => void;
@@ -22,22 +20,15 @@ const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) =
   const [question, setQuestion] = useState<string | null>(null);
 
   const fetchData = async () => {
-    const userId = await getUserId();
-    if (!userId) {
-      console.error('User ID not found');
-      return;
-    }
-
     // Check if the user has answered today
     try {
-      const hasAnswered = await hasAnsweredToday(userId);
-      if (hasAnswered) {
+      const answer = await fetchFunFactAnswer();
+      if (answer) {
         setHasSubmitted(true);
-        const answer = await fetchFunFactAnswer(userId);
-        setAnswer(answer || '');
+        setAnswer(answer)
       } else {
-        setHasSubmitted(false);
-        setAnswer('');
+        setHasSubmitted(false)
+        setAnswer('')
       }
     } catch (error) {
       console.error('Error checking if answered today:', error);
@@ -47,9 +38,9 @@ const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) =
 
     // Fetch the last question generated for the user
     try {
-      const lastQuestionData = await getRandomQuestion(userId);
+      const lastQuestionData = await fetchRandomQuestion();
       if (lastQuestionData) {
-        setQuestion(lastQuestionData.text);
+        setQuestion(lastQuestionData);
       } else {
         setQuestion('No question available.');
       }
@@ -67,12 +58,7 @@ const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) =
     if (answer.trim().length > 0) {
       setHasSubmitted(true);
       onSubmitFact(answer);
-      const userId = await getUserId();
-      if (!userId) {
-        console.error('User ID not found');
-        return;
-      }
-      saveFunFactAnswer(userId, answer);
+      saveFunFactAnswer(answer);
     } else {
       setNoAnswer(true);
     }
