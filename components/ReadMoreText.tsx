@@ -1,17 +1,17 @@
-import React, { useState } from "react";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
+import React, { useState } from 'react';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
 
 interface ReadMoreTextProps {
   text: string;
   numberOfLines?: number;
-  className?: string
+  className?: string;
 }
 
-export const ReadMoreText: React.FC<ReadMoreTextProps> = ({ 
+export const ReadMoreText: React.FC<ReadMoreTextProps> = ({
   text,
   numberOfLines = 2,
-  className=''
+  className = '',
 }) => {
   const [showFullText, setShowFullText] = useState(false);
   const toggleShow = () => setShowFullText(!showFullText);
@@ -20,10 +20,7 @@ export const ReadMoreText: React.FC<ReadMoreTextProps> = ({
 
   return (
     <>
-      <Text
-        numberOfLines={showFullText ? undefined : numberOfLines}
-        className={className}
-      >
+      <Text numberOfLines={showFullText ? undefined : numberOfLines} className={className}>
         {text}
       </Text>
 
@@ -36,4 +33,4 @@ export const ReadMoreText: React.FC<ReadMoreTextProps> = ({
       )}
     </>
   );
-}
+};

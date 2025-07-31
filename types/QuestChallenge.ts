@@ -1,4 +1,4 @@
 export interface SubscribedQuestChallenge {
-    id: string;
-    completed: boolean;
+  id: string;
+  completed: boolean;
 }

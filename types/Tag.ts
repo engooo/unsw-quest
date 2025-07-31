@@ -9,4 +9,4 @@
 
 export type Tag = string;
 
-export const exampleTag: Tag = "exampleTag"
+export const exampleTag: Tag = 'exampleTag';

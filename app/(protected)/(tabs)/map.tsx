@@ -1,7 +1,5 @@
-import MapScreen from "@/app/screens/Map/MapScreen";
+import MapScreen from '@/app/screens/Map/MapScreen';
 
-const MapTab = () => (
-  <MapScreen />
-);
+const MapTab = () => <MapScreen />;
 
 export default MapTab;

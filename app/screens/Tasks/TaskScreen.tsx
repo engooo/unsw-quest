@@ -5,12 +5,25 @@ import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
 import { AddIcon, CheckIcon, Icon } from '@/components/ui/icon';
 import { Input, InputField } from '@/components/ui/input';
-import { Modal, ModalBackdrop, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader } from '@/components/ui/modal';
+import {
+  Modal,
+  ModalBackdrop,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+} from '@/components/ui/modal';
 import { Pressable } from '@/components/ui/pressable';
 import { VStack } from '@/components/ui/vstack';
 import { getAllQuestChallenges } from '@/services/questChallengeService';
 import { addSharedTask } from '@/services/sharedTaskService';
-import { addTaskForCurrentUser, getCurrentUserAllTasks, getCurrentUserSubscribedQuestChallenges, getUserId } from '@/services/userService';
+import {
+  addTaskForCurrentUser,
+  getCurrentUserAllTasks,
+  getCurrentUserSubscribedQuestChallenges,
+  getUserId,
+} from '@/services/userService';
 import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
 import { Task } from '@/types/Task';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -19,15 +32,17 @@ import { useFocusEffect } from 'expo-router';
 import { Timestamp } from 'firebase/firestore';
 import React, { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Tabs, { Tab } from '../../components/Tabs';
-import { CompletedTasksList } from './CompletedTasksList';
-import { QuestChallengesList } from './QuestChallenges';
-import { UpcomingTasksList } from './UpcomingTasksList';
+import CompletedTasksList from './CompletedTasksList';
+import QuestChallengesList from './QuestChallenges';
+import UpcomingTasksList from './UpcomingTasksList';
 
 const TaskScreen = () => {
   const [allTasks, setAllTasks] = useState<Task[]>([]);
-  const [subscribedQuestChallenges, setSubscribedQuestChallenges] = useState<SubscribedQuestChallenge[]>([]);
+  const [subscribedQuestChallenges, setSubscribedQuestChallenges] = useState<
+    SubscribedQuestChallenge[]
+  >([]);
   const [allQuestChallenges, setAllQuestChallenges] = useState<Task[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [streakRefreshTrigger, setStreakRefreshTrigger] = useState(0);
@@ -50,7 +65,7 @@ const TaskScreen = () => {
   useFocusEffect(fetchTasks);
 
   const refreshStreak = useCallback(() => {
-    setStreakRefreshTrigger(prev => prev + 1);
+    setStreakRefreshTrigger((prev) => prev + 1);
   }, []);
 
   const handleDateChange = (event: any, selectedDate?: Date) => {
@@ -69,11 +84,14 @@ const TaskScreen = () => {
       alert('Please fill name and description fields.');
       return;
     }
-    const newIndividualTask: Omit<Task, "id"> = {
+    const newIndividualTask: Omit<Task, 'id'> = {
       title,
       description,
       points: parseInt(points, 10),
-      tags: tags.split(',').map(tag => tag.trim()).filter(tag => tag),
+      tags: tags
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter((tag) => tag),
       dueDate: Timestamp.fromDate(dueDate),
       shared: isShared,
     };
@@ -83,7 +101,6 @@ const TaskScreen = () => {
       await addSharedTask(newIndividualTask);
     } else {
       await addTaskForCurrentUser(newIndividualTask);
-
     }
 
     setShowModal(false);
@@ -97,30 +114,42 @@ const TaskScreen = () => {
     fetchTasks();
   };
 
-  const upcomingTasks = allTasks.filter(t => !t.complete);
-  const completedTasks = allTasks.filter(t => t.complete);
+  const upcomingTasks = allTasks.filter((t) => !t.complete);
+  const completedTasks = allTasks.filter((t) => t.complete);
 
   const tabs: Tab[] = [
     {
       title: 'Upcoming',
       count: upcomingTasks.length,
-      content: <UpcomingTasksList tasks={upcomingTasks} onRefresh={fetchTasks} onStreakRefresh={refreshStreak} />
+      content: (
+        <UpcomingTasksList
+          tasks={upcomingTasks}
+          onRefresh={fetchTasks}
+          onStreakRefresh={refreshStreak}
+        />
+      ),
     },
     {
       title: 'Quest Challenges',
       count: allQuestChallenges.length,
-      content: <QuestChallengesList allQuests={allQuestChallenges} subscribedQuestChallenges={subscribedQuestChallenges} onRefresh={fetchTasks} />
+      content: (
+        <QuestChallengesList
+          allQuests={allQuestChallenges}
+          subscribedQuestChallenges={subscribedQuestChallenges}
+          onRefresh={fetchTasks}
+        />
+      ),
     },
     {
       title: 'Completed',
       count: completedTasks.length,
-      content: <CompletedTasksList tasks={completedTasks} onRefresh={fetchTasks} />
-    }
+      content: <CompletedTasksList tasks={completedTasks} onRefresh={fetchTasks} />,
+    },
   ];
 
   return (
-    <LinearGradient colors={["#FFFFFF", "#FEF9C3"]} style={{ flex: 1 }}>
-      <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
+    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
+      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <VStack className="flex-1 p-4">
           <HStack className="justify-between items-center mb-4">
             <Heading>Tasks</Heading>
@@ -148,12 +177,28 @@ const TaskScreen = () => {
                     <InputField placeholder="Title" value={title} onChangeText={setTitle} />
                   </Input>
                   <Input>
-                    <InputField placeholder="Description" value={description} onChangeText={setDescription} />
+                    <InputField
+                      placeholder="Description"
+                      value={description}
+                      onChangeText={setDescription}
+                    />
                   </Input>
                   <Input>
-                    <InputField placeholder="Tags (comma-separated)" value={tags} onChangeText={setTags} />
+                    <InputField
+                      placeholder="Tags (comma-separated)"
+                      value={tags}
+                      onChangeText={setTags}
+                    />
                   </Input>
-                  <Checkbox size="md" isInvalid={false} isDisabled={false} value="isShared" aria-label="Share task" isChecked={isShared} onChange={setIsShared}>
+                  <Checkbox
+                    size="md"
+                    isInvalid={false}
+                    isDisabled={false}
+                    value="isShared"
+                    aria-label="Share task"
+                    isChecked={isShared}
+                    onChange={setIsShared}
+                  >
                     <CheckboxIndicator>
                       <CheckboxIcon as={CheckIcon} />
                     </CheckboxIndicator>
@@ -176,7 +221,12 @@ const TaskScreen = () => {
               </ModalBody>
               <ModalFooter>
                 <HStack space="md">
-                  <Button variant="outline" size="sm" action="secondary" onPress={() => setShowModal(false)}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    action="secondary"
+                    onPress={() => setShowModal(false)}
+                  >
                     <ButtonText>Cancel</ButtonText>
                   </Button>
                   <Button size="sm" action="primary" onPress={handleAddTask}>
@@ -187,8 +237,7 @@ const TaskScreen = () => {
             </ModalContent>
           </Modal>
 
-          <Tabs tabs={tabs} defaultTab='Upcoming' showCounts={true} />
-          
+          <Tabs tabs={tabs} defaultTab="Upcoming" showCounts={true} />
         </VStack>
       </SafeAreaView>
     </LinearGradient>

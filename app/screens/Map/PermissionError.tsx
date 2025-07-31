@@ -1,5 +1,5 @@
-import { Text } from "@/components/ui/text";
-import { View } from "react-native";
+import { Text } from '@/components/ui/text';
+import { View } from 'react-native';
 
 const PermissionError = () => {
   return (
@@ -9,6 +9,6 @@ const PermissionError = () => {
       </Text>
     </View>
   );
-}
+};
 
 export default PermissionError;

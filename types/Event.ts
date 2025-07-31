@@ -1,7 +1,7 @@
 // Event template for UNSW Quest
-import { exampleUserId, UserId } from "./UserId";
-import { exampleTag, Tag } from "./Tag";
-import { College, exampleCollege } from "./College";
+import { exampleUserId, UserId } from './UserId';
+import { exampleTag, Tag } from './Tag';
+import { College, exampleCollege } from './College';
 
 export interface Event {
   id?: string;
@@ -16,13 +16,13 @@ export interface Event {
 }
 
 export const exampleEvent: Event = {
-  id: "example-event-id",
-  title: "Example Event",
-  description: "Description of example event",
-  location: "Location of event",
+  id: 'example-event-id',
+  title: 'Example Event',
+  description: 'Description of example event',
+  location: 'Location of event',
   date: new Date(),
   members: [exampleUserId],
   tags: [exampleTag],
   reward: 350,
   college: exampleCollege,
-}
+};

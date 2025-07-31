@@ -13,18 +13,20 @@ import {
   ModalCloseButton,
   ModalContent,
   ModalFooter,
-  ModalHeader
+  ModalHeader,
 } from '@/components/ui/modal';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { addParticipantToSharedTask, getSharedTaskParticipants } from '@/services/sharedTaskService';
+import {
+  addParticipantToSharedTask,
+  getSharedTaskParticipants,
+} from '@/services/sharedTaskService';
 import { searchUsersByName } from '@/services/userService';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, TextInput } from 'react-native';
 import ListMember, { ListMemberType } from './ListMember';
 
-
-const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId, ownerId }) => {
+const ShareTaskButton: React.FC<{ taskId: string; ownerId: string }> = ({ taskId, ownerId }) => {
   const [showModal, setShowModal] = useState(false);
   const [initialMembers, setInitialMembers] = useState<string[]>([]);
   const [tempMembers, setTempMembers] = useState<string[]>([]);
@@ -32,21 +34,24 @@ const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId
   const [searchResults, setSearchResults] = useState<string[]>([]);
 
   useEffect(() => {
-    getSharedTaskParticipants(taskId).then(data => {
+    getSharedTaskParticipants(taskId).then((data) => {
       setInitialMembers(data);
       setTempMembers(data);
     });
   }, [taskId]);
 
   const handleRemove = useCallback((memberId: string) => {
-    setTempMembers(prev => prev.filter(id => id !== memberId));
+    setTempMembers((prev) => prev.filter((id) => id !== memberId));
   }, []);
 
-  const handleAddMember = useCallback((memberId: string) => {
-    if (!tempMembers.includes(memberId)) {
-      setTempMembers(prev => [...prev, memberId]);
-    }
-  }, [tempMembers]);
+  const handleAddMember = useCallback(
+    (memberId: string) => {
+      if (!tempMembers.includes(memberId)) {
+        setTempMembers((prev) => [...prev, memberId]);
+      }
+    },
+    [tempMembers],
+  );
 
   const handleSave = useCallback(async () => {
     setInitialMembers(tempMembers);
@@ -70,7 +75,7 @@ const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId
       try {
         const matchingUserIds = await searchUsersByName(searchQuery);
         // Filter out users that are already in tempMembers
-        const filteredResults = matchingUserIds.filter(id => !tempMembers.includes(id));
+        const filteredResults = matchingUserIds.filter((id) => !tempMembers.includes(id));
         setSearchResults(filteredResults);
       } catch (error) {
         console.error('Error searching users:', error);
@@ -84,7 +89,7 @@ const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId
   }, [searchQuery, tempMembers]);
 
   const memberList = useMemo(() => {
-    return tempMembers.map(memberId => (
+    return tempMembers.map((memberId) => (
       <ListMember
         type={ownerId === memberId ? ListMemberType.NONE : ListMemberType.REMOVE}
         key={memberId}
@@ -94,10 +99,12 @@ const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId
     ));
   }, [tempMembers, ownerId, handleRemove]);
 
-
   return (
     <>
-      <Button onPress={() => setShowModal(true)} className="bg-black rounded-full text-white font-semibold py-2 px-5">
+      <Button
+        onPress={() => setShowModal(true)}
+        className="bg-black rounded-full text-white font-semibold py-2 px-5"
+      >
         <ButtonText>Sharing</ButtonText>
       </Button>
 
@@ -127,19 +134,19 @@ const ShareTaskButton: React.FC<{ taskId: string, ownerId: string }> = ({ taskId
               <VStack className="mb-4 flex-shrink-0">
                 <Text className="text-xs text-typography-400 mb-1">Suggestions:</Text>
                 <VStack className="max-h-32 overflow-y-auto">
-                  {searchResults.map(id => (
+                  {searchResults.map((id) => (
                     <Pressable key={id} onPress={() => handleAddMember(id)}>
-                      <ListMember type={ListMemberType.ADD} memberId={id} onRemove={() => { }} />
+                      <ListMember type={ListMemberType.ADD} memberId={id} onRemove={() => {}} />
                     </Pressable>
                   ))}
                 </VStack>
               </VStack>
             )}
 
-            <Text className="text-xs text-typography-400 mb-1 flex-shrink-0">Selected Members:</Text>
-            <VStack className="flex-1 overflow-y-auto">
-              {memberList}
-            </VStack>
+            <Text className="text-xs text-typography-400 mb-1 flex-shrink-0">
+              Selected Members:
+            </Text>
+            <VStack className="flex-1 overflow-y-auto">{memberList}</VStack>
           </ModalBody>
 
           <ModalFooter className="flex-shrink-0">
