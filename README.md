@@ -6,6 +6,8 @@ UNSW Quest is a mobile application for UNSW student accommodation residents. The
 
 Commits should be written in conventional commit format `[JIRA ticket] [type]([Optional: fe/be]): [summary]`. The summary should be written in present tense as if its a command.
 
+Feature branches should be named `[JIRA ticket]-[summary]`. These should be merged into `development` where every week we merge `development` into `main` as a new release.
+
 ## Directroy Structure
 
 `app/(protected)/(tabs)` is routing for different pages/tabs in the app.
@@ -27,6 +29,8 @@ Commits should be written in conventional commit format `[JIRA ticket] [type]([O
 `utils/` contains utility function used across the code base for both frontend components as well as the firebase helpers
 
 ## Code Style
+
+JSDocs should be used for all helper functions.
 
 Code can be formatted through prettier by running `npm run format`.
 
