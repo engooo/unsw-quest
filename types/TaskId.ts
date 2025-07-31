@@ -2,4 +2,4 @@
 
 export type TaskId = string;
 
-export const exampleTaskId: TaskId = "ERQ4VOvTqrYF0rUE8RinOosKAs93"
+export const exampleTaskId: TaskId = 'ERQ4VOvTqrYF0rUE8RinOosKAs93';

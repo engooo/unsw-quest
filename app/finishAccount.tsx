@@ -8,7 +8,7 @@ import {
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Platform,
-  Keyboard
+  Keyboard,
 } from 'react-native';
 import { auth } from '@/firebaseConfig';
 import { useRouter } from 'expo-router';
@@ -26,7 +26,7 @@ import {
   SelectInput,
   SelectItem,
   SelectPortal,
-  SelectTrigger
+  SelectTrigger,
 } from '@/components/ui/select';
 import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
 
@@ -38,38 +38,35 @@ const CreateAccountScreen = () => {
   const [username, setUsername] = useState('');
   const [usernameError, setUsernameError] = useState('');
   const [college, setCollege] = useState('');
-  const [collegeError, setCollegeError] = useState('')
+  const [collegeError, setCollegeError] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [triedToProgress, setTriedToProgress] = useState(false)
+  const [triedToProgress, setTriedToProgress] = useState(false);
 
   useEffect(() => {
     if (!username) {
-      setUsernameError("^ Username cannot be empty")
+      setUsernameError('^ Username cannot be empty');
     } else {
-      setUsernameError('')
+      setUsernameError('');
     }
-  }, [username])
+  }, [username]);
 
   useEffect(() => {
     if (!collegeList.includes(college)) {
-      setCollegeError("^ Please select a valid UNSW college")
+      setCollegeError('^ Please select a valid UNSW college');
     } else {
-      setCollegeError('')
+      setCollegeError('');
     }
-  }, [college])
+  }, [college]);
 
   const validateStep = () => {
-    return (
-      (step === 1 && !usernameError) ||
-      (step === 2 && !collegeError)
-    )
-  }
+    return (step === 1 && !usernameError) || (step === 2 && !collegeError);
+  };
 
   const handleNext = () => {
-    setTriedToProgress(true)
+    setTriedToProgress(true);
     if (validateStep()) {
-      setTriedToProgress(false)
+      setTriedToProgress(false);
       setStep((prev) => prev + 1);
     }
   };
@@ -81,9 +78,9 @@ const CreateAccountScreen = () => {
   const handleCreateAccount = async () => {
     try {
       setIsLoading(true);
-      const email = auth.currentUser?.email
-      const uid = auth.currentUser?.uid
-      if (!email || !uid) throw new Error("This user does not exist");
+      const email = auth.currentUser?.email;
+      const uid = auth.currentUser?.uid;
+      if (!email || !uid) throw new Error('This user does not exist');
 
       const newUser: User = {
         name: username,
@@ -94,12 +91,9 @@ const CreateAccountScreen = () => {
         join_date: Timestamp.fromDate(new Date()),
         tasks: [],
         events: [],
-      }
+      };
 
-      await setDoc(doc(db, 'users', uid),
-        newUser,
-        { merge: true }
-      );
+      await setDoc(doc(db, 'users', uid), newUser, { merge: true });
 
       router.replace('/(tabs)');
     } catch (error: any) {
@@ -114,19 +108,18 @@ const CreateAccountScreen = () => {
       await signOut(auth);
       router.replace('/'); // or use `router.push('/login')` depending on your routing
     } catch (error: any) {
-      Alert.alert("Logout failed", error.message);
+      Alert.alert('Logout failed', error.message);
     }
   };
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1"
-      behavior='padding'
-    >
+    <KeyboardAvoidingView className="flex-1" behavior="padding">
       {/* Fix for web version */}
-      <TouchableWithoutFeedback onPress={() => {
-        if (Platform.OS !== 'web') Keyboard.dismiss();
-      }}>
+      <TouchableWithoutFeedback
+        onPress={() => {
+          if (Platform.OS !== 'web') Keyboard.dismiss();
+        }}
+      >
         <SafeAreaView className="flex-1 justify-center m-5">
           <SafeAreaView className="flex-1 justify-center m-5">
             <View className="absolute top-0 right-0">
@@ -135,7 +128,9 @@ const CreateAccountScreen = () => {
               </TouchableOpacity>
             </View>
             <Text className="text-4xl font-semibold mb-5">Welcome to Quest!</Text>
-            <Text className="text-lg font-semibold mb-10">Let&apos;s finish making your account</Text>
+            <Text className="text-lg font-semibold mb-10">
+              Let&apos;s finish making your account
+            </Text>
             {step === 1 && (
               <>
                 <Text className="text-base">Please choose a display name</Text>
@@ -147,10 +142,7 @@ const CreateAccountScreen = () => {
                   autoCapitalize="none"
                   placeholder="Display Name"
                 />
-                {
-                  triedToProgress &&
-                  <Text className="text-red-500">{usernameError}</Text>
-                }
+                {triedToProgress && <Text className="text-red-500">{usernameError}</Text>}
               </>
             )}
 
@@ -158,25 +150,22 @@ const CreateAccountScreen = () => {
               <>
                 <Text className="text-base">Which college are you in?</Text>
                 <Select selectedValue={college} onValueChange={setCollege}>
-                  <SelectTrigger className="bg-white p-3 rounded-lg my-2 border-none" variant="outline" size="md">
+                  <SelectTrigger
+                    className="bg-white p-3 rounded-lg my-2 border-none"
+                    variant="outline"
+                    size="md"
+                  >
                     <SelectInput placeholder="Press to Select" />
                   </SelectTrigger>
                   <SelectPortal>
                     <SelectContent>
                       {collegeList.map((collegeName, index) => (
-                        <SelectItem
-                          key={index}
-                          label={collegeName}
-                          value={collegeName}
-                        />
+                        <SelectItem key={index} label={collegeName} value={collegeName} />
                       ))}
                     </SelectContent>
                   </SelectPortal>
                 </Select>
-                {
-                  triedToProgress &&
-                  <Text className="text-red-500">{collegeError}</Text>
-                }
+                {triedToProgress && <Text className="text-red-500">{collegeError}</Text>}
               </>
             )}
 
@@ -207,10 +196,7 @@ const CreateAccountScreen = () => {
                   <Text className="text-white text-base">Back</Text>
                 </TouchableOpacity>
                 {step < 3 ? (
-                  <TouchableOpacity
-                    onPress={handleNext}
-                    className="bg-black px-5 py-3 rounded-lg"
-                  >
+                  <TouchableOpacity onPress={handleNext} className="bg-black px-5 py-3 rounded-lg">
                     <Text className="text-white text-base">Next</Text>
                   </TouchableOpacity>
                 ) : (
@@ -219,9 +205,7 @@ const CreateAccountScreen = () => {
                     disabled={isLoading}
                     className="bg-black px-5 py-3 rounded-lg"
                   >
-                    <Text
-                      className="text-white text-base"
-                    >
+                    <Text className="text-white text-base">
                       {isLoading ? 'Loading...' : 'Finish Account'}
                     </Text>
                   </TouchableOpacity>

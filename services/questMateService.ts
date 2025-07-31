@@ -1,16 +1,15 @@
-import { auth, firestore } from '../firebaseConfig';
-import { 
-  doc, 
+import { firestore } from '../firebaseConfig';
+import {
+  doc,
   getDoc,
   getDocs,
-  collection, 
-  updateDoc, 
+  collection,
+  updateDoc,
   arrayUnion,
   runTransaction,
-  increment
 } from 'firebase/firestore';
 
-import { format } from "date-fns"
+import { format } from 'date-fns';
 
 // ======================================
 // Fun Fact Challenge Answer Management
@@ -26,15 +25,15 @@ import { format } from "date-fns"
  */
 export const saveFunFactAnswer = async (userId: string, answer: string): Promise<void> => {
   const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef); 
+  const userDoc = await getDoc(userDocRef);
   if (!userDoc.exists()) {
     throw new Error('User does not exist');
   }
   await updateDoc(userDocRef, {
     'questmateInfo.answers.answer': answer,
-    'questmateInfo.answers.lastAnswerDate': new Date().toISOString()
+    'questmateInfo.answers.lastAnswerDate': new Date().toISOString(),
   });
-}
+};
 
 /**
  * Fetches the user's last submitted fun fact answer.
@@ -49,7 +48,7 @@ export const fetchFunFactAnswer = async (userId: string): Promise<string | null>
     throw new Error('User does not exist');
   }
   return userDoc.data()?.questmateInfo?.answers?.answer || null;
-}
+};
 
 /**
  * Checks whether the user has answered the fun fact question today.
@@ -68,7 +67,7 @@ export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
   const today = new Date().toISOString().split('T')[0];
   const lastAnswerDateSplit = lastAnswerDate.split('T')[0];
   return lastAnswerDateSplit === today;
-}
+};
 
 // ======================================
 // Fun Fact Challenge Question Management
@@ -82,16 +81,16 @@ export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
 export const fetchAllQuestions = async () => {
   try {
     const querySnapshot = await getDocs(collection(firestore, 'questions'));
-    const questions = querySnapshot.docs.map(doc => ({
+    const questions = querySnapshot.docs.map((doc) => ({
       id: doc.id,
-      text: doc.data().text
+      text: doc.data().text,
     }));
     return questions;
   } catch (error) {
-    console.error("Error fetching questions:", error);
+    console.error('Error fetching questions:', error);
     return [];
   }
-}
+};
 
 /**
  * Fetches all question IDs that the user has already answered.
@@ -104,16 +103,16 @@ export const fetchAllUsedQuestions = async (userId: string) => {
     const userDocRef = doc(firestore, 'users', userId);
     const userDoc = await getDoc(userDocRef);
     if (!userDoc.exists()) {
-      console.error("User document does not exist");
+      console.error('User document does not exist');
       return [];
     }
     const usedQuestions = userDoc.data()?.questmateInfo?.questions?.usedQuestions || [];
     return usedQuestions;
   } catch (error) {
-    console.error("Error fetching used questions:", error);
+    console.error('Error fetching used questions:', error);
     return [];
   }
-}
+};
 
 /**
  * Checks if the user has already generated a question today.
@@ -127,7 +126,7 @@ const hasGeneratedQuestionToday = (userDoc: any): boolean => {
   if (!lastGeneratedDate) return false;
   const lastGeneratedDateSplit = lastGeneratedDate.split('T')[0];
   return lastGeneratedDateSplit === today;
-}
+};
 
 /**
  * Gets the most recently generated question for the user.
@@ -142,14 +141,14 @@ const getLastQuestion = async (userDoc: any): Promise<{ id: string; text: string
     if (questionDoc.exists()) {
       return { id: questionDoc.id, text: questionDoc.data().text };
     } else {
-      console.error("Last generated question does not exist");
+      console.error('Last generated question does not exist');
       return null;
     }
   } else {
-    console.error("No last generated question ID found");
+    console.error('No last generated question ID found');
     return null;
   }
-}
+};
 
 /**
  * Returns a random fun fact question for the user, avoiding repeats where possible.
@@ -157,32 +156,35 @@ const getLastQuestion = async (userDoc: any): Promise<{ id: string; text: string
  * @param userId - The user's ID.
  * @returns A question object or null.
  */
-export const getRandomQuestion = async (userId: string): Promise<{ id: string; text: string } | null> => {
+export const getRandomQuestion = async (
+  userId: string,
+): Promise<{ id: string; text: string } | null> => {
   const userDocRef = doc(firestore, 'users', userId);
   const userDoc = await getDoc(userDocRef);
 
   if (hasGeneratedQuestionToday(userDoc.data())) {
     return getLastQuestion(userDoc);
-  } 
+  }
 
   const questions = await fetchAllQuestions();
   const usedQuestionIds = await fetchAllUsedQuestions(userId);
-  const unusedQuestionIds = questions.filter(q => !usedQuestionIds.includes(q.id))
+  const unusedQuestionIds = questions.filter((q) => !usedQuestionIds.includes(q.id));
 
-  const randomQuestion = unusedQuestionIds.length > 0
-    ? unusedQuestionIds[Math.floor(Math.random() * unusedQuestionIds.length)]
-    : questions[Math.floor(Math.random() * questions.length)];
+  const randomQuestion =
+    unusedQuestionIds.length > 0
+      ? unusedQuestionIds[Math.floor(Math.random() * unusedQuestionIds.length)]
+      : questions[Math.floor(Math.random() * questions.length)];
 
   if (unusedQuestionIds.length === 0) {
     await updateDoc(userDocRef, {
-      'questmateInfo.questions.usedQuestions': []
+      'questmateInfo.questions.usedQuestions': [],
     });
   }
 
   await updateDoc(userDocRef, {
     'questmateInfo.questions.usedQuestions': arrayUnion(randomQuestion.id),
     'questmateInfo.questions.lastQuestionGeneratedId': randomQuestion.id,
-    'questmateInfo.questions.lastQuestionGeneratedDate': new Date().toISOString()
+    'questmateInfo.questions.lastQuestionGeneratedDate': new Date().toISOString(),
   });
 
   return randomQuestion;
@@ -201,15 +203,15 @@ export const getRandomQuestion = async (userId: string): Promise<{ id: string; t
 export const hasPhotoTakenToday = async (userId: string): Promise<boolean> => {
   const userDocRef = doc(firestore, 'users', userId);
   const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {        
+  if (!userDoc.exists()) {
     throw new Error('User does not exist');
   }
   const lastPhotoDate = userDoc.data()?.questmateInfo?.photos?.lastPhotoDate;
-  if (!lastPhotoDate) return false;   
+  if (!lastPhotoDate) return false;
   const today = new Date().toISOString().split('T')[0];
   const lastPhotoDateSplit = lastPhotoDate.split('T')[0];
   return lastPhotoDateSplit === today;
-} 
+};
 
 /**
  * Saves the user's photo URI and the timestamp of when the photo was taken.
@@ -227,9 +229,9 @@ export const savePhotoTaken = async (userId: string, photoUri: string): Promise<
   }
   await updateDoc(userDocRef, {
     'questmateInfo.photos.photoUri': photoUri,
-    'questmateInfo.photos.lastPhotoDate': new Date().toISOString()
+    'questmateInfo.photos.lastPhotoDate': new Date().toISOString(),
   });
-} 
+};
 
 /**
  * Fetches the URI of the photo the user took (if any).
@@ -243,9 +245,9 @@ export const fetchPhotoTaken = async (userId: string): Promise<string | null> =>
   const userDoc = await getDoc(userDocRef);
   if (!userDoc.exists()) {
     throw new Error('User does not exist');
-  }         
+  }
   return userDoc.data()?.questmateInfo?.photos?.photoUri || null;
-} 
+};
 
 // ======================================
 // Match Making Service
@@ -258,7 +260,7 @@ export const fetchPhotoTaken = async (userId: string): Promise<string | null> =>
  */
 export const getCurrentWeekId = () => {
   return format(new Date(), "yyyy-'W'II");
-}
+};
 
 /**
  * Attempts to match the user with a QuestMate for the current week.
@@ -270,8 +272,8 @@ export const getCurrentWeekId = () => {
  */
 export const tryMatchQuestMate = async (userId: string) => {
   const weekId = format(new Date(), "yyyy-'W'II");
-  const weekRef = doc(firestore, "questMateWeek", weekId);
-  const userMatchRef = doc(firestore, "questMateWeek", weekId, "matches", userId);
+  const weekRef = doc(firestore, 'questMateWeek', weekId);
+  const userMatchRef = doc(firestore, 'questMateWeek', weekId, 'matches', userId);
 
   const matchSnapshot = await getDoc(userMatchRef);
   if (matchSnapshot.exists()) return; // already matched this week
@@ -286,7 +288,7 @@ export const tryMatchQuestMate = async (userId: string) => {
 
     if (queue.length > 0) {
       const partnerId = queue[0];
-      const partnerRef = doc(firestore, "questMateWeek", weekId, "matches", partnerId);
+      const partnerRef = doc(firestore, 'questMateWeek', weekId, 'matches', partnerId);
 
       transaction.set(userMatchRef, { partnerId });
       transaction.set(partnerRef, { partnerId: userId });
@@ -297,12 +299,16 @@ export const tryMatchQuestMate = async (userId: string) => {
       });
     } else {
       // No one waiting, add self to queue
-      transaction.set(weekRef, {
-        waitingQueue: arrayUnion(userId),
-      }, { merge: true });
+      transaction.set(
+        weekRef,
+        {
+          waitingQueue: arrayUnion(userId),
+        },
+        { merge: true },
+      );
     }
   });
-}
+};
 
 /**
  * Retrieves the user's matched QuestMate for the current week.
@@ -312,10 +318,10 @@ export const tryMatchQuestMate = async (userId: string) => {
  */
 export const getQuestMate = async (userId: string) => {
   const weekId = await getCurrentWeekId();
-  const matchRef = doc(firestore, "questMateWeek", weekId, "matches", userId);
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', userId);
   const matchSnap = await getDoc(matchRef);
   return matchSnap.exists() ? matchSnap.data().partnerId : null;
-}
+};
 
 /**
  * Marks the user as opted-in for the current week's challenge.
@@ -326,12 +332,12 @@ export const getQuestMate = async (userId: string) => {
 export const optInForWeek = async (userId: string) => {
   const weekId = getCurrentWeekId();
 
-  const userRef = doc(firestore, "users", userId);
+  const userRef = doc(firestore, 'users', userId);
 
   await updateDoc(userRef, {
-    "questMateStatus.optedInWeeks": arrayUnion(weekId),
+    'questMateStatus.optedInWeeks': arrayUnion(weekId),
   });
-}
+};
 
 /**
  * Checks if the user has opted-in for the current week's challenge.
@@ -341,10 +347,10 @@ export const optInForWeek = async (userId: string) => {
  */
 export const hasOptedInForWeek = async (userId: string): Promise<boolean> => {
   const weekId = getCurrentWeekId();
-  const userSnap = await getDoc(doc(firestore, "users", userId));
+  const userSnap = await getDoc(doc(firestore, 'users', userId));
   const data = userSnap.data();
   return data?.questMateStatus?.optedInWeeks?.includes(weekId) ?? false;
-}
+};
 
 /**
  * Marks the user's challenge as completed for the current week.
@@ -354,10 +360,10 @@ export const hasOptedInForWeek = async (userId: string): Promise<boolean> => {
  */
 export const markChallengeComplete = async (userId: string): Promise<void> => {
   const weekId = getCurrentWeekId();
-  const userRef = doc(firestore, "users", userId);
+  const userRef = doc(firestore, 'users', userId);
 
   await updateDoc(userRef, {
-    "questMateStatus.completedWeeks": arrayUnion(weekId),
+    'questMateStatus.completedWeeks': arrayUnion(weekId),
   });
 };
 
@@ -369,9 +375,8 @@ export const markChallengeComplete = async (userId: string): Promise<void> => {
  */
 export const hasCompletedChallenge = async (userId: string): Promise<boolean> => {
   const weekId = getCurrentWeekId();
-  const userSnap = await getDoc(doc(firestore, "users", userId));
+  const userSnap = await getDoc(doc(firestore, 'users', userId));
 
   const data = userSnap.data();
   return data?.questMateStatus?.completedWeeks?.includes(weekId) ?? false;
 };
-

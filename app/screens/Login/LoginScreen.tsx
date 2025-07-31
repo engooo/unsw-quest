@@ -60,6 +60,6 @@ const LoginScreen = () => {
       </Card>
     </LinearGradient>
   );
-}
+};
 
 export default LoginScreen;

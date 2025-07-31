@@ -7,25 +7,25 @@
  * See a full list of supported triggers at https://firebase.google.com/docs/functions
  */
 
-import {setGlobalOptions} from "firebase-functions";
-import { onDocumentCreated } from "firebase-functions/v2/firestore";
-import { initializeApp } from "firebase-admin/app";
-import { getDatabase, ServerValue } from "firebase-admin/database";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import tz from "dayjs/plugin/timezone";
-import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
-import weekOfYear from "dayjs/plugin/weekOfYear";
-import isoWeek from "dayjs/plugin/isoWeek";
+import { setGlobalOptions } from 'firebase-functions';
+import { onDocumentCreated } from 'firebase-functions/v2/firestore';
+import { initializeApp } from 'firebase-admin/app';
+import { getDatabase, ServerValue } from 'firebase-admin/database';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import tz from 'dayjs/plugin/timezone';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import weekOfYear from 'dayjs/plugin/weekOfYear';
+import isoWeek from 'dayjs/plugin/isoWeek';
 
 // Initialize Firebase Admin
 initializeApp();
 
 // Term start dates for 2025 (O-Week)
 const TERM_START_DATES = {
-  1: dayjs("2025-02-10"),
-  2: dayjs("2025-05-26"),
-  3: dayjs("2025-09-08"),
+  1: dayjs('2025-02-10'),
+  2: dayjs('2025-05-26'),
+  3: dayjs('2025-09-08'),
 } as const;
 
 /**
@@ -38,7 +38,7 @@ const getCurrentTerm = (date: dayjs.Dayjs): number => {
   const term3Start = TERM_START_DATES[3].year(year);
   const term2Start = TERM_START_DATES[2].year(year);
   const term1Start = TERM_START_DATES[1].year(year);
-  
+
   if (date.isSameOrAfter(term3Start)) {
     return 3;
   } else if (date.isSameOrAfter(term2Start)) {
@@ -49,7 +49,7 @@ const getCurrentTerm = (date: dayjs.Dayjs): number => {
     // If before term 1, consider it as term 3 of previous year
     return 3;
   }
-}
+};
 
 // Start writing functions
 // https://firebase.google.com/docs/functions/typescript
@@ -64,9 +64,9 @@ const getCurrentTerm = (date: dayjs.Dayjs): number => {
 // functions should each use functions.runWith({ maxInstances: 10 }) instead.
 // In the v1 API, each function can only serve one request per container, so
 // this will be the maximum concurrent request count.
-setGlobalOptions({ 
+setGlobalOptions({
   maxInstances: 10,
-  region: "australia-southeast1"
+  region: 'australia-southeast1',
 });
 
 dayjs.extend(utc);
@@ -85,42 +85,52 @@ dayjs.extend(isoWeek);
  */
 export const onPointEvent = onDocumentCreated(
   {
-    document: "pointsEvents/{eventId}",
-    region: "australia-southeast1"
+    document: 'pointsEvents/{eventId}',
+    region: 'australia-southeast1',
   },
   async (event) => {
     const data = event.data?.data();
     if (!data) {
       return;
     }
-    const { uid, points, college, activity } = data as { uid: string; points: number; college: string; activity: string };
-    const now   = dayjs().tz("Australia/Sydney");
-    const daily = `daily_${now.format("YYYYMMDD")}`;
-    const week  = `weekly_${now.format("YYYY")}W${now.isoWeek().toString().padStart(2, '0')}`;
+    const { uid, points, college, activity } = data as {
+      uid: string;
+      points: number;
+      college: string;
+      activity: string;
+    };
+    const now = dayjs().tz('Australia/Sydney');
+    const daily = `daily_${now.format('YYYYMMDD')}`;
+    const week = `weekly_${now.format('YYYY')}W${now.isoWeek().toString().padStart(2, '0')}`;
     const currentTerm = getCurrentTerm(now);
-    const term  = `term_${now.year()}_${currentTerm}`;
+    const term = `term_${now.year()}_${currentTerm}`;
 
     const rtdb = getDatabase();
     await rtdb.ref().update({
       [`leaderboards/allTime/users/All Points/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/allTime/users/${activity}/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/allTime/colleges/All Points/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/allTime/colleges/${activity}/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/allTime/colleges/${activity}/${college}/points`]:
+        ServerValue.increment(points),
 
       [`leaderboards/${daily}/users/All Points/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${daily}/users/${activity}/${uid}/points`]: ServerValue.increment(points),
-      [`leaderboards/${daily}/colleges/All Points/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${daily}/colleges/${activity}/${college}/points`]: ServerValue.increment(points),
-      
+      [`leaderboards/${daily}/colleges/All Points/${college}/points`]:
+        ServerValue.increment(points),
+      [`leaderboards/${daily}/colleges/${activity}/${college}/points`]:
+        ServerValue.increment(points),
+
       [`leaderboards/${week}/users/All Points/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${week}/users/${activity}/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${week}/colleges/All Points/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${week}/colleges/${activity}/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${week}/colleges/${activity}/${college}/points`]:
+        ServerValue.increment(points),
 
       [`leaderboards/${term}/users/All Points/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${term}/users/${activity}/${uid}/points`]: ServerValue.increment(points),
       [`leaderboards/${term}/colleges/All Points/${college}/points`]: ServerValue.increment(points),
-      [`leaderboards/${term}/colleges/${activity}/${college}/points`]: ServerValue.increment(points),
+      [`leaderboards/${term}/colleges/${activity}/${college}/points`]:
+        ServerValue.increment(points),
     });
   },
 );

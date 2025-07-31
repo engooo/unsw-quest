@@ -1,13 +1,12 @@
-import React from "react";
-import { View, ActivityIndicator } from 'react-native'
-import { Text } from "@/components/ui/text";
-import { Button, ButtonText } from "@/components/ui/button";
+import React from 'react';
+import { View, ActivityIndicator } from 'react-native';
+import { Text } from '@/components/ui/text';
+import { Button, ButtonText } from '@/components/ui/button';
 
-import { useRouter } from "expo-router";
-
+import { useRouter } from 'expo-router';
 
 const QuestMateLoading = () => {
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <>
@@ -16,18 +15,16 @@ const QuestMateLoading = () => {
 
         <Text className="text-white text-lg">No QuestMate just yet... </Text>
         <Text className="text-white text-lg">Check back soon to meet your match!</Text>
-        
+
         <Button
           onPress={() => router.back()}
           className="mt-8 h-14 px-6 bg-white rounded-2xl justify-center items-center"
         >
-          <ButtonText className="text-purple-700 text-base font-semibold ">
-            Return Home
-          </ButtonText>
+          <ButtonText className="text-purple-700 text-base font-semibold ">Return Home</ButtonText>
         </Button>
-      </View>    
+      </View>
     </>
-  )
-}
+  );
+};
 
 export default QuestMateLoading;

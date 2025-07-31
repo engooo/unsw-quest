@@ -4,5 +4,5 @@ export enum PointActivity {
   QuestMate = 'Quest Mate',
   CampusCloseUp = 'Campus Closeup',
   JourneyMap = 'Journey Map',
-  Events = 'Events'
+  Events = 'Events',
 }

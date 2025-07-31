@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { HStack } from "@/components/ui/hstack";
+import { HStack } from '@/components/ui/hstack';
 import GameCard from '../../components/GameCard';
 
 const GamesScreen = () => {
@@ -17,7 +17,7 @@ const GamesScreen = () => {
       description: 'Match a peer from the same college to find and interact with other residents',
       qp: 100,
       image: require('../../../assets/images/unsw_lion_highfive.png'),
-      route: '/screens/QuestMate/QuestMateScreen',      
+      route: '/screens/QuestMate/QuestMateScreen',
       instructions: `Welcome to QuestMate!
 
 Your mission is to find your assigned college mate and complete the challenge together.
@@ -72,10 +72,7 @@ Think carefully, and good luck exploring the campus!`,
           </HStack>
         </VStack>
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 16 }}
-        >
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 16 }}>
           <VStack className="gap-5">
             {games.map((game) => (
               <GameCard

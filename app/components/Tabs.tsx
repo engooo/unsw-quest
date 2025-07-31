@@ -18,7 +18,7 @@ interface TabsProps {
 
 const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab, onTabChange, showCounts = false }) => {
   const [activeTab, setActiveTab] = useState(() => {
-    if (defaultTab && tabs.some(tab => tab.title === defaultTab)) {
+    if (defaultTab && tabs.some((tab) => tab.title === defaultTab)) {
       return defaultTab;
     }
     return tabs.length > 0 ? tabs[0].title : '';
@@ -29,23 +29,24 @@ const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab, onTabChange, showCounts =
     onTabChange?.(tabTitle);
   };
 
-  const activeContent = tabs.find(tab => tab.title === activeTab)?.content;
+  const activeContent = tabs.find((tab) => tab.title === activeTab)?.content;
 
   return (
     <>
       <Box className="flex-row mb-4">
-        {tabs.map(tab => (
+        {tabs.map((tab) => (
           <Pressable
             key={tab.title}
             onPress={() => handleTabChange(tab.title)}
             className={`flex-1 p-2 items-center border-b-2 ${activeTab === tab.title ? 'border-blue-500' : 'border-transparent'}`}
           >
-            <Text 
+            <Text
               className={`${activeTab === tab.title ? 'text-blue-500' : 'text-gray-500'} font-semibold text-sm text-center`}
               numberOfLines={1}
               adjustsFontSizeToFit={true}
             >
-              {tab.title}{showCounts && tab.count !== undefined ? ` (${tab.count})` : ''}
+              {tab.title}
+              {showCounts && tab.count !== undefined ? ` (${tab.count})` : ''}
             </Text>
           </Pressable>
         ))}

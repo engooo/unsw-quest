@@ -7,10 +7,10 @@ import {
   ModalHeader,
   ModalFooter,
   ModalBody,
-} from "@/components/ui/modal"
+} from '@/components/ui/modal';
 import { Text } from '@/components/ui/text';
-import { Image } from "@/components/ui/image";
-import { Box } from "@/components/ui/box";
+import { Image } from '@/components/ui/image';
+import { Box } from '@/components/ui/box';
 import { VStack } from '@/components/ui/vstack';
 
 interface BuildingInfoModalProps {
