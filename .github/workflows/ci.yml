@@ -23,10 +23,13 @@ jobs:
         run: npm ci
 
       - name: Lint
+        working-directory: ./
         run: npm run lint
 
       - name: Type check
+        working-directory: ./
         run: npx tsc --noEmit
 
       - name: Run tests
+        working-directory: ./
         run: npm test

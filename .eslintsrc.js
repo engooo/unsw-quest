@@ -1,5 +1,6 @@
 module.exports = {
   root: true,
+  ignorePatterns: ['**/functions/**'],
   parser: '@typescript-eslint/parser',
   parserOptions: {
     ecmaVersion: 2020,

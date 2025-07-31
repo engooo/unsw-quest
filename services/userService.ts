@@ -439,13 +439,13 @@ export const updateUserAvatar = async (blob: Blob) => {
   return path;
 };
 
-export const getUserName = async (userId: any): Promise<string | null> => {
+export const getUserName = async (userId: any): Promise<string | undefined> => {
   return getDoc(doc(firestore, 'users', userId))
     .then((doc) => {
       if (!doc.exists()) {
         throw new Error('User not found');
       }
-      return doc.data().name ?? null;
+      return doc.data().name ?? undefined;
     })
     .catch((error) => {
       console.error('Error getting user:', error);
@@ -453,13 +453,13 @@ export const getUserName = async (userId: any): Promise<string | null> => {
     });
 };
 
-export const getUserAvatarUrl = async (userId: any): Promise<string | null> => {
+export const getUserAvatarUrl = async (userId: any): Promise<string | undefined> => {
   return getDoc(doc(firestore, 'users', userId))
     .then((doc) => {
       if (!doc.exists()) {
         throw new Error('User not found');
       }
-      return doc.data().avatarUrl ?? null;
+      return doc.data().avatarUrl ?? undefined;
     })
     .catch((error) => {
       console.error('Error getting user avatar URL:', error);

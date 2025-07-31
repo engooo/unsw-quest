@@ -83,6 +83,7 @@ const CreateAccountScreen = () => {
       if (!email || !uid) throw new Error('This user does not exist');
 
       const newUser: User = {
+        id: uid,
         name: username,
         email: email,
         college: college,
