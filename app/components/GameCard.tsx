@@ -13,7 +13,7 @@ import {
   ModalHeader,
   ModalBody,
   ModalFooter,
-} from "@/components/ui/modal"
+} from '@/components/ui/modal';
 
 interface GameCardProps {
   title: string;
@@ -48,10 +48,7 @@ const GameCard: React.FC<GameCardProps> = ({
         <Text className="text-sm text-gray-600 mb-3">{description}</Text>
 
         <HStack className="gap-3">
-          <Pressable
-            className="bg-black px-4 py-2 rounded-full"
-            onPress={onPress}
-          >
+          <Pressable className="bg-black px-4 py-2 rounded-full" onPress={onPress}>
             <Text className="text-white text-sm font-semibold">Play</Text>
           </Pressable>
 
@@ -89,4 +86,3 @@ const GameCard: React.FC<GameCardProps> = ({
 };
 
 export default GameCard;
-

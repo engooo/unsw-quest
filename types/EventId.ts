@@ -2,4 +2,4 @@
 
 export type EventId = string;
 
-export const exampleEventId: EventId = "ERQ4VOvTqrYF0rUE8RinOosKAs93"
+export const exampleEventId: EventId = 'ERQ4VOvTqrYF0rUE8RinOosKAs93';

@@ -1,7 +1,7 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import { getStorage } from "firebase/storage";
+import { getStorage } from 'firebase/storage';
 import Constants from 'expo-constants';
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 // Ignoring due to an issue with the Firebase Auth package in React Native
@@ -20,7 +20,7 @@ const firebaseConfig = {
   messagingSenderId: expoConfig?.extra?.firebaseMessagingSenderId,
   appId: expoConfig?.extra?.firebaseAppId,
   measurementId: expoConfig?.extra?.firebaseMeasurementId,
-  databaseURL: expoConfig?.extra?.firebaseDatabaseURL
+  databaseURL: expoConfig?.extra?.firebaseDatabaseURL,
 };
 
 let firebaseApp;

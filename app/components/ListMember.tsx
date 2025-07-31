@@ -3,13 +3,13 @@
 // Allows for suggested users to be displayed differently
 // with a "Select" label instead of a remove button).
 
-import { Avatar, AvatarFallbackText, AvatarImage } from "@/components/ui/avatar";
-import { HStack } from "@/components/ui/hstack";
-import { CloseIcon, Icon } from "@/components/ui/icon";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import { getUserAvatarUrl, getUserName } from "@/services/userService";
-import React, { useEffect, useState } from "react";
+import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
+import { HStack } from '@/components/ui/hstack';
+import { CloseIcon, Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { getUserAvatarUrl, getUserName } from '@/services/userService';
+import React, { useEffect, useState } from 'react';
 
 interface ListMemberProps {
   memberId: string;
@@ -20,19 +20,19 @@ interface ListMemberProps {
 export enum ListMemberType {
   ADD,
   REMOVE,
-  NONE
+  NONE,
 }
 
 const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, type }) => {
-  const [name, setName] = useState<string | null>(null);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [name, setName] = useState<string | undefined>(undefined);
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    getUserAvatarUrl(memberId).then(url => setAvatarUrl(url));
-    getUserName(memberId).then(name => setName(name));
-  }, []);
+    getUserAvatarUrl(memberId).then((url: string | undefined) => setAvatarUrl(url));
+    getUserName(memberId).then((name: string | undefined) => setName(name));
+  });
 
-  if (!name) return null;
+  if (!name) return undefined;
 
   const determineLabel = (type: ListMemberType) => {
     switch (type) {
@@ -43,13 +43,13 @@ const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, type }) => 
           <Pressable onPress={onRemove}>
             <Icon as={CloseIcon} size="md" className="stroke-background-400" />
           </Pressable>
-        )
+        );
       case ListMemberType.NONE:
-        <></>
+        return <></>;
       default:
-        return null;
+        return undefined;
     }
-  }
+  };
 
   return (
     <HStack className="items-center justify-between p-3 h-16 flex-shrink-0">

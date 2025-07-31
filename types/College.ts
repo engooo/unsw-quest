@@ -2,4 +2,4 @@
 
 export type College = string;
 
-export const exampleCollege: College = "exampleCollege"
+export const exampleCollege: College = 'exampleCollege';
