@@ -1,4 +1,5 @@
 import { auth, firestore } from '../firebaseConfig';
+import { getStorage, ref, uploadBytes } from 'firebase/storage';
 import {
   doc,
   getDoc,
@@ -177,53 +178,72 @@ export const fetchRandomQuestion = async (): Promise<string | null> => {
  * @returns A promise that resolves to true if the user has taken a photo today, otherwise false.
  * @throws If the user does not exist in the database.
  */
-export const hasPhotoTakenToday = async (userId: string): Promise<boolean> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const hasPhotoTakenToday = async (): Promise<boolean> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  const lastPhotoDate = userDoc.data()?.questmateInfo?.photos?.lastPhotoDate;
-  if (!lastPhotoDate) return false;
-  const today = new Date().toISOString().split('T')[0];
-  const lastPhotoDateSplit = lastPhotoDate.split('T')[0];
-  return lastPhotoDateSplit === today;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef)
+  if (matchDoc.data()?.photoUrl) {
+    return true
+  } else {
+    return false
+  }
+  
 };
 
+
 /**
- * Saves the user's photo URI and the timestamp of when the photo was taken.
+ * Uploads a user's questmate photo to Firebase Storage.
  *
- * @param userId - The user's unique identifier.
- * @param photoUri - The URI of the photo to be saved.
- * @returns A promise that resolves when the photo data is successfully saved.
- * @throws If the user does not exist in the database.
+ * @param {Blob} file - The Blob object representing the questmate image to upload.
+ * @returns {Promise<string>} The URL of the uploaded avatar.
+ * @throws {Error} If the user is not authenticated or if the upload fails.
  */
-export const savePhotoTaken = async (userId: string, photoUri: string): Promise<void> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  await updateDoc(userDocRef, {
-    'questmateInfo.photos.photoUri': photoUri,
-    'questmateInfo.photos.lastPhotoDate': new Date().toISOString(),
+
+  const resp = await fetch(uri);
+  const blob = await resp.blob();
+  const storage = getStorage();
+  const storageRef = ref(storage, `questmatePhotos/${user.uid}`);
+
+  await uploadBytes(storageRef, blob);
+  const url = `https://firebasestorage.googleapis.com/v0/b/${storageRef.bucket}/o/${encodeURIComponent(storageRef.fullPath)}?alt=media`;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  await updateDoc(matchRef, {
+    'photoUrl': url
   });
+
+  return url;
 };
+
 
 /**
  * Fetches the URI of the photo the user took (if any).
  *
- * @param userId - The user's unique identifier.
  * @returns A promise that resolves to the photo URI or null if not found.
  * @throws If the user does not exist in the database.
  */
-export const fetchPhotoTaken = async (userId: string): Promise<string | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const fetchPhotoTaken = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  return userDoc.data()?.questmateInfo?.photos?.photoUri || null;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  
+  const matchDoc = await getDoc(matchRef)
+  return matchDoc.data()?.photo
 };
 
 // ======================================

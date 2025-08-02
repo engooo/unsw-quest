@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Image, Alert, Platform } from 'react-nati
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/button';
 import * as ImagePicker from 'expo-image-picker';
-import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from '@/services/questMateService';
+import { hasPhotoTakenToday, uploadQuestmatePhoto, fetchPhotoTaken } from '@/services/questMateService';
 import { getUserId } from '@/services/userService';
 import * as Device from 'expo-device';
 
@@ -26,10 +26,10 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
 
       // Check if the user has taken photo today
       try {
-        const hasTakenPhoto = await hasPhotoTakenToday(userId);
+        const hasTakenPhoto = await hasPhotoTakenToday();
         if (hasTakenPhoto) {
-          const photoUri = await fetchPhotoTaken(userId);
-          setPhoto(photoUri);
+          const photoUrl = await fetchPhotoTaken();
+          setPhoto(photoUrl);
           setPhotoTaken(true);
         }
       } catch (error) {
@@ -63,15 +63,10 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
     }
 
     if (!result.canceled) {
-      setPhoto(result.assets[0].uri);
+      const photoUrl = await uploadQuestmatePhoto(result.assets[0].uri)
+      setPhoto(photoUrl);
       setPhotoTaken(true);
-      onPhotoSubmission(result.assets[0].uri);
-      const userId = await getUserId();
-      if (!userId) {
-        console.error('User ID not found');
-        return;
-      }
-      await savePhotoTaken(userId, result.assets[0].uri);
+      onPhotoSubmission(photoUrl);
     }
   };
 
