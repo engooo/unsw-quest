@@ -47,3 +47,37 @@ export const getUserCloseUpStats = async (): Promise<{ currLocation: string, zoo
     throw new Error(`Failed to get close-up stats for user ${user.uid}`);
   }
 };
+
+/**
+ * Retrieves the close-up game configuration from Firestore.
+ * @returns Promise<{ currentRound: Date, roundLength: number }>
+ * @throws Error if config is missing or fields are invalid
+ */
+export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: string }> => {
+  try {
+    const closeUpConfigRef = doc(firestore, 'closeUp', 'config');
+    const closeUpConfigDoc = await getDoc(closeUpConfigRef);
+
+    if (!closeUpConfigDoc.exists()) {
+      throw new Error('Close-up config document does not exist.');
+    }
+
+    const closeUpConfig = closeUpConfigDoc.data();
+
+    if (
+      !closeUpConfig ||
+      !closeUpConfig.roundEnd ||
+      !closeUpConfig.roundId
+    ) {
+      throw new Error('Close-up config is missing required fields.');
+    }
+
+    return {
+      roundEnd: closeUpConfig.roundEnd.toDate(),
+      roundId: closeUpConfig.roundId,
+    };
+  } catch (error) {
+    console.error('Error retrieving close-up config:', error);
+    throw new Error('Failed to retrieve close-up config.');
+  }
+};
