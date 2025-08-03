@@ -5,6 +5,7 @@ import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { collegeList } from '@/constants/CollegeList';
 import { PointActivity } from '@/constants/pointActivity';
 import {
   subscribeToAllTimeCollegeLeaderboard,
@@ -16,7 +17,7 @@ import {
   subscribeToWeeklyCollegeLeaderboard,
   subscribeToWeeklyLeaderboard,
 } from '@/services/leaderboardService';
-import { getCurrentUserCollege } from '@/services/userService';
+import { getAllUsers, getCurrentUserCollege } from '@/services/userService';
 import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
 import { User } from '@/types/User';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -42,6 +43,7 @@ const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
   
   const [cachedUserData, setCachedUserData] = useState<CachedUserData>({
     'All-Time': {
@@ -116,6 +118,33 @@ const LeaderboardScreen = () => {
   const currentUsers = cachedUserData[timeFilter][activityFilter];
   const currentColleges = cachedCollegeData[timeFilter][activityFilter];
 
+  const mergeUsersWithLeaderboardData = useCallback((leaderboardUsers: User[], allUsersList: User[]): User[] => {
+    const leaderboardMap = new Map(leaderboardUsers.map(user => [user.id, user]));
+    
+    return allUsersList.map(user => {
+      const leaderboardUser = leaderboardMap.get(user.id);
+      return {
+        ...user,
+        points: leaderboardUser?.points || 0,
+      };
+    }).sort((a, b) => b.points - a.points);
+  }, []);
+
+  const mergeCollegesWithLeaderboardData = useCallback((leaderboardColleges: CollegeLeaderboard[]): CollegeLeaderboard[] => {
+    const leaderboardMap = new Map(leaderboardColleges.map(college => [college.name, college]));
+    
+    return collegeList.map(collegeName => {
+      const leaderboardCollege = leaderboardMap.get(collegeName);
+      return {
+        name: collegeName,
+        points: leaderboardCollege?.points || 0,
+      };
+    }).sort((a, b) => b.points - a.points);
+  }, []);
+
+  const mergedUsers = mergeUsersWithLeaderboardData(currentUsers, allUsers);
+  const mergedColleges = mergeCollegesWithLeaderboardData(currentColleges);
+
   const refreshUserCollege = useCallback(async () => {
     try {
       setUserCollege(await getCurrentUserCollege());
@@ -129,6 +158,19 @@ const LeaderboardScreen = () => {
       refreshUserCollege();
     }, [refreshUserCollege]),
   );
+
+  useEffect(() => {
+    const loadAllUsers = async () => {
+      try {
+        const users = await getAllUsers();
+        setAllUsers(users);
+      } catch (error) {
+        console.error('Error loading all users:', error);
+      }
+    };
+
+    loadAllUsers();
+  }, []);
 
   useEffect(() => {
     const unsubscribeFunctions: (() => void)[] = [];
@@ -220,11 +262,11 @@ const LeaderboardScreen = () => {
     {
       title: userCollege,
       content:
-        currentUsers.filter((user: User) => user.college === userCollege).length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedUsers.filter((user: User) => user.college === userCollege).length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No users found for this college.</Text>
         ) : (
           <UserLeaderBoard
-            users={currentUsers.filter((user: User) => user.college === userCollege)}
+            users={mergedUsers.filter((user: User) => user.college === userCollege)}
             displayCollege={false}
           />
         ),
@@ -232,19 +274,19 @@ const LeaderboardScreen = () => {
     {
       title: 'Overall',
       content:
-        currentUsers.length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedUsers.length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No users found.</Text>
         ) : (
-          <UserLeaderBoard users={currentUsers} displayCollege={true} />
+          <UserLeaderBoard users={mergedUsers} displayCollege={true} />
         ),
     },
     {
       title: 'Colleges',
       content:
-        currentColleges.length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedColleges.length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No colleges found.</Text>
         ) : (
-          <CollegeLeaderboardList colleges={currentColleges} />
+          <CollegeLeaderboardList colleges={mergedColleges} />
         ),
     },
   ];
