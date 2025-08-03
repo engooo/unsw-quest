@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
-import { LinearGradient } from 'expo-linear-gradient';
-import { VStack } from '@/components/ui/vstack';
-import { Card } from '@/components/ui/card';
-import { router } from 'expo-router';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/firebaseConfig';
 import LoginForm from '@/components/LoginForm';
 import LoginHeader from '@/components/LoginHeader';
+import { Card } from '@/components/ui/card';
+import { VStack } from '@/components/ui/vstack';
+import { auth } from '@/firebaseConfig';
 import { useAlerts } from '@/hooks/useAlerts';
+import { handleAuthError } from '@/utils/authErrorMessages';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import React, { useState } from 'react';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -25,17 +26,18 @@ const LoginScreen = () => {
         router.replace('/(tabs)');
       }
     } catch (error: any) {
-      showError('Sign in failed: ' + error.message);
+      showError(handleAuthError(error));
     }
     setTimeout(() => setIsLoading(false), 2000);
   };
 
   const signUp = async () => {
+    setIsLoading(true);
     try {
       const user = await createUserWithEmailAndPassword(auth, email, password);
       if (user) router.replace('/(tabs)');
     } catch (error: any) {
-      showError('Sign up failed: ' + error.message);
+      showError(handleAuthError(error));
     }
     setTimeout(() => setIsLoading(false), 2000);
   };
