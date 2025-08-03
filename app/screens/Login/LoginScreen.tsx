@@ -7,12 +7,15 @@ import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'fire
 import { auth } from '@/firebaseConfig';
 import LoginForm from '@/components/LoginForm';
 import LoginHeader from '@/components/LoginHeader';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const { showError } = useAlerts();
 
   const signIn = async () => {
     setIsLoading(true);
@@ -22,7 +25,7 @@ const LoginScreen = () => {
         router.replace('/(tabs)');
       }
     } catch (error: any) {
-      alert('Sign in failed: ' + error.message);
+      showError('Sign in failed: ' + error.message);
     }
     setTimeout(() => setIsLoading(false), 2000);
   };
@@ -32,7 +35,7 @@ const LoginScreen = () => {
       const user = await createUserWithEmailAndPassword(auth, email, password);
       if (user) router.replace('/(tabs)');
     } catch (error: any) {
-      alert('Sign up failed: ' + error.message);
+      showError('Sign up failed: ' + error.message);
     }
     setTimeout(() => setIsLoading(false), 2000);
   };

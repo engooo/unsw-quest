@@ -4,7 +4,6 @@ import {
   TextInput,
   Text,
   TouchableOpacity,
-  Alert,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Platform,
@@ -29,6 +28,7 @@ import {
   SelectTrigger,
 } from '@/components/ui/select';
 import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const db = getFirestore();
 
@@ -42,6 +42,9 @@ const CreateAccountScreen = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [triedToProgress, setTriedToProgress] = useState(false);
+
+  const { showError } = useAlerts();
+
 
   useEffect(() => {
     if (!username) {
@@ -98,7 +101,7 @@ const CreateAccountScreen = () => {
 
       router.replace('/(tabs)');
     } catch (error: any) {
-      alert('Error creating account:' + error.message);
+      showError('Error creating account:' + error.message);
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +112,7 @@ const CreateAccountScreen = () => {
       await signOut(auth);
       router.replace('/'); // or use `router.push('/login')` depending on your routing
     } catch (error: any) {
-      Alert.alert('Logout failed', error.message);
+      showError('Logout failed: ' + error.message);
     }
   };
 

@@ -12,7 +12,7 @@ const AlertContainer: React.FC = () => {
   }
 
   return (
-    <View className="absolute top-0 left-0 right-0 z-50 px-4 pt-2" style={{ paddingTop: 50 }}>
+    <View className="absolute pt-20 left-0 right-0 z-50 px-4">
       <VStack className="gap-2">
         {alerts.map((alert) => (
           <AnimatedAlert

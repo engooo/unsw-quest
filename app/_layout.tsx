@@ -3,9 +3,11 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
+import { View } from 'react-native';
 import { AlertProvider } from '../contexts/AlertContext';
 import { AuthProvider } from '../contexts/authContext';
 import '../global.css';
+import AlertContainer from './components/AlertContainer';
 // import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function RootLayout() {
@@ -24,36 +26,39 @@ export default function RootLayout() {
       {/* <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}> */}
       <AuthProvider>
         <AlertProvider>
-          <StatusBar style="auto" />
-          <Stack>
-            <Stack.Screen
-              name="(protected)"
-              options={{
-                headerShown: false,
-                animation: 'none',
-              }}
-            />
-            <Stack.Screen
-              name="login"
-              options={{
-                headerShown: false,
-                animation: 'none',
-              }}
-            />
-            <Stack.Screen
-              name="finishAccount"
-              options={{
-                headerShown: false,
-                animation: 'none',
-              }}
-            />
-            <Stack.Screen
-              name="screens/QuestMate/QuestMateScreen"
-              options={{
-                headerShown: false,
-              }}
-            />
-          </Stack>
+          <View style={{ flex: 1 }}>
+            <StatusBar style="auto" />
+            <Stack>
+              <Stack.Screen
+                name="(protected)"
+                options={{
+                  headerShown: false,
+                  animation: 'none',
+                }}
+              />
+              <Stack.Screen
+                name="login"
+                options={{
+                  headerShown: false,
+                  animation: 'none',
+                }}
+              />
+              <Stack.Screen
+                name="finishAccount"
+                options={{
+                  headerShown: false,
+                  animation: 'none',
+                }}
+              />
+              <Stack.Screen
+                name="screens/QuestMate/QuestMateScreen"
+                options={{
+                  headerShown: false,
+                }}
+              />
+            </Stack>
+            <AlertContainer />
+          </View>
         </AlertProvider>
       </AuthProvider>
       {/* </ThemeProvider> */}
