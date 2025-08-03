@@ -1,32 +1,39 @@
-import { ScrollView, View, Image, ActivityIndicator } from "react-native"
+import { ScrollView, View, Image, ActivityIndicator, Pressable, TouchableOpacity } from "react-native"
 import { Text } from "@/components/ui/text";
 import CloseUpHeader from "./components/CloseUpHeader";
-import { getCloseUpConfig, getCloseUpImageUrl, getUserCloseUpStats } from "@/services/closeUpService";
+import { getCloseUpConfig, getCloseUpImageUrl, getUserCloseUpStats, newUserCloseUpRound, updateUserZoomLevel } from "@/services/closeUpService";
 
 import { useEffect, useState } from "react";
+import { ZoomOut } from "lucide-react-native";
 
 const CloseUpScreen = () => {
   const [imageUrl, setImageUrl] = useState<string>("");
   const [imageLoading, setImageLoading] = useState(true);
   const [zoomLevel, setZoomLevel] = useState<number | undefined>(undefined)
   const [currLocation, setCurrLocation] = useState<string | undefined>(undefined);
-  const [timeLeft, setTimeLeft] = useState<string>("--d --h --m --s");
-  const [config, setConfig] = useState<{ roundEnd: Date, roundId: string} | null>(null);
+  const [timeLeft, setTimeLeft] = useState<string>("--h --m --s");
+  const [config, setConfig] = useState<{ roundEnd: Date, roundId: string } | undefined>(undefined);
+  const [penalty, setPenalty] = useState(25);
 
   useEffect(() => {
     getCloseUpConfig().then(configData => {
-      console.log(configData)
       setConfig(configData);
-    })
-    getUserCloseUpStats().then(stats => {
-      if (stats) {
-        setZoomLevel(stats.zoomLevel)
-        setCurrLocation(stats.currLocation)
+      getUserCloseUpStats().then(async stats => {
+        console.log('in here')
+        console.log(stats)
+
+        if (!stats || stats.lastRoundId !== configData.roundId) {
+          console.log('resetRoundData')
+          stats = await newUserCloseUpRound(stats?.currLocation ?? undefined, configData.roundId);
+        }
+
+        setZoomLevel(stats.zoomLevel);
+        setCurrLocation(stats.currLocation);
         getCloseUpImageUrl(stats.currLocation, stats.zoomLevel).then(url => {
           setImageUrl(url);
           setImageLoading(true);
         });
-      }
+      })
     })
   }, []);
 
@@ -40,16 +47,15 @@ const CloseUpScreen = () => {
       const timeDiff = roundEndTime.getTime() - now.getTime();
 
       if (timeDiff <= 0) {
-        setTimeLeft("00d 00h 00m 00s");
+        setTimeLeft("00h 00m 00s");
         return;
       }
 
-      const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const hours = Math.floor(timeDiff / (1000 * 60 * 60));
       const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
 
-      setTimeLeft(`${days}d ${hours}h ${minutes}m ${seconds}s`);
+      setTimeLeft(`${hours}h ${minutes}m ${seconds}s`);
     };
 
     // Calculate initial time
@@ -61,6 +67,25 @@ const CloseUpScreen = () => {
     return () => clearInterval(timer);
   }, [config]);
 
+  const handleZoomOut = async () => {
+    if (!zoomLevel || !currLocation || zoomLevel >= 3) {
+      return;
+    }
+
+    try {
+      setImageLoading(true);
+      const newZoomLevel = Math.min(zoomLevel + 1, 3);
+      await updateUserZoomLevel(newZoomLevel);
+      setZoomLevel(newZoomLevel);
+      const newImageUrl = await getCloseUpImageUrl(currLocation, newZoomLevel);
+      setImageUrl(newImageUrl);
+    } catch (error) {
+
+      
+      setImageLoading(false);
+    }
+  };
+
   return (
     <ScrollView
       contentContainerStyle={{ flexGrow: 1 }}
@@ -70,14 +95,15 @@ const CloseUpScreen = () => {
     >
       <CloseUpHeader />
 
-      <View className="items-center px-4">
-        <View className="bg-gray-800 mx-4 mb-4 py-3 px-4 rounded-lg shadow-lg w-full">
-          <Text className="text-center text-gray-700 font-medium text-lg text-white">
-            Remaining Time: {timeLeft}
-          </Text>
-        </View>
+      <View className="mx-4 mb-6">
+        <Text className="text-center text-white text-2xl font-light">
+          {timeLeft}
+        </Text>
+        <View className="w-16 h-0.5 bg-white/30 mx-auto mt-2"></View>
+      </View>
 
-        <View className="bg-white rounded-3xl shadow-lg w-full">
+      <View className="items-center px-4">
+        <View className="bg-gray-800 rounded-3xl shadow-lg w-full">
           <View className="bg-gray-800 rounded-2xl overflow-hidden relative">
             {imageUrl ? (
               <>
@@ -98,6 +124,26 @@ const CloseUpScreen = () => {
                 <ActivityIndicator size="large" />
               </View>
             )}
+          </View>
+          <View className="mt-4 px-4 pb-4">
+            <Text className="text-center text-gray-100 mb-2">
+              Unsure? <Text className="font-semibold text-green-500">Zoom out</Text> to reveal a larger scene.
+            </Text>
+            <Text className="text-center text-lg text-gray-200 mb-4">
+              Level: <Text className="font-bold text-lg text-green-500">{zoomLevel ?? "--"}</Text>
+            </Text>
+            <TouchableOpacity
+              onPress={handleZoomOut}
+              className="flex-row items-center justify-center bg-green-700 rounded-full py-2 px-4"
+              style={{ opacity: (imageLoading || zoomLevel === 3) ? 0.6 : 1 }}
+              disabled={imageLoading || zoomLevel === 3}
+            >
+              <View className="mr-2">
+                <ZoomOut color="#fff" size={20} />
+              </View>
+              <Text className="text-white font-semibold mr-2">Zoom Out</Text>
+              <Text className="text-red-200 font-medium">-{penalty} points</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
