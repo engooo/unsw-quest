@@ -3,8 +3,10 @@ import { Text } from "@/components/ui/text";
 import CloseUpHeader from "./components/CloseUpHeader";
 import { getCloseUpConfig, getCloseUpImageUrl, getUserCloseUpStats, newUserCloseUpRound, updateUserZoomLevel } from "@/services/closeUpService";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ZoomOut } from "lucide-react-native";
+import { handleRegionChangeComplete, UNSW_REGION } from "@/utils/mapUtils";
+import MapView, { Region } from "react-native-maps";
 
 const CloseUpScreen = () => {
   const [imageUrl, setImageUrl] = useState<string>("");
@@ -14,6 +16,9 @@ const CloseUpScreen = () => {
   const [timeLeft, setTimeLeft] = useState<string>("--h --m --s");
   const [config, setConfig] = useState<{ roundEnd: Date, roundId: string } | undefined>(undefined);
   const [penalty, setPenalty] = useState(25);
+  const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isAnimatingRef = useRef<boolean>(false);
+  const mapRef = useRef<MapView | null>(null);
 
   useEffect(() => {
     getCloseUpConfig().then(configData => {
@@ -80,8 +85,6 @@ const CloseUpScreen = () => {
       const newImageUrl = await getCloseUpImageUrl(currLocation, newZoomLevel);
       setImageUrl(newImageUrl);
     } catch (error) {
-
-      
       setImageLoading(false);
     }
   };
@@ -103,7 +106,7 @@ const CloseUpScreen = () => {
       </View>
 
       <View className="items-center px-4">
-        <View className="bg-gray-800 rounded-3xl shadow-lg w-full">
+        <View className="bg-gray-800 rounded-3xl shadow-lg w-full mb-6">
           <View className="bg-gray-800 rounded-2xl overflow-hidden relative">
             {imageUrl ? (
               <>
@@ -145,6 +148,17 @@ const CloseUpScreen = () => {
               <Text className="text-red-200 font-medium">-{penalty} points</Text>
             </TouchableOpacity>
           </View>
+        </View>
+
+        <View className="bg-gray-800 rounded-3xl shadow-lg w-full h-400 overflow-hidden mb-6">
+          <MapView
+          ref={mapRef}
+          style={{ width: '100%', height: 400 }}
+          initialRegion={UNSW_REGION}
+          rotateEnabled={false}
+          onRegionChangeComplete={(region: Region) => handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)}
+        >
+        </MapView>
         </View>
       </View>
     </ScrollView>
