@@ -54,7 +54,7 @@ export const getUserCloseUpStats = async (): Promise<{ currLocation: string, las
  * @returns Promise<{ currentRound: Date, roundLength: number }>
  * @throws Error if config is missing or fields are invalid
  */
-export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: string }> => {
+export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: string, maxPoints: number, penalty: number }> => {
   try {
     const closeUpConfigRef = doc(firestore, 'closeUp', 'config');
     const closeUpConfigDoc = await getDoc(closeUpConfigRef);
@@ -76,6 +76,8 @@ export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: str
     return {
       roundEnd: closeUpConfig.roundEnd.toDate(),
       roundId: closeUpConfig.roundId,
+      maxPoints: closeUpConfig.maxPoints,
+      penalty: closeUpConfig.penalty,
     };
   } catch (error) {
     console.error('Error retrieving close-up config:', error);
