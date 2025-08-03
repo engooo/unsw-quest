@@ -26,6 +26,10 @@ jobs:
         working-directory: ./
         run: npm run lint
 
+      - name: Check formatting
+        working-directory: ./
+        run: npm run format -- --check
+
       - name: Type check
         working-directory: ./
         run: npx tsc --noEmit
