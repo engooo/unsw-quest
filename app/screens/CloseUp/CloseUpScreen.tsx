@@ -6,7 +6,7 @@ import { getCloseUpConfig, getCloseUpImageUrl, getUserCloseUpStats, newUserClose
 import { useEffect, useRef, useState } from "react";
 import { ZoomOut } from "lucide-react-native";
 import { handleRegionChangeComplete, UNSW_REGION } from "@/utils/mapUtils";
-import MapView, { Region } from "react-native-maps";
+import MapView, { Region, Marker, LatLng } from "react-native-maps";
 
 const CloseUpScreen = () => {
   const [imageUrl, setImageUrl] = useState<string>("");
@@ -16,6 +16,7 @@ const CloseUpScreen = () => {
   const [timeLeft, setTimeLeft] = useState<string>("--h --m --s");
   const [config, setConfig] = useState<{ roundEnd: Date, roundId: string } | undefined>(undefined);
   const [penalty, setPenalty] = useState(25);
+  const [guessLocation, setGuessLocation] = useState<LatLng | null>(null);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isAnimatingRef = useRef<boolean>(false);
   const mapRef = useRef<MapView | null>(null);
@@ -89,6 +90,11 @@ const CloseUpScreen = () => {
     }
   };
 
+  const handleMapPress = (event: any) => {
+    const { coordinate } = event.nativeEvent;
+    setGuessLocation(coordinate);
+  };
+
   return (
     <ScrollView
       contentContainerStyle={{ flexGrow: 1 }}
@@ -156,8 +162,16 @@ const CloseUpScreen = () => {
           style={{ width: '100%', height: 400 }}
           initialRegion={UNSW_REGION}
           rotateEnabled={false}
+          onPress={handleMapPress}
           onRegionChangeComplete={(region: Region) => handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)}
         >
+          {guessLocation && (
+            <Marker
+              coordinate={guessLocation}
+              pinColor="blue"
+              tappable={false}
+            />
+          )}
         </MapView>
         </View>
       </View>
