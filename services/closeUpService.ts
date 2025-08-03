@@ -8,7 +8,7 @@ import { storage, firestore, auth } from '../firebaseConfig';
  * @param zoomLevel - The zoom level (1, 2, or 3)
  * @returns Promise<string> - The download URL for the image
  */
-export const getCloseUpImageUrl = async (locationId: string, zoomLevel: 1 | 2 | 3): Promise<string> => {
+export const getCloseUpImageUrl = async (locationId: string, zoomLevel: number): Promise<string> => {
   try {
     const imagePath = `closeUpImages/${locationId}/${zoomLevel}.png`;
     const imageRef = ref(storage, imagePath);
@@ -24,7 +24,7 @@ export const getCloseUpImageUrl = async (locationId: string, zoomLevel: 1 | 2 | 
  * Get user's current location and zoom level from Firestore
  * @returns Promise<{currLocation: string, zoomLevel: number} | null> - User's close-up game state
  */
-export const getUserCloseUpStats = async (): Promise<{ currLocation: string, zoomLevel: 1 | 2 | 3 } | null> => {
+export const getUserCloseUpStats = async (): Promise<{ currLocation: string, lastRoundId: string, zoomLevel: number } | null> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
@@ -38,6 +38,7 @@ export const getUserCloseUpStats = async (): Promise<{ currLocation: string, zoo
     if (userStats) {
       return {
         currLocation: userStats.currLocation,
+        lastRoundId: userStats.lastRoundId,
         zoomLevel: userStats.zoomLevel
       };
     } else {
@@ -79,5 +80,50 @@ export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: str
   } catch (error) {
     console.error('Error retrieving close-up config:', error);
     throw new Error('Failed to retrieve close-up config.');
+  }
+};
+
+const getRandomLocation = (prevLocation: string | undefined) => {
+  return 'lib-lawn-1'
+}
+
+export const newUserCloseUpRound = async (prevLocation: string | undefined, newRoundId: string) => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
+
+  const newLocation = getRandomLocation(prevLocation);
+  const userStatsRef = doc(firestore, 'closeUpUsers', user.uid);
+
+  const newStats = {
+    currLocation: newLocation,
+    lastRoundId: newRoundId,
+    zoomLevel: 1
+  };
+
+  await setDoc(userStatsRef, newStats, { merge: true });
+  return newStats;
+};
+
+/**
+ * Update user's zoom level in Firestore
+ * @param newZoomLevel - The new zoom level (1, 2, or 3)
+ * @returns Promise<void>
+ */
+export const updateUserZoomLevel = async (newZoomLevel: number): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
+
+  try {
+    const userStatsRef = doc(firestore, 'closeUpUsers', user.uid);
+    await updateDoc(userStatsRef, {
+      zoomLevel: newZoomLevel
+    });
+  } catch (error) {
+    console.error('Error updating zoom level:', error);
+    throw new Error(`Failed to update zoom level for user ${user.uid}`);
   }
 };
