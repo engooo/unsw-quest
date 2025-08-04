@@ -1,8 +1,8 @@
-import { handleRegionChangeComplete, UNSW_REGION } from "@/utils/mapUtils";
-import { ScrollView, Text, View, Image, ActivityIndicator } from "react-native";
-import MapView, { Marker, Polyline, Region } from "react-native-maps";
-import { useEffect, useRef, useState } from "react";
-import { getCloseUpImageUrl } from "@/services/closeUpService";
+import { handleRegionChangeComplete, UNSW_REGION } from '@/utils/mapUtils';
+import { ScrollView, Text, View, Image, ActivityIndicator } from 'react-native';
+import MapView, { Marker, Polyline, Region } from 'react-native-maps';
+import { useEffect, useRef, useState } from 'react';
+import { getCloseUpImageUrl } from '@/services/closeUpService';
 
 const CloseUpCompletedScreen = ({
   results,
@@ -16,11 +16,11 @@ const CloseUpCompletedScreen = ({
     distance: number;
     pointsEarned: number;
   };
-  config: { maxPoints: number, penalty: number };
+  config: { maxPoints: number; penalty: number };
   zoomLevel: number | undefined;
   currLocation: string | undefined;
 }) => {
-  const [fullImageUrl, setFullImageUrl] = useState<string>("");
+  const [fullImageUrl, setFullImageUrl] = useState<string>('');
   const [imageLoading, setImageLoading] = useState(true);
   const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isAnimatingRef = useRef<boolean>(false);
@@ -28,11 +28,13 @@ const CloseUpCompletedScreen = ({
 
   useEffect(() => {
     if (currLocation) {
-      getCloseUpImageUrl(currLocation, 3).then(url => {
-        setFullImageUrl(url);
-      }).catch(() => {
-        setImageLoading(false);
-      });
+      getCloseUpImageUrl(currLocation, 3)
+        .then((url) => {
+          setFullImageUrl(url);
+        })
+        .catch(() => {
+          setImageLoading(false);
+        });
     }
   }, [currLocation]);
 
@@ -58,12 +60,8 @@ const CloseUpCompletedScreen = ({
       <View className="items-center px-4">
         <View className="bg-gray-800 rounded-3xl shadow-lg w-full mb-6 overflow-hidden">
           <View className="px-6 py-4 border-b border-gray-700">
-            <Text className="text-center text-white text-xl font-semibold">
-              🎉 Round Complete!
-            </Text>
-            <Text className="text-center text-gray-300 text-sm">
-              Here's the full location
-            </Text>
+            <Text className="text-center text-white text-xl font-semibold">🎉 Round Complete!</Text>
+            <Text className="text-center text-gray-300 text-sm">Here&apos;s the full location</Text>
           </View>
           <View className="h-64">
             {fullImageUrl ? (
@@ -89,15 +87,11 @@ const CloseUpCompletedScreen = ({
         </View>
 
         <View className="bg-gray-800 rounded-3xl shadow-lg w-full mb-6 p-6">
-          <Text className="text-center text-white text-lg font-semibold mb-2">
-            Points Earned
-          </Text>
+          <Text className="text-center text-white text-lg font-semibold mb-2">Points Earned</Text>
           <Text className="text-center text-green-400 text-4xl font-bold">
             {results.pointsEarned}
           </Text>
-          <Text className="text-center text-gray-300 text-sm mt-1">
-            Great job!
-          </Text>
+          <Text className="text-center text-gray-300 text-sm mt-1">Great job!</Text>
         </View>
 
         <View className="bg-gray-800 rounded-3xl shadow-lg w-full mb-6">
@@ -119,18 +113,12 @@ const CloseUpCompletedScreen = ({
               scrollEnabled={true}
               zoomEnabled={true}
               pitchEnabled={false}
-              onRegionChangeComplete={(region: Region) => handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)}
+              onRegionChangeComplete={(region: Region) =>
+                handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)
+              }
             >
-              <Marker
-                coordinate={results.guessLocation}
-                title="Your Guess"
-                pinColor="blue"
-              />
-              <Marker
-                coordinate={results.actualLocation}
-                title="Actual Location"
-                pinColor="red"
-              />
+              <Marker coordinate={results.guessLocation} title="Your Guess" pinColor="blue" />
+              <Marker coordinate={results.actualLocation} title="Actual Location" pinColor="red" />
               <Polyline
                 coordinates={[results.guessLocation, results.actualLocation]}
                 strokeColor="black"
@@ -153,17 +141,23 @@ const CloseUpCompletedScreen = ({
             {zoomLevel && zoomLevel > 1 && (
               <View className="flex-row justify-between">
                 <Text className="text-gray-300">Zoom Penalty ({zoomLevel - 1}x):</Text>
-                <Text className="text-red-400 font-semibold">-{(zoomLevel - 1) * config.penalty}</Text>
+                <Text className="text-red-400 font-semibold">
+                  -{(zoomLevel - 1) * config.penalty}
+                </Text>
               </View>
             )}
             <View className="flex-row justify-between">
               <Text className="text-gray-300">Distance Modifier:</Text>
-              <Text className="text-white font-semibold">{(calculateDistanceModifier(results.distance) * 100).toFixed(0)}%</Text>
+              <Text className="text-white font-semibold">
+                {(calculateDistanceModifier(results.distance) * 100).toFixed(0)}%
+              </Text>
             </View>
             <View className="border-t border-gray-600 pt-3">
               <View className="flex-row justify-between">
                 <Text className="text-white text-lg font-bold">Final Score:</Text>
-                <Text className="text-green-400 text-lg font-bold">{results.pointsEarned} points</Text>
+                <Text className="text-green-400 text-lg font-bold">
+                  {results.pointsEarned} points
+                </Text>
               </View>
             </View>
           </View>

@@ -87,33 +87,38 @@ export const clampRegion = (region: Region): Region => {
   return { latitude, longitude, latitudeDelta, longitudeDelta };
 };
 
-export const handleRegionChangeComplete = (newRegion: Region, isAnimatingRef: React.RefObject<boolean>, mapRef: React.RefObject<MapView | null>, animationTimeoutRef: React.RefObject<NodeJS.Timeout | null>) => {
-    // Skip if we are currently animating to avoid infinite loops
-    if (isAnimatingRef.current) {
-      return;
+export const handleRegionChangeComplete = (
+  newRegion: Region,
+  isAnimatingRef: React.RefObject<boolean>,
+  mapRef: React.RefObject<MapView | null>,
+  animationTimeoutRef: React.RefObject<NodeJS.Timeout | null>,
+) => {
+  // Skip if we are currently animating to avoid infinite loops
+  if (isAnimatingRef.current) {
+    return;
+  }
+
+  const clamped = clampRegion(newRegion);
+
+  const hasChanged =
+    Math.abs(clamped.latitude - newRegion.latitude) > 0.0001 ||
+    Math.abs(clamped.longitude - newRegion.longitude) > 0.0001 ||
+    Math.abs(clamped.latitudeDelta - newRegion.latitudeDelta) > 0.0001 ||
+    Math.abs(clamped.longitudeDelta - newRegion.longitudeDelta) > 0.0001;
+
+  if (hasChanged && mapRef.current) {
+    isAnimatingRef.current = true;
+
+    // Clear any existing timeout
+    if (animationTimeoutRef.current) {
+      clearTimeout(animationTimeoutRef.current);
     }
 
-    const clamped = clampRegion(newRegion);
+    mapRef.current.animateToRegion(clamped, 300);
 
-    const hasChanged =
-      Math.abs(clamped.latitude - newRegion.latitude) > 0.0001 ||
-      Math.abs(clamped.longitude - newRegion.longitude) > 0.0001 ||
-      Math.abs(clamped.latitudeDelta - newRegion.latitudeDelta) > 0.0001 ||
-      Math.abs(clamped.longitudeDelta - newRegion.longitudeDelta) > 0.0001;
-
-    if (hasChanged && mapRef.current) {
-      isAnimatingRef.current = true;
-
-      // Clear any existing timeout
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-      }
-
-      mapRef.current.animateToRegion(clamped, 300);
-
-      // Reset animation flag after a delay
-      animationTimeoutRef.current = setTimeout(() => {
-        isAnimatingRef.current = false;
-      }, 500);
-    }
-  };
+    // Reset animation flag after a delay
+    animationTimeoutRef.current = setTimeout(() => {
+      isAnimatingRef.current = false;
+    }, 500);
+  }
+};

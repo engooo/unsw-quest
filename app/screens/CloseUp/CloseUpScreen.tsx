@@ -1,22 +1,31 @@
-import { ScrollView, View } from "react-native"
-import CloseUpHeader from "./components/CloseUpHeader";
-import { calculateGuessPoints, getCloseUpConfig, getCloseUpRoundData, getUserCloseUpStats, getCurrLocationCoords, newUserCloseUpRound, saveUserCloseUpResults } from "@/services/closeUpService";
-
-import { useState, useEffect } from "react";
-import { LatLng } from "react-native-maps";
-import CloseUpTimer from "./components/CloseUpTimer";
-import CloseUpImage from "./components/CloseUpImage";
-import CloseUpCompletedScreen from "./components/CloseUpCompletedScreen";
-import CloseUpMapPanel from "./components/CloseUpMapPanel";
-import { distance } from "@turf/turf";
-import { addCurrentUserPoints } from "@/services/userService";
-import { PointActivity } from "@/constants/pointActivity";
+import { ScrollView, View } from 'react-native';
+import CloseUpHeader from './components/CloseUpHeader';
+import {
+  calculateGuessPoints,
+  getCloseUpConfig,
+  getCloseUpRoundData,
+  getUserCloseUpStats,
+  getCurrLocationCoords,
+  newUserCloseUpRound,
+  saveUserCloseUpResults,
+} from '@/services/closeUpService';
+import { useState, useEffect } from 'react';
+import { LatLng } from 'react-native-maps';
+import CloseUpTimer from './components/CloseUpTimer';
+import CloseUpImage from './components/CloseUpImage';
+import CloseUpCompletedScreen from './components/CloseUpCompletedScreen';
+import CloseUpMapPanel from './components/CloseUpMapPanel';
+import { distance } from '@turf/turf';
+import { addCurrentUserPoints } from '@/services/userService';
+import { PointActivity } from '@/constants/pointActivity';
 
 const CloseUpScreen = () => {
   const [currLocation, setCurrLocation] = useState<string | undefined>(undefined);
-  const [zoomLevel, setZoomLevel] = useState<number | undefined>(undefined)
-  const [config, setConfig] = useState<{ maxPoints: number, penalty: number } | undefined>(undefined);
-  const [roundEnd, setRoundEnd] = useState<Date | undefined>(undefined)
+  const [zoomLevel, setZoomLevel] = useState<number | undefined>(undefined);
+  const [config, setConfig] = useState<{ maxPoints: number; penalty: number } | undefined>(
+    undefined,
+  );
+  const [roundEnd, setRoundEnd] = useState<Date | undefined>(undefined);
   const [guessLocation, setGuessLocation] = useState<LatLng | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
   const [results, setResults] = useState<{
@@ -32,9 +41,9 @@ const CloseUpScreen = () => {
       const configData = await getCloseUpConfig();
       const roundData = await getCloseUpRoundData();
       setCurrLocation(roundData.currLocation);
-      setRoundEnd(roundData.roundEnd)
+      setRoundEnd(roundData.roundEnd);
       setConfig(configData);
-      
+
       let stats = await getUserCloseUpStats();
       if (!stats || stats.lastRoundId !== roundData.roundId) {
         stats = await newUserCloseUpRound(roundData.roundId);
@@ -62,31 +71,27 @@ const CloseUpScreen = () => {
     setIsSubmitting(true);
 
     try {
-      const actualCoords = await getCurrLocationCoords()
-      const from = [actualCoords.latitude, actualCoords.longitude]
-      const to = [guessLocation.latitude, guessLocation.longitude]
-      const meters = (distance(from, to)) * 1000
-      const pointsEarned = await calculateGuessPoints(meters)
+      const actualCoords = await getCurrLocationCoords();
+      const from = [actualCoords.latitude, actualCoords.longitude];
+      const to = [guessLocation.latitude, guessLocation.longitude];
+      const meters = distance(from, to) * 1000;
+      const pointsEarned = await calculateGuessPoints(meters);
 
       const results = {
         guessLocation,
         actualLocation: actualCoords,
         distance: meters,
-        pointsEarned
+        pointsEarned,
       };
 
       // Save results and completion status to Firebase
       await saveUserCloseUpResults(results);
-      
+
       await addCurrentUserPoints(results.pointsEarned, PointActivity.CampusCloseUp);
 
       // Update local state
       setResults(results);
       setIsCompleted(true);
-
-
-    } catch (error) {
-      alert('Failed to submit guess. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -100,19 +105,15 @@ const CloseUpScreen = () => {
       className="flex-1 bg-green-800 pt-12 px-5"
     >
       <CloseUpHeader />
-      <CloseUpTimer
-        roundEnd={roundEnd}
-        isCompleted={isCompleted}
-      />
-      {(isCompleted && results && config) ?
+      <CloseUpTimer roundEnd={roundEnd} isCompleted={isCompleted} />
+      {isCompleted && results && config ? (
         <CloseUpCompletedScreen
           results={results}
           config={config}
           zoomLevel={zoomLevel}
           currLocation={currLocation}
         />
-        :
-
+      ) : (
         <View className="items-center px-4">
           <CloseUpImage
             zoomLevel={zoomLevel}
@@ -130,9 +131,9 @@ const CloseUpScreen = () => {
             onSubmitGuess={handleSubmitGuess}
           />
         </View>
-      }
+      )}
     </ScrollView>
-  )
-}
+  );
+};
 
 export default CloseUpScreen;

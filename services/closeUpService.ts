@@ -2,7 +2,6 @@ import { getDownloadURL, ref } from 'firebase/storage';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { storage, firestore, auth } from '../firebaseConfig';
 import { LatLng } from 'react-native-maps';
-import { get } from 'firebase/database';
 
 /**
  * Get the download URL for a close-up image from Firebase Storage
@@ -10,7 +9,10 @@ import { get } from 'firebase/database';
  * @param zoomLevel - The zoom level (1, 2, or 3)
  * @returns Promise<string> - The download URL for the image
  */
-export const getCloseUpImageUrl = async (locationId: string, zoomLevel: number): Promise<string> => {
+export const getCloseUpImageUrl = async (
+  locationId: string,
+  zoomLevel: number,
+): Promise<string> => {
   try {
     const imagePath = `closeUpImages/${locationId}/${zoomLevel}.png`;
     const imageRef = ref(storage, imagePath);
@@ -27,15 +29,15 @@ export const getCloseUpImageUrl = async (locationId: string, zoomLevel: number):
  * @returns Promise<{currLocation: string, zoomLevel: number, isCompleted?: boolean, results?: any} | null> - User's close-up game state
  */
 export const getUserCloseUpStats = async (): Promise<{
-  lastRoundId: string,
-  zoomLevel: number,
-  isCompleted?: boolean,
+  lastRoundId: string;
+  zoomLevel: number;
+  isCompleted?: boolean;
   results?: {
     guessLocation: { latitude: number; longitude: number };
     actualLocation: { latitude: number; longitude: number };
     distance: number;
     pointsEarned: number;
-  }
+  };
 } | null> => {
   const user = auth.currentUser;
   if (!user) {
@@ -52,12 +54,13 @@ export const getUserCloseUpStats = async (): Promise<{
         lastRoundId: userStats.lastRoundId,
         zoomLevel: userStats.zoomLevel,
         isCompleted: userStats.isCompleted || false,
-        results: userStats.results || null
+        results: userStats.results || null,
       };
     } else {
       return null;
     }
   } catch (error) {
+    console.log(error, 'because linter gets mad');
     throw new Error(`Failed to get close-up stats for user ${user.uid}`);
   }
 };
@@ -67,7 +70,7 @@ export const getUserCloseUpStats = async (): Promise<{
  * @returns Promise<{ currentRound: Date, roundLength: number }>
  * @throws Error if config is missing or fields are invalid
  */
-export const getCloseUpConfig = async (): Promise<{ maxPoints: number, penalty: number }> => {
+export const getCloseUpConfig = async (): Promise<{ maxPoints: number; penalty: number }> => {
   try {
     const closeUpConfigRef = doc(firestore, 'closeUp', 'config');
     const closeUpConfigDoc = await getDoc(closeUpConfigRef);
@@ -88,22 +91,28 @@ export const getCloseUpConfig = async (): Promise<{ maxPoints: number, penalty: 
   }
 };
 
-export const getCloseUpRoundData = async (): Promise<{roundEnd: Date, roundId: string, currLocation: string}> => {
+export const getCloseUpRoundData = async (): Promise<{
+  roundEnd: Date;
+  roundId: string;
+  currLocation: string;
+}> => {
   const closeUpRoundRef = doc(firestore, 'closeUp', 'round');
   const closeUpRoundDoc = await getDoc(closeUpRoundRef);
   const closeUpRound = closeUpRoundDoc.data();
 
-  if (!closeUpRound) throw new Error('Error fetching close-up round data')
+  if (!closeUpRound) throw new Error('Error fetching close-up round data');
   return {
     roundEnd: closeUpRound.roundEnd.toDate(),
     roundId: closeUpRound.roundId,
     currLocation: closeUpRound.currLocation,
-  }
-}
+  };
+};
 
-export const newUserCloseUpRound = async (newRoundId: string): Promise<{
-  lastRoundId: string,
-  zoomLevel: number,
+export const newUserCloseUpRound = async (
+  newRoundId: string,
+): Promise<{
+  lastRoundId: string;
+  zoomLevel: number;
 }> => {
   const user = auth.currentUser;
   if (!user) {
@@ -136,7 +145,7 @@ export const updateUserZoomLevel = async (newZoomLevel: number): Promise<void> =
   try {
     const userStatsRef = doc(firestore, 'closeUpUsers', user.uid);
     await updateDoc(userStatsRef, {
-      zoomLevel: newZoomLevel
+      zoomLevel: newZoomLevel,
     });
   } catch (error) {
     console.error('Error updating zoom level:', error);
@@ -146,10 +155,10 @@ export const updateUserZoomLevel = async (newZoomLevel: number): Promise<void> =
 
 export const getCurrLocationCoords = async (): Promise<LatLng> => {
   const roundData = await getCloseUpRoundData();
-  const location = roundData.currLocation
-  if (!location) throw Error('User has no current location')
+  const location = roundData.currLocation;
+  if (!location) throw Error('User has no current location');
 
-  const locationRef = doc(firestore, 'closeUpLocations', location)
+  const locationRef = doc(firestore, 'closeUpLocations', location);
   const locationDoc = await getDoc(locationRef);
 
   if (!locationDoc.exists()) {
@@ -159,10 +168,10 @@ export const getCurrLocationCoords = async (): Promise<LatLng> => {
   const locationData = locationDoc.data();
   const coordinates = {
     latitude: locationData.latitude,
-    longitude: locationData.longitude
-  }
-  return coordinates
-}
+    longitude: locationData.longitude,
+  };
+  return coordinates;
+};
 
 export const calculateGuessPoints = async (meters: number): Promise<number> => {
   const userStats = await getUserCloseUpStats();
@@ -184,7 +193,7 @@ export const calculateGuessPoints = async (meters: number): Promise<number> => {
 
   // Final points, rounded to nearest integer
   return Math.round(availablePoints * multiplier);
-}
+};
 
 /**
  * Save the user's guess results and mark round as completed
@@ -211,7 +220,7 @@ export const saveUserCloseUpResults = async (results: {
         actualLocation: results.actualLocation,
         distance: results.distance,
         pointsEarned: results.pointsEarned,
-      }
+      },
     });
   } catch (error) {
     console.error('Error saving close-up results:', error);

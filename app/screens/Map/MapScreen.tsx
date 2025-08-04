@@ -16,7 +16,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LocationData from '../../../constants/LocationData';
 import { getBuildingImage } from '../../../utils/buildingImageMap';
 import {
-  clampRegion,
   determineColour,
   determineStrokeColor,
   EXPLORER_BADGE,
@@ -245,7 +244,9 @@ const MapScreen = () => {
           style={{ width: '100%', height: '100%' }}
           initialRegion={UNSW_REGION}
           rotateEnabled={false}
-          onRegionChangeComplete={(region: Region) => handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)}
+          onRegionChangeComplete={(region: Region) =>
+            handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)
+          }
           showsUserLocation={locationPermissionGranted === true}
         >
           {buildingData.map((location: LocationData, index: number) => (
