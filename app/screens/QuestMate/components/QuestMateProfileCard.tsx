@@ -1,10 +1,11 @@
-import { View, Text, Image } from 'react-native';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { getQuestMate } from '@/services/questMateService';
 import { getUserId } from '@/services/userService';
 import { firestore } from '@/firebaseConfig';
 import { doc, getDoc } from 'firebase/firestore';
+import QuestAvatar from '@/app/components/QuestAvatar';
 
 const QuestMateProfileCard = () => {
   const [mateData, setMateData] = useState<any>(null);
@@ -34,13 +35,10 @@ const QuestMateProfileCard = () => {
         ) : (
           <View className="flex-row items-center">
             <View className="relative">
-              <Image
-                source={
-                  mateData.avatarUrl
-                    ? { uri: mateData.avatarUrl }
-                    : require('@/assets/images/no_profile.png')
-                }
-                className="w-20 h-20 rounded-2xl"
+              <QuestAvatar
+                size="xl"
+                username={mateData.name}
+                avatarUrl={mateData.avatarUrl}
               />
             </View>
             <View className="ml-4 flex-1">

@@ -11,7 +11,6 @@ import { HStack } from '@/components/ui/hstack';
 import RewardCard from '@/app/components/RewardCard';
 import EditProfileButton from './EditProfileButton';
 import { Ionicons } from '@expo/vector-icons';
-import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import PersonalInformationDetail from './PeronalInformationDetail';
 import LogoutButton from '@/app/components/LogoutButton';
 import { Badge } from '@/types/Badge';
@@ -26,6 +25,7 @@ import {
 } from '@/services/userService';
 import { useFocusEffect } from 'expo-router';
 import { Heading } from '@/components/ui/heading';
+import QuestAvatar from '@/app/components/QuestAvatar';
 
 export const AccountScreen: React.FC = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
@@ -70,13 +70,7 @@ export const AccountScreen: React.FC = () => {
 
           <VStack className="px-4 pt-4 pb-20 gap-6 items-center">
             {/* Avatar */}
-            <Avatar size="2xl">
-              {avatarUrl ? (
-                <AvatarImage source={{ uri: avatarUrl }} alt="User Avatar" />
-              ) : (
-                <Ionicons name="person-outline" size={35} color={'white'} />
-              )}
-            </Avatar>
+            <QuestAvatar size={"2xl"} username={name} avatarUrl={avatarUrl} />
 
             {/* Name */}
             <Text className="text-3xl text-typography-900 font-bold">{name}</Text>
