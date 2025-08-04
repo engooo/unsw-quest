@@ -26,6 +26,7 @@ const CloseUpScreen = () => {
     undefined,
   );
   const [roundEnd, setRoundEnd] = useState<Date | undefined>(undefined);
+  const [roundId, setRoundId] = useState<string | undefined>(undefined);
   const [guessLocation, setGuessLocation] = useState<LatLng | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
   const [results, setResults] = useState<{
@@ -42,6 +43,7 @@ const CloseUpScreen = () => {
       const roundData = await getCloseUpRoundData();
       setCurrLocation(roundData.currLocation);
       setRoundEnd(roundData.roundEnd);
+      setRoundId(roundData.roundId);
       setConfig(configData);
 
       let stats = await getUserCloseUpStats();
@@ -85,13 +87,19 @@ const CloseUpScreen = () => {
       };
 
       // Save results and completion status to Firebase
-      await saveUserCloseUpResults(results);
 
-      await addCurrentUserPoints(results.pointsEarned, PointActivity.CampusCloseUp);
-
-      // Update local state
-      setResults(results);
-      setIsCompleted(true);
+      try {
+        await saveUserCloseUpResults(results, roundId);
+        await addCurrentUserPoints(results.pointsEarned, PointActivity.CampusCloseUp);
+        // Update local state
+        setResults(results);
+        setIsCompleted(true);
+      } catch (error) {
+        // This will (hopefully) only catch when the user tries to submit after
+        // a round has completed
+        // TODO: Change this alert to popup
+        alert(error);
+      }
     } finally {
       setIsSubmitting(false);
     }

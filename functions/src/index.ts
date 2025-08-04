@@ -142,7 +142,7 @@ export const onPointEvent = onDocumentCreated(
  */
 const generateNewRoundId = (): string => {
   return `round_${Date.now()}`;
-}
+};
 
 /**
  * Scheduled function to reset the Close-up game daily
@@ -156,26 +156,26 @@ export const resetCloseUpGame = onSchedule(
   },
   async () => {
     const firestore = getFirestore();
-    
+
     try {
       const roundDataRef = firestore.doc('closeUp/round');
       const roundDataDoc = await roundDataRef.get();
-      
+
       if (!roundDataDoc.exists) {
         throw new Error('Close-Up round document does not exist');
       }
-      
+
       const roundData = roundDataDoc.data()!;
       console.log('Current round ID:', roundData.roundId);
-      
+
       // Get all available locations
       const locationsSnapshot = await firestore.collection('closeUpLocations').get();
-      const allLocations = locationsSnapshot.docs.map(doc => doc.id);
-      
+      const allLocations = locationsSnapshot.docs.map((doc) => doc.id);
+
       if (allLocations.length === 0) {
         throw new Error('No locations available in closeUpLocations collection');
       }
-      
+
       // Choose a random location (different from current if possible)
       let newLocation: string;
       if (allLocations.length === 1) {
@@ -183,7 +183,7 @@ export const resetCloseUpGame = onSchedule(
       } else {
         // Filter out current location
         const availableLocations = allLocations.filter(
-          location => location !== roundData.currLocation
+          (location) => location !== roundData.currLocation,
         );
         if (availableLocations.length > 0) {
           const randomIndex = Math.floor(Math.random() * availableLocations.length);
@@ -194,23 +194,22 @@ export const resetCloseUpGame = onSchedule(
           newLocation = allLocations[randomIndex];
         }
       }
-      
+
       const newRoundId = generateNewRoundId();
-    
+
       // Calculate next round end time (24 hours from now)
       const now = dayjs().tz('Australia/Sydney');
       const nextRoundEnd = now.add(24, 'hour').toDate();
-      
+
       // 6. Update the config document
       await roundDataRef.update({
         roundId: newRoundId,
         currLocation: newLocation,
         roundEnd: nextRoundEnd,
       });
-      
     } catch (error) {
       console.error('Error resetting Close-up game:', error);
       throw error;
     }
-  }
+  },
 );

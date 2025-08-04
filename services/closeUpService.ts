@@ -200,16 +200,24 @@ export const calculateGuessPoints = async (meters: number): Promise<number> => {
  * @param results - The guess results containing location data, distance, and points
  * @returns Promise<void>
  */
-export const saveUserCloseUpResults = async (results: {
-  guessLocation: { latitude: number; longitude: number };
-  actualLocation: { latitude: number; longitude: number };
-  distance: number;
-  pointsEarned: number;
-}): Promise<void> => {
+export const saveUserCloseUpResults = async (
+  results: {
+    guessLocation: { latitude: number; longitude: number };
+    actualLocation: { latitude: number; longitude: number };
+    distance: number;
+    pointsEarned: number;
+  },
+  roundId: string | undefined,
+): Promise<void> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
   }
+
+  const roundData = await getCloseUpRoundData();
+  const currentRoundId = roundData.roundId;
+
+  if (roundId !== currentRoundId) throw new Error('Cannot submit result. This round has ended.');
 
   try {
     const userStatsRef = doc(firestore, 'closeUpUsers', user.uid);
