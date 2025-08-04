@@ -8,7 +8,7 @@ interface CloseUpMapPanelProps {
   guessLocation: LatLng | null;
   setGuessLocation: (location: LatLng | null) => void;
   zoomLevel: number | undefined;
-  config: { roundEnd: Date, roundId: string, maxPoints: number, penalty: number } | undefined;
+  config: { maxPoints: number, penalty: number } | undefined;
   isSubmitting: boolean;
   onSubmitGuess: () => void;
 }

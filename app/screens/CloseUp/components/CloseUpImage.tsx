@@ -8,14 +8,14 @@ interface CloseUpImageProps {
   zoomLevel: number | undefined;
   setZoomLevel: (level: number) => void;
   currLocation: string | undefined;
-  config: { roundEnd: Date, roundId: string, maxPoints: number, penalty: number } | undefined;
+  penalty: number | undefined;
 }
 
 const CloseUpImage = ({
   zoomLevel,
   setZoomLevel,
   currLocation,
-  config
+  penalty
 }: CloseUpImageProps) => {
   const [imageUrl, setImageUrl] = useState<string>("");
   const [imageLoading, setImageLoading] = useState(true);
@@ -88,7 +88,7 @@ const CloseUpImage = ({
             <ZoomOut color="#fff" size={20} />
           </View>
           <Text className="text-white font-semibold mr-2">Zoom Out</Text>
-          <Text className="text-red-200 font-medium">-{config?.penalty ?? '--'} points</Text>
+          <Text className="text-red-200 font-medium">-{penalty ?? '--'} points</Text>
         </TouchableOpacity>
       </View>
     </View>

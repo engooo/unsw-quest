@@ -1,8 +1,8 @@
 import { ScrollView, View } from "react-native"
 import CloseUpHeader from "./components/CloseUpHeader";
-import { calculateGuessPoints, getCloseUpConfig, getUserCloseUpStats, getUserCurrLocationCoords, newUserCloseUpRound, saveUserCloseUpResults } from "@/services/closeUpService";
+import { calculateGuessPoints, getCloseUpConfig, getCloseUpRoundData, getUserCloseUpStats, getCurrLocationCoords, newUserCloseUpRound, saveUserCloseUpResults } from "@/services/closeUpService";
 
-import { useState, useEffect, act } from "react";
+import { useState, useEffect } from "react";
 import { LatLng } from "react-native-maps";
 import CloseUpTimer from "./components/CloseUpTimer";
 import CloseUpImage from "./components/CloseUpImage";
@@ -15,7 +15,8 @@ import { PointActivity } from "@/constants/pointActivity";
 const CloseUpScreen = () => {
   const [currLocation, setCurrLocation] = useState<string | undefined>(undefined);
   const [zoomLevel, setZoomLevel] = useState<number | undefined>(undefined)
-  const [config, setConfig] = useState<{ roundEnd: Date, roundId: string, maxPoints: number, penalty: number } | undefined>(undefined);
+  const [config, setConfig] = useState<{ maxPoints: number, penalty: number } | undefined>(undefined);
+  const [roundEnd, setRoundEnd] = useState<Date | undefined>(undefined)
   const [guessLocation, setGuessLocation] = useState<LatLng | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
   const [results, setResults] = useState<{
@@ -27,25 +28,30 @@ const CloseUpScreen = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    getCloseUpConfig().then(configData => {
+    const fetchGameData = async () => {
+      const configData = await getCloseUpConfig();
+      const roundData = await getCloseUpRoundData();
+      setCurrLocation(roundData.currLocation);
+      setRoundEnd(roundData.roundEnd)
       setConfig(configData);
-      getUserCloseUpStats().then(async stats => {
-        if (!stats || stats.lastRoundId !== configData.roundId) {
-          stats = await newUserCloseUpRound(stats?.currLocation ?? undefined, configData.roundId);
-        }
+      
+      let stats = await getUserCloseUpStats();
+      if (!stats || stats.lastRoundId !== roundData.roundId) {
+        stats = await newUserCloseUpRound(roundData.roundId);
+      }
 
-        if (stats) {
-          setZoomLevel(stats.zoomLevel);
-          setCurrLocation(stats.currLocation);
-          
-          // Check if round is already completed
-          if (stats?.isCompleted && stats?.results) {
-            setIsCompleted(true);
-            setResults(stats.results);
-          }
+      if (stats) {
+        setZoomLevel(stats.zoomLevel);
+
+        // Check if round is already completed
+        if (stats?.isCompleted && stats?.results) {
+          setIsCompleted(true);
+          setResults(stats.results);
         }
-      })
-    })
+      }
+    };
+
+    fetchGameData();
   }, []);
 
   const handleSubmitGuess = async () => {
@@ -56,7 +62,7 @@ const CloseUpScreen = () => {
     setIsSubmitting(true);
 
     try {
-      const actualCoords = await getUserCurrLocationCoords()
+      const actualCoords = await getCurrLocationCoords()
       const from = [actualCoords.latitude, actualCoords.longitude]
       const to = [guessLocation.latitude, guessLocation.longitude]
       const meters = (distance(from, to)) * 1000
@@ -95,7 +101,7 @@ const CloseUpScreen = () => {
     >
       <CloseUpHeader />
       <CloseUpTimer
-        roundEnd={config?.roundEnd}
+        roundEnd={roundEnd}
         isCompleted={isCompleted}
       />
       {(isCompleted && results && config) ?
@@ -112,7 +118,7 @@ const CloseUpScreen = () => {
             zoomLevel={zoomLevel}
             setZoomLevel={setZoomLevel}
             currLocation={currLocation}
-            config={config}
+            penalty={config?.penalty}
           />
 
           <CloseUpMapPanel

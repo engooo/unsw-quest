@@ -16,7 +16,7 @@ const CloseUpCompletedScreen = ({
     distance: number;
     pointsEarned: number;
   };
-  config: { roundEnd: Date, roundId: string, maxPoints: number, penalty: number };
+  config: { maxPoints: number, penalty: number };
   zoomLevel: number | undefined;
   currLocation: string | undefined;
 }) => {

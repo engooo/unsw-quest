@@ -26,9 +26,8 @@ export const getCloseUpImageUrl = async (locationId: string, zoomLevel: number):
  * Get user's current location and zoom level from Firestore
  * @returns Promise<{currLocation: string, zoomLevel: number, isCompleted?: boolean, results?: any} | null> - User's close-up game state
  */
-export const getUserCloseUpStats = async (): Promise<{ 
-  currLocation: string, 
-  lastRoundId: string, 
+export const getUserCloseUpStats = async (): Promise<{
+  lastRoundId: string,
   zoomLevel: number,
   isCompleted?: boolean,
   results?: {
@@ -50,7 +49,6 @@ export const getUserCloseUpStats = async (): Promise<{
 
     if (userStats) {
       return {
-        currLocation: userStats.currLocation,
         lastRoundId: userStats.lastRoundId,
         zoomLevel: userStats.zoomLevel,
         isCompleted: userStats.isCompleted || false,
@@ -69,7 +67,7 @@ export const getUserCloseUpStats = async (): Promise<{
  * @returns Promise<{ currentRound: Date, roundLength: number }>
  * @throws Error if config is missing or fields are invalid
  */
-export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: string, maxPoints: number, penalty: number }> => {
+export const getCloseUpConfig = async (): Promise<{ maxPoints: number, penalty: number }> => {
   try {
     const closeUpConfigRef = doc(firestore, 'closeUp', 'config');
     const closeUpConfigDoc = await getDoc(closeUpConfigRef);
@@ -80,17 +78,7 @@ export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: str
 
     const closeUpConfig = closeUpConfigDoc.data();
 
-    if (
-      !closeUpConfig ||
-      !closeUpConfig.roundEnd ||
-      !closeUpConfig.roundId
-    ) {
-      throw new Error('Close-up config is missing required fields.');
-    }
-
     return {
-      roundEnd: closeUpConfig.roundEnd.toDate(),
-      roundId: closeUpConfig.roundId,
       maxPoints: closeUpConfig.maxPoints,
       penalty: closeUpConfig.penalty,
     };
@@ -100,37 +88,36 @@ export const getCloseUpConfig = async (): Promise<{ roundEnd: Date, roundId: str
   }
 };
 
-const getRandomLocation = (prevLocation: string | undefined) => {
-  return 'lib-lawn-1'
+export const getCloseUpRoundData = async (): Promise<{roundEnd: Date, roundId: string, currLocation: string}> => {
+  const closeUpRoundRef = doc(firestore, 'closeUp', 'round');
+  const closeUpRoundDoc = await getDoc(closeUpRoundRef);
+  const closeUpRound = closeUpRoundDoc.data();
+
+  if (!closeUpRound) throw new Error('Error fetching close-up round data')
+  return {
+    roundEnd: closeUpRound.roundEnd.toDate(),
+    roundId: closeUpRound.roundId,
+    currLocation: closeUpRound.currLocation,
+  }
 }
 
-export const newUserCloseUpRound = async (prevLocation: string | undefined, newRoundId: string): Promise<{
-  currLocation: string, 
-  lastRoundId: string, 
+export const newUserCloseUpRound = async (newRoundId: string): Promise<{
+  lastRoundId: string,
   zoomLevel: number,
-  isCompleted?: boolean,
-  results?: {
-    guessLocation: { latitude: number; longitude: number };
-    actualLocation: { latitude: number; longitude: number };
-    distance: number;
-    pointsEarned: number;
-  }
 }> => {
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  
-  const newLocation = getRandomLocation(prevLocation);
+
   const userStatsRef = doc(firestore, 'closeUpUsers', user.uid);
-  
+
   const newStats = {
-    currLocation: newLocation,
     lastRoundId: newRoundId,
     zoomLevel: 1,
     isCompleted: false,
   };
-  
+
   await setDoc(userStatsRef, newStats, { merge: true });
   return newStats;
 };
@@ -157,9 +144,9 @@ export const updateUserZoomLevel = async (newZoomLevel: number): Promise<void> =
   }
 };
 
-export const getUserCurrLocationCoords = async (): Promise<LatLng> => {
-  const stats = await getUserCloseUpStats();
-  const location = stats?.currLocation
+export const getCurrLocationCoords = async (): Promise<LatLng> => {
+  const roundData = await getCloseUpRoundData();
+  const location = roundData.currLocation
   if (!location) throw Error('User has no current location')
 
   const locationRef = doc(firestore, 'closeUpLocations', location)
