@@ -9,8 +9,10 @@
 
 import { setGlobalOptions } from 'firebase-functions';
 import { onDocumentCreated } from 'firebase-functions/v2/firestore';
+import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { initializeApp } from 'firebase-admin/app';
 import { getDatabase, ServerValue } from 'firebase-admin/database';
+import { getFirestore } from 'firebase-admin/firestore';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import tz from 'dayjs/plugin/timezone';
@@ -133,4 +135,82 @@ export const onPointEvent = onDocumentCreated(
         ServerValue.increment(points),
     });
   },
+);
+
+/**
+ * Generate a new round ID
+ */
+const generateNewRoundId = (): string => {
+  return `round_${Date.now()}`;
+}
+
+/**
+ * Scheduled function to reset the Close-up game daily
+ * Runs every day at 12 AM Sydney time
+ */
+export const resetCloseUpGame = onSchedule(
+  {
+    schedule: '0 0 * * *', // 12 AM daily
+    timeZone: 'Australia/Sydney',
+    region: 'australia-southeast1',
+  },
+  async () => {
+    const firestore = getFirestore();
+    
+    try {
+      const roundDataRef = firestore.doc('closeUp/round');
+      const roundDataDoc = await roundDataRef.get();
+      
+      if (!roundDataDoc.exists) {
+        throw new Error('Close-Up round document does not exist');
+      }
+      
+      const roundData = roundDataDoc.data()!;
+      console.log('Current round ID:', roundData.roundId);
+      
+      // Get all available locations
+      const locationsSnapshot = await firestore.collection('closeUpLocations').get();
+      const allLocations = locationsSnapshot.docs.map(doc => doc.id);
+      
+      if (allLocations.length === 0) {
+        throw new Error('No locations available in closeUpLocations collection');
+      }
+      
+      // Choose a random location (different from current if possible)
+      let newLocation: string;
+      if (allLocations.length === 1) {
+        newLocation = allLocations[0];
+      } else {
+        // Filter out current location
+        const availableLocations = allLocations.filter(
+          location => location !== roundData.currLocation
+        );
+        if (availableLocations.length > 0) {
+          const randomIndex = Math.floor(Math.random() * availableLocations.length);
+          newLocation = availableLocations[randomIndex];
+        } else {
+          // Fallback if no other locations available
+          const randomIndex = Math.floor(Math.random() * allLocations.length);
+          newLocation = allLocations[randomIndex];
+        }
+      }
+      
+      const newRoundId = generateNewRoundId();
+    
+      // Calculate next round end time (24 hours from now)
+      const now = dayjs().tz('Australia/Sydney');
+      const nextRoundEnd = now.add(24, 'hour').toDate();
+      
+      // 6. Update the config document
+      await roundDataRef.update({
+        roundId: newRoundId,
+        currLocation: newLocation,
+        roundEnd: nextRoundEnd,
+      });
+      
+    } catch (error) {
+      console.error('Error resetting Close-up game:', error);
+      throw error;
+    }
+  }
 );
