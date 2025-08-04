@@ -1,7 +1,7 @@
-import { UNSW_REGION } from "@/utils/mapUtils";
+import { handleRegionChangeComplete, UNSW_REGION } from "@/utils/mapUtils";
 import { ScrollView, Text, View, Image, ActivityIndicator } from "react-native";
-import MapView, { Marker, Polyline } from "react-native-maps";
-import { useEffect, useState } from "react";
+import MapView, { Marker, Polyline, Region } from "react-native-maps";
+import { useEffect, useRef, useState } from "react";
 import { getCloseUpImageUrl } from "@/services/closeUpService";
 
 const CloseUpCompletedScreen = ({
@@ -22,6 +22,9 @@ const CloseUpCompletedScreen = ({
 }) => {
   const [fullImageUrl, setFullImageUrl] = useState<string>("");
   const [imageLoading, setImageLoading] = useState(true);
+  const animationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isAnimatingRef = useRef<boolean>(false);
+  const mapRef = useRef<MapView | null>(null);
 
   useEffect(() => {
     if (currLocation) {
@@ -53,7 +56,6 @@ const CloseUpCompletedScreen = ({
       className="flex-1"
     >
       <View className="items-center px-4">
-        {/* Full Location Image */}
         <View className="bg-gray-800 rounded-3xl shadow-lg w-full mb-6 overflow-hidden">
           <View className="px-6 py-4 border-b border-gray-700">
             <Text className="text-center text-white text-xl font-semibold">
@@ -110,12 +112,14 @@ const CloseUpCompletedScreen = ({
 
           <View className="h-400 overflow-hidden rounded-b-3xl">
             <MapView
+              ref={mapRef}
               style={{ width: '100%', height: 400 }}
               initialRegion={UNSW_REGION}
               rotateEnabled={false}
               scrollEnabled={true}
               zoomEnabled={true}
               pitchEnabled={false}
+              onRegionChangeComplete={(region: Region) => handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)}
             >
               <Marker
                 coordinate={results.guessLocation}
