@@ -1,49 +1,37 @@
 import { Avatar, AvatarFallbackText } from '@/components/ui/avatar';
 import { Image } from 'expo-image';
 import React from 'react';
+import { View } from 'react-native';
 
 interface QuestAvatarProps {
-  username: string;
-  avatarUrl?: string;
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+    username: string;
+    avatarUrl?: string;
+    size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+    className?: string;
 }
 
 const QuestAvatar: React.FC<QuestAvatarProps> = ({
-  username,
-  avatarUrl,
-  size = "md"
+    username,
+    avatarUrl,
+    size = "md",
+    className = '',
 }) => {
-  const getSizeClasses = (size: string) => {
-    switch (size) {
-      case 'xs':
-        return 'w-6 h-6 rounded-full';
-      case 'sm':
-        return 'w-8 h-8 rounded-full';
-      case 'md':
-        return 'w-12 h-12 rounded-full';
-      case 'lg':
-        return 'w-16 h-16 rounded-full';
-      case 'xl':
-        return 'w-20 h-20 rounded-full';
-      case '2xl':
-        return 'w-24 h-24 rounded-full';
-      default:
-        return 'w-12 h-12 rounded-full';
-    }
-  };
-
   return (
-    <Avatar size={size}>
-        {avatarUrl ? (
-            <Image
-                source={{ uri: avatarUrl }}
-                className={getSizeClasses(size)}
-                cachePolicy="memory-disk"
-                contentFit="cover"
-            />
-        ) : (
-            <AvatarFallbackText>{username}</AvatarFallbackText>
-        )}
+    <Avatar size={size} className={className}>
+      <AvatarFallbackText>{username}</AvatarFallbackText>
+      {avatarUrl && (
+        <View className="absolute inset-0">
+          <Image
+            source={{ uri: avatarUrl }}
+            /* expo Image is used for better caching and performance. It is not compatible with nativeWind */
+            style={{ width: '100%', height: '100%', borderRadius: 9999 }}
+            cachePolicy="memory-disk"
+            contentFit="cover"
+            transition={200}
+            placeholder={{ blurhash: 'L6PZfSi_.AyE_3t7t7R**0o#DgR4' }}
+          />
+        </View>
+      )}
     </Avatar>
   );
 };
