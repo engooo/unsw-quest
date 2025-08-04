@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Image, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Alert, Platform, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/button';
 import * as ImagePicker from 'expo-image-picker';
@@ -63,9 +63,11 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
     }
 
     if (!result.canceled) {
-      const photoUrl = await uploadQuestmatePhoto(result.assets[0].uri)
-      setPhoto(photoUrl);
+      console.log('Photo taken:', result.assets[0].uri);
       setPhotoTaken(true);
+      const photoUrl = await uploadQuestmatePhoto(result.assets[0].uri)
+      console.log('Photo uploaded:', photoUrl);
+      setPhoto(photoUrl);
       onPhotoSubmission(photoUrl);
     }
   };
@@ -80,12 +82,17 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
         {photoTaken ? (
           <View className="gap-4">
             <View className="bg-purple-500 rounded-2xl border-2 border-white/30 p-5 items-center">
-              {photo && (
+              {photo ? (
                 <Image
                   source={{ uri: photo }}
                   className="w-full aspect-[4/3] rounded-2xl mb-4"
                   resizeMode="cover"
                 />
+              ) : (
+                <>
+                  <Text className="text-white text-center text-lg font-semibold mb-4">Uploading photo...</Text>
+                  <ActivityIndicator size="large" color="#ffffff" className="mb-4" />
+                </>
               )}
             </View>
             <View className="bg-green-500/20 rounded-2xl p-4 border border-green-400/30">

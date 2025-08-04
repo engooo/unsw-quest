@@ -25,7 +25,6 @@ const QuestMateScreen = () => {
   const [isFactAnswered, setIsFactAnswered] = useState(false);
   const [showOptIn, setShowOptIn] = useState(true);
   const [hasDeclined, setHasDeclined] = useState(false);
-  const [userId, setUserId] = useState('');
   const [challengeCompleted, setChallengeCompleted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
@@ -41,17 +40,18 @@ const QuestMateScreen = () => {
   };
 
   const handleChallengeSubmit = async () => {
-    await markChallengeComplete(userId);
+    await markChallengeComplete();
     await addCurrentUserPoints(100, PointActivity.QuestMate);
     setChallengeCompleted(true);
   };
 
   const handleOptInComplete = async () => {
     const id = await getUserId();
-    await optInForWeek(id);
+    await optInForWeek();
     await tryMatchQuestMate(id);
 
-    const questMate = await getQuestMate(id);
+    const questMate = await getQuestMate();
+
     if (!questMate) {
       setIsLoading(true); // show loading while waiting for match
     } else {
@@ -69,17 +69,14 @@ const QuestMateScreen = () => {
 
   useEffect(() => {
     const fetchOptInAndCompleteStatus = async () => {
-      const id = await getUserId();
-      setUserId(id);
-
-      const optInStatus = await hasOptedInForWeek(id);
-      const completedStatus = await hasCompletedChallenge(id);
+      const optInStatus = await hasOptedInForWeek();
+      const completedStatus = await hasCompletedChallenge();
 
       setChallengeCompleted(completedStatus);
       setShowOptIn(!optInStatus);
 
       if (optInStatus) {
-        const questMate = await getQuestMate(id);
+        const questMate = await getQuestMate();
         if (!questMate) {
           setIsLoading(true); // still waiting for a match
         } else {
