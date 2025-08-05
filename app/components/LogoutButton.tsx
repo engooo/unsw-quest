@@ -1,7 +1,7 @@
 import { View, Text } from 'react-native';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/authContext';
-import LogoutModal from '@/components/LogoutModal';
+import LogoutModal from '@/app/screens/Account/LogoutModal';
 import { Pressable } from '@/components/ui/pressable';
 import { Box } from '@/components/ui/box';
 import { Icon, ExternalLinkIcon } from '@/components/ui/icon';

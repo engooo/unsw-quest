@@ -7,7 +7,7 @@ import { addEventForCurrentUser } from '@/services/userService';
 import { Event } from '@/types/Event';
 import formatDateTime from '@/utils/formatDateTime';
 import React, { useState } from 'react';
-import TagPill from './TagPill';
+import TagPill from '../../components/TagPill';
 
 interface EventCardProps {
   event: Event;

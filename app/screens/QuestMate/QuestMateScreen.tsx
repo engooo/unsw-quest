@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import QuestMateHeader from './components/QuestMateHeader';
-import QuestMateProfileCard from './components/QuestMateProfileCard';
-import QuestMatePhotoChallenge from './components/QuestMatePhotoChallenge';
-import QuestMateFactChallenge from './components/QuestMateFactChallenge';
-import QuestMateSubmit from './components/QuestMateSubmit';
-import QuestMateOptIn from './components/QuestMateOptIn';
-import QuestMateComplete from './components/QuestMateComplete';
-import QuestMateLoading from './components/QuestMateLoading';
+import QuestMateHeader from './QuestMateHeader';
+import QuestMateProfileCard from './QuestMateProfileCard';
+import QuestMatePhotoChallenge from './QuestMatePhotoChallenge';
+import QuestMateFactChallenge from './QuestMateFactChallenge';
+import QuestMateSubmit from './QuestMateSubmit';
+import QuestMateOptIn from './QuestMateOptIn';
+import QuestMateComplete from './QuestMateComplete';
+import QuestMateLoading from './QuestMateLoading';
 import {
   hasCompletedChallenge,
   hasOptedInForWeek,
