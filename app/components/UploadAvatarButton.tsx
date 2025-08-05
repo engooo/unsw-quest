@@ -41,6 +41,17 @@ interface UploadAvatarButtonProps {
    * Added functionality to ensure the avatar renders in upon an edit instantly.
    */
   onUploadComplete?: () => void;
+
+  /**
+   * Added functionality to ensure the avatar only gets updated when editing in Account page when user hits save.
+   * @default false
+   */
+  deferCommit?: boolean;
+
+  /**
+   * Callback to pass the selected image blob/uri back when deferCommit is true
+   */
+  onAvatarSelected?: (uri: string, blob: Blob) => void;
 }
 
 const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
@@ -51,6 +62,8 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   className = 'bg-blue-200 rounded-md px-4 py-2',
   textClassName = 'text-black ml-2',
   onUploadComplete,
+  deferCommit=false, 
+  onAvatarSelected,
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false);
@@ -79,9 +92,16 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
 
       const resp = await fetch(uri);
       const blob = await resp.blob();
-      const url = await updateUserAvatar(blob);
-      if (setAvatarUrl) setAvatarUrl(url);
-      onUploadComplete?.();
+
+      // For account page, we only want to change avatar if user saves changes 
+      // in editing modal (EditProfileButton)
+      if (deferCommit && onAvatarSelected) {
+        onAvatarSelected(uri, blob);
+      } else {
+        const url = await updateUserAvatar(blob);
+        if (setAvatarUrl) setAvatarUrl(url);
+        onUploadComplete?.();
+      }
     } catch (err) {
       console.error(err);
       Alert.alert('Error', 'Failed to upload avatar.');
