@@ -56,6 +56,12 @@ export default function RootLayout() {
                   headerShown: false,
                 }}
               />
+              <Stack.Screen
+                name="screens/CloseUp/CloseUpScreen"
+                options={{
+                  headerShown: false,
+                }}
+              />
             </Stack>
             <AlertContainer />
           </View>

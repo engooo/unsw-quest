@@ -8,9 +8,9 @@ const CloseUpHeader = () => {
   };
 
   return (
-    <View 
+    <View
       className="absolute top-0 left-0 right-0 z-50 bg-green-800/90"
-      style={{ 
+      style={{
         paddingTop: 60, // Space for notch/dynamic island
         paddingBottom: 16,
         paddingHorizontal: 20,

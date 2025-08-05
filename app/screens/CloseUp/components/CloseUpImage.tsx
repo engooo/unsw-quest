@@ -1,19 +1,32 @@
-import { updateUserZoomLevel, getCloseUpImageUrl } from '@/services/closeUpService';
+import {
+  updateUserZoomLevel,
+  getCloseUpImageUrl,
+  getCloseUpRoundData,
+} from '@/services/closeUpService';
 import { ZoomOut } from 'lucide-react-native';
 import { ActivityIndicator, Image, TouchableOpacity, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { useState, useEffect } from 'react';
+import { useAlerts } from '@/hooks/useAlerts';
 
 interface CloseUpImageProps {
   zoomLevel: number | undefined;
   setZoomLevel: (level: number) => void;
   currLocation: string | undefined;
   penalty: number | undefined;
+  roundId: string | undefined;
 }
 
-const CloseUpImage = ({ zoomLevel, setZoomLevel, currLocation, penalty }: CloseUpImageProps) => {
+const CloseUpImage = ({
+  zoomLevel,
+  setZoomLevel,
+  currLocation,
+  penalty,
+  roundId,
+}: CloseUpImageProps) => {
   const [imageUrl, setImageUrl] = useState<string>('');
   const [imageLoading, setImageLoading] = useState(true);
+  const { showError } = useAlerts();
 
   // Load image when currLocation or zoomLevel changes
   useEffect(() => {
@@ -28,6 +41,12 @@ const CloseUpImage = ({ zoomLevel, setZoomLevel, currLocation, penalty }: CloseU
 
   const handleZoomOut = async () => {
     if (!zoomLevel || !currLocation || zoomLevel >= 3) {
+      return;
+    }
+
+    const realRoundId = (await getCloseUpRoundData()).roundId;
+    if (realRoundId !== roundId) {
+      showError('Cannot zoom out. This round has ended.');
       return;
     }
 

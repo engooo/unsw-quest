@@ -18,6 +18,7 @@ import CloseUpMapPanel from './components/CloseUpMapPanel';
 import { distance } from '@turf/turf';
 import { addCurrentUserPoints } from '@/services/userService';
 import { PointActivity } from '@/constants/pointActivity';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const CloseUpScreen = () => {
   const [currLocation, setCurrLocation] = useState<string | undefined>(undefined);
@@ -37,6 +38,7 @@ const CloseUpScreen = () => {
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
+  const { showError } = useAlerts();
 
   useEffect(() => {
     const fetchGameData = async () => {
@@ -105,8 +107,8 @@ const CloseUpScreen = () => {
       } catch (error) {
         // This will (hopefully) only catch when the user tries to submit after
         // a round has completed
-        // TODO: Change this alert to popup
-        alert(error);
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        showError(errorMessage);
       }
     } finally {
       setIsSubmitting(false);
@@ -138,6 +140,7 @@ const CloseUpScreen = () => {
               setZoomLevel={setZoomLevel}
               currLocation={currLocation}
               penalty={config?.penalty}
+              roundId={roundId}
             />
 
             <CloseUpMapPanel
