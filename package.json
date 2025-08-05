@@ -10,6 +10,7 @@
     "web": "DARK_MODE=media expo start --web",
     "lint": "eslint . --ext .ts,.tsx --ignore-pattern **/functions/**",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "jest",
     "prepare": "husky install"
   },

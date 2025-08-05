@@ -41,7 +41,7 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({ children }) => {
       ...alertData,
     };
 
-    setAlerts(prev => [...prev, newAlert]);
+    setAlerts((prev) => [...prev, newAlert]);
   };
 
   const showSuccess = (message: string, options?: { dismissible?: boolean; duration?: number }) => {
@@ -63,7 +63,7 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({ children }) => {
   };
 
   const dismissAlert = (id: string) => {
-    setAlerts(prev => prev.filter(alert => alert.id !== id));
+    setAlerts((prev) => prev.filter((alert) => alert.id !== id));
   };
 
   const clearAllAlerts = () => {
@@ -79,9 +79,5 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({ children }) => {
     clearAllAlerts,
   };
 
-  return (
-    <AlertContext.Provider value={value}>
-      {children}
-    </AlertContext.Provider>
-  );
+  return <AlertContext.Provider value={value}>{children}</AlertContext.Provider>;
 };

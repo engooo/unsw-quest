@@ -45,7 +45,6 @@ const CreateAccountScreen = () => {
 
   const { showError } = useAlerts();
 
-
   useEffect(() => {
     if (!username) {
       setUsernameError('^ Username cannot be empty');
@@ -176,7 +175,7 @@ const CreateAccountScreen = () => {
             {step === 3 && (
               <>
                 <View className="items-center mb-3">
-                  <QuestAvatar size={"2xl"} username={username} avatarUrl={avatarUrl} />
+                  <QuestAvatar size={'2xl'} username={username} avatarUrl={avatarUrl} />
                 </View>
                 <Text className="text-base">Optionally, upload a profile picture</Text>
                 <UploadAvatarButton setAvatarUrl={setAvatarUrl} />

@@ -4,17 +4,17 @@ import React from 'react';
 import { View } from 'react-native';
 
 interface QuestAvatarProps {
-    username: string;
-    avatarUrl?: string;
-    size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
-    className?: string;
+  username: string;
+  avatarUrl?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  className?: string;
 }
 
 const QuestAvatar: React.FC<QuestAvatarProps> = ({
-    username,
-    avatarUrl,
-    size = "md",
-    className = '',
+  username,
+  avatarUrl,
+  size = 'md',
+  className = '',
 }) => {
   return (
     <Avatar size={size} className={className}>

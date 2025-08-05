@@ -35,11 +35,7 @@ const QuestMateProfileCard = () => {
         ) : (
           <View className="flex-row items-center">
             <View className="relative">
-              <QuestAvatar
-                size="xl"
-                username={mateData.name}
-                avatarUrl={mateData.avatarUrl}
-              />
+              <QuestAvatar size="xl" username={mateData.name} avatarUrl={mateData.avatarUrl} />
             </View>
             <View className="ml-4 flex-1">
               <Text className="text-white text-xl font-bold">{mateData.name}</Text>

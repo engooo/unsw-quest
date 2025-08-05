@@ -70,7 +70,7 @@ export const AccountScreen: React.FC = () => {
 
           <VStack className="px-4 pt-4 pb-20 gap-6 items-center">
             {/* Avatar */}
-            <QuestAvatar size={"2xl"} username={name} avatarUrl={avatarUrl} />
+            <QuestAvatar size={'2xl'} username={name} avatarUrl={avatarUrl} />
 
             {/* Name */}
             <Text className="text-3xl text-typography-900 font-bold">{name}</Text>
