@@ -64,7 +64,7 @@ export const AccountScreen: React.FC = () => {
 
   return (
     <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <Heading className="p-4">Account</Heading>
 

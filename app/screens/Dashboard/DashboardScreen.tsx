@@ -104,7 +104,7 @@ export const DashboardScreen: React.FC = () => {
 
   return (
     <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <VStack className="px-4 pt-4 pb-20 gap-6">
             <Text className="text-3xl font-extrabold">UNSW Quest</Text>

@@ -149,7 +149,7 @@ const TaskScreen = () => {
 
   return (
     <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
         <VStack className="flex-1 p-4">
           <HStack className="justify-between items-center mb-4">
             <Heading>Tasks</Heading>

@@ -62,7 +62,7 @@ Think carefully, and good luck exploring the campus!`,
 
   return (
     <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
         <VStack className="gap-2">
           <HStack className="justify-between items-center px-4 pt-4 mb-2">
             <Text className="text-2xl font-extrabold">Minigames</Text>
