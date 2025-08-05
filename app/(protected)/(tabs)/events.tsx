@@ -93,8 +93,9 @@ const EventsTab = () => {
       };
 
       loadData();
-    }, [showSuccess])
-  );  if (loading) {
+    }, [showSuccess]),
+  );
+  if (loading) {
     return (
       <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
         <SafeAreaView edges={['top']} style={{ flex: 1 }}>

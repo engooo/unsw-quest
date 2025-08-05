@@ -23,7 +23,7 @@ export const getAuthErrorMessage = (errorCode: string): string => {
       return 'Invalid email or password. Please check your credentials and try again.';
     case 'auth/network-request-failed':
       return 'Network error. Please check your internet connection and try again.';
-    
+
     // Sign up errors
     case 'auth/email-already-in-use':
       return 'An account with this email already exists. Please try signing in instead.';
@@ -31,7 +31,7 @@ export const getAuthErrorMessage = (errorCode: string): string => {
       return 'Password is too weak. Please choose a stronger password with at least 6 characters.';
     case 'auth/operation-not-allowed':
       return 'Email/password accounts are not enabled. Please contact support.';
-    
+
     // General errors
     case 'auth/requires-recent-login':
       return 'Please sign in again to continue.';
@@ -43,7 +43,7 @@ export const getAuthErrorMessage = (errorCode: string): string => {
       return 'This link has expired. Please request a new one.';
     case 'auth/invalid-action-code':
       return 'Invalid or expired link. Please request a new one.';
-    
+
     // Default fallback
     default:
       return 'An unexpected error occurred. Please try again or contact support if the problem persists.';
@@ -52,7 +52,7 @@ export const getAuthErrorMessage = (errorCode: string): string => {
 
 /**
  * Extracts error code from Firebase error and returns user-friendly message
- * 
+ *
  * @param error {any} - The error object from Firebase authentication
  * @returns {string} A user-friendly error message
  */
@@ -60,11 +60,11 @@ export const handleAuthError = (error: any): string => {
   if (error?.code) {
     return getAuthErrorMessage(error.code);
   }
-  
+
   // Fallback for errors without codes
   if (error?.message) {
     return `Authentication failed: ${error.message}`;
   }
-  
+
   return 'An unexpected error occurred. Please try again.';
 };

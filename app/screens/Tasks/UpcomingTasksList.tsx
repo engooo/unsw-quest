@@ -60,7 +60,9 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
                 }
                 if (task.badges && task.badges.length > 0) {
                   await addCurrentUserBadges(task.badges);
-                  showSuccess(`You have collected the following badges: ${task.badges.join(', ')}!`);
+                  showSuccess(
+                    `You have collected the following badges: ${task.badges.join(', ')}!`,
+                  );
                 }
 
                 await processTaskCompletionStreak();
@@ -79,6 +81,5 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
     </ScrollView>
   );
 };
-
 
 export default UpcomingTasksList;

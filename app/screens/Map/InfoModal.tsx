@@ -30,8 +30,8 @@ const InfoModal = ({ showInfoModal, setShowInfoModal }: InfoModalProps) => {
             📍 Your location is tracked automatically as you move around campus.
           </Text>
           <Text className="text-gray-600 text-base leading-6 mb-4">
-            🏢 When you&apos;re inside a building, an &quot;Unlock&quot; button will appear. Tap it to discover new
-            places and earn rewards!
+            🏢 When you&apos;re inside a building, an &quot;Unlock&quot; button will appear. Tap it
+            to discover new places and earn rewards!
           </Text>
           <TouchableOpacity
             onPress={() => setShowInfoModal(false)}

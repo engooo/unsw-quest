@@ -49,7 +49,7 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false);
-  
+
   const { showError } = useAlerts();
 
   const handlePickAndUpload = async () => {

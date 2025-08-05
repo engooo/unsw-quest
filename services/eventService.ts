@@ -289,7 +289,9 @@ export const getCategorisedEvents = async (showAlert?: (message: string) => void
  * @param showAlert - Optional callback to show alerts when points are awarded
  * @returns {Promise<number>} The number of events that were newly marked as complete.
  */
-export const checkAndCompleteEvents = async (showAlert?: (message: string) => void): Promise<number> => {
+export const checkAndCompleteEvents = async (
+  showAlert?: (message: string) => void,
+): Promise<number> => {
   try {
     const now = Timestamp.now();
 
@@ -329,7 +331,7 @@ export const checkAndCompleteEvents = async (showAlert?: (message: string) => vo
         await completeEventForCurrentUser(eventId);
         await addCurrentUserPoints(reward, PointActivity.Events);
         completedCount++;
-        
+
         if (showAlert) {
           showAlert(`Event "${title}" completed! +${reward} points awarded! 🎉`);
         }

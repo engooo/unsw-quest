@@ -72,20 +72,13 @@ const AnimatedAlert: React.FC<AnimatedAlertProps> = ({ alert, onDismiss }) => {
   return (
     <Animated.View
       style={{
-        transform: [
-          { translateY: slideAnim },
-          { scale: scaleAnim }
-        ],
+        transform: [{ translateY: slideAnim }, { scale: scaleAnim }],
         opacity: opacityAnim,
       }}
       className="relative"
     >
-      <QuestAlert 
-        type={alert.type} 
-        message={alert.message} 
-        className="pr-10"
-      />
-      
+      <QuestAlert type={alert.type} message={alert.message} className="pr-10" />
+
       {alert.dismissible && (
         <Pressable
           onPress={handleDismiss}

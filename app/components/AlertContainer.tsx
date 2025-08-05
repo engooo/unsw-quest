@@ -15,11 +15,7 @@ const AlertContainer: React.FC = () => {
     <View className="absolute pt-20 left-0 right-0 z-50 px-4">
       <VStack className="gap-2">
         {alerts.map((alert) => (
-          <AnimatedAlert
-            key={alert.id}
-            alert={alert}
-            onDismiss={dismissAlert}
-          />
+          <AnimatedAlert key={alert.id} alert={alert} onDismiss={dismissAlert} />
         ))}
       </VStack>
     </View>

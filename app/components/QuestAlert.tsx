@@ -10,7 +10,7 @@ interface QuestAlertProps {
 
 const QuestAlert: React.FC<QuestAlertProps> = ({ type, message, className }) => {
   const isSuccess = type === 'success';
-  
+
   return (
     <Alert
       action={isSuccess ? 'warning' : 'error'}

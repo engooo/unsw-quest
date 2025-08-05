@@ -10,7 +10,9 @@
     "web": "DARK_MODE=media expo start --web",
     "lint": "eslint . --ext .ts,.tsx --ignore-pattern **/functions/**",
     "format": "prettier --write .",
-    "test": "jest"
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@expo/html-elements": "^0.4.2",
@@ -97,12 +99,19 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-unused-imports": "^4.1.4",
+    "husky": "^9.1.7",
     "jest": "^30.0.5",
     "jscodeshift": "^0.15.2",
+    "lint-staged": "^16.1.4",
     "prettier": "^3.6.2",
     "react-native-svg-transformer": "^1.5.1",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.3"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run format"
+    }
   },
   "private": true
 }
