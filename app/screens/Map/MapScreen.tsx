@@ -32,6 +32,7 @@ import PermissionError from './PermissionError';
 import ProgressBar from './ProgessBar';
 import RewardModal from './RewardModal';
 import UnlockButton from './UnlockButton';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
@@ -60,6 +61,8 @@ const MapScreen = () => {
     description?: string;
     image: string;
   } | null>(null);
+
+  const { showError } = useAlerts();
 
   // Load visited locations from Firestore
   useEffect(() => {
@@ -207,13 +210,13 @@ const MapScreen = () => {
 
     // Award points
     await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap).catch(() => {
-      alert('Failed to award points. Please try again later.');
+      showError('Failed to award points. Please try again later.');
     });
 
     // Award badge if all buildings unlocked
     if (isAllUnlocked) {
       await addCurrentUserBadges([EXPLORER_BADGE]).catch(() => {
-        alert('Failed to award badge. Please try again later.');
+        showError('Failed to award badge. Please try again later.');
       });
     }
   };
@@ -227,7 +230,7 @@ const MapScreen = () => {
           applyRewards(currentBuilding);
         })
         .catch(() => {
-          alert('Failed to unlock building. Please try again later.');
+          showError('Failed to unlock building. Please try again later.');
           setCanUnlock(true);
         });
     }

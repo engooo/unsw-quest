@@ -1,8 +1,9 @@
 import React, { ReactNode, useState } from 'react';
-import { ActivityIndicator, Alert } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { Button, ButtonText } from '@/components/ui/button';
 import { updateUserAvatar } from '@/services/userService';
+import { useAlerts } from '@/hooks/useAlerts';
 
 interface UploadAvatarButtonProps {
   /**
@@ -49,11 +50,13 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
 }) => {
   const [uploading, setUploading] = useState(false);
 
+  const { showError } = useAlerts();
+
   const handlePickAndUpload = async () => {
     try {
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert('Permission denied', 'We need access to your photos.');
+        showError('Permission denied. We need access to your photos.');
         return;
       }
 
@@ -77,7 +80,7 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
       if (setAvatarUrl) setAvatarUrl(url);
     } catch (err) {
       console.error(err);
-      Alert.alert('Error', 'Failed to upload avatar.');
+      showError('Failed to upload avatar.');
     } finally {
       setUploading(false);
     }

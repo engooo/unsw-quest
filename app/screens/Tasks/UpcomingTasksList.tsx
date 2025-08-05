@@ -1,18 +1,20 @@
+import ShareTaskButton from '@/app/components/ShareOptions';
+import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { PointActivity } from '@/constants/pointActivity';
+import { useAlerts } from '@/hooks/useAlerts';
+import { completeSharedTask } from '@/services/sharedTaskService';
+import { processTaskCompletionStreak } from '@/services/streakService';
 import {
   addCurrentUserBadges,
   addCurrentUserPoints,
   completeUserIndividualTask,
 } from '@/services/userService';
 import { Task } from '@/types/Task';
-import TaskCard from './TaskCard/QuestTaskCard';
-import ShareTaskButton from '@/app/components/ShareOptions';
-import { completeSharedTask } from '@/services/sharedTaskService';
-import { processTaskCompletionStreak } from '@/services/streakService';
+import React from 'react';
 import { ScrollView } from 'react-native';
-import { Box } from '@/components/ui/box';
-import { PointActivity } from '@/constants/pointActivity';
+import TaskCard from './TaskCard/QuestTaskCard';
 
 interface UpcomingTasksListProps {
   tasks: Task[];
@@ -25,6 +27,8 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
   onRefresh,
   onStreakRefresh,
 }) => {
+  const { showSuccess } = useAlerts();
+
   if (tasks.length === 0) {
     return <Text>No upcoming tasks.</Text>;
   }
@@ -52,11 +56,13 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
                 }
                 if (task.points) {
                   await addCurrentUserPoints(task.points, PointActivity.QuestChallenge);
-                  alert(`You have earned ${task.points} points!`);
+                  showSuccess(`You have earned ${task.points} points!`);
                 }
                 if (task.badges && task.badges.length > 0) {
                   await addCurrentUserBadges(task.badges);
-                  alert(`You have collected the following badges: ${task.badges.join(', ')}!`);
+                  showSuccess(
+                    `You have collected the following badges: ${task.badges.join(', ')}!`,
+                  );
                 }
 
                 await processTaskCompletionStreak();
