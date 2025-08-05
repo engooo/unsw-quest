@@ -1,11 +1,12 @@
-import CreateEventModal from '@/app/screens/Events/CreateEventModal';
-import EventDetailsModal from '@/app/screens/Events/EventDetailsModal';
 import Tabs from '@/app/components/Tabs';
+import CreateEventModal from '@/app/screens/Events/CreateEventModal';
 import EventCard from '@/app/screens/Events/EventCard';
+import EventDetailsModal from '@/app/screens/Events/EventDetailsModal';
 import { Box } from '@/components/ui/box';
-import { Button, ButtonText } from '@/components/ui/button';
+import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
-import { Icon } from '@/components/ui/icon';
+import { AddIcon, Icon } from '@/components/ui/icon';
+import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { useAlerts } from '@/hooks/useAlerts';
@@ -14,7 +15,6 @@ import { getCurrentUserCollege } from '@/services/userService';
 import { Event } from '@/types/Event';
 import { useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PlusIcon } from 'lucide-react-native';
 import React, { useCallback, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -106,30 +106,25 @@ const EventsScreen = () => {
 
   return (
     <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-          <VStack className="flex-1">
-            <Box className="bg-white px-4 py-6 border-b border-gray-200">
-              <HStack className="justify-between items-center">
-                <Text className="text-2xl font-bold text-gray-900">Events</Text>
-                <Button onPress={handleCreateEvent} className="bg-black" size="sm">
-                  <HStack className="items-center gap-2">
-                    <Icon as={PlusIcon} className="w-4 h-4 text-white" />
-                    <ButtonText className="text-white">Create Event</ButtonText>
-                  </HStack>
-                </Button>
-              </HStack>
-            </Box>
+      <SafeAreaView style={{ flex: 1 }}>
+        <VStack className="flex-1 p-4">
+          <HStack className="justify-between items-center mb-4">
+            <Heading>Events</Heading>
+            <Pressable onPress={handleCreateEvent}>
+              <Icon as={AddIcon} size="xl" />
+            </Pressable>
+          </HStack>
 
-            <Box className="px-4 py-4">
-              <Tabs
-                showCounts={true}
-                onTabChange={handleTabChange}
-                tabs={[
-                  {
-                    title: 'Upcoming',
-                    count: categorizedEvents.upcoming.length,
-                    content: (
+          <Box className="py-4 flex-1">
+            <Tabs
+              showCounts={true}
+              onTabChange={handleTabChange}
+              tabs={[
+                {
+                  title: 'Upcoming',
+                  count: categorizedEvents.upcoming.length,
+                  content: (
+                    <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
                       <VStack className="gap-0">
                         {categorizedEvents.upcoming.length > 0 ? (
                           categorizedEvents.upcoming.map((event) => (
@@ -147,12 +142,14 @@ const EventsScreen = () => {
                           </Box>
                         )}
                       </VStack>
-                    ),
-                  },
-                  {
-                    title: 'New',
-                    count: categorizedEvents.new.length,
-                    content: (
+                    </ScrollView>
+                  ),
+                },
+                {
+                  title: 'New',
+                  count: categorizedEvents.new.length,
+                  content: (
+                    <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
                       <VStack className="gap-0">
                         {categorizedEvents.new.length > 0 ? (
                           categorizedEvents.new.map((event) => (
@@ -170,12 +167,14 @@ const EventsScreen = () => {
                           </Box>
                         )}
                       </VStack>
-                    ),
-                  },
-                  {
-                    title: 'Completed',
-                    count: categorizedEvents.completed.length,
-                    content: (
+                    </ScrollView>
+                  ),
+                },
+                {
+                  title: 'Completed',
+                  count: categorizedEvents.completed.length,
+                  content: (
+                    <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
                       <VStack className="gap-0">
                         {categorizedEvents.completed.length > 0 ? (
                           categorizedEvents.completed.map((event) => (
@@ -193,27 +192,27 @@ const EventsScreen = () => {
                           </Box>
                         )}
                       </VStack>
-                    ),
-                  },
-                ]}
-                defaultTab="Upcoming"
-              />
-            </Box>
-
-            <EventDetailsModal
-              isOpen={isModalOpen}
-              onClose={handleCloseModal}
-              event={selectedEvent}
+                    </ScrollView>
+                  ),
+                },
+              ]}
+              defaultTab="Upcoming"
             />
+          </Box>
 
-            <CreateEventModal
-              isOpen={isCreateModalOpen}
-              onClose={handleCloseCreateModal}
-              onEventCreated={handleEventCreated}
-              userCollege={userCollege}
-            />
-          </VStack>
-        </ScrollView>
+          <EventDetailsModal
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            event={selectedEvent}
+          />
+
+          <CreateEventModal
+            isOpen={isCreateModalOpen}
+            onClose={handleCloseCreateModal}
+            onEventCreated={handleEventCreated}
+            userCollege={userCollege}
+          />
+        </VStack>
       </SafeAreaView>
     </LinearGradient>
   );
