@@ -3,13 +3,13 @@
 // Allows for suggested users to be displayed differently
 // with a "Select" label instead of a remove button).
 
-import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
 import { HStack } from '@/components/ui/hstack';
 import { CloseIcon, Icon } from '@/components/ui/icon';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { getUserAvatarUrl, getUserName } from '@/services/userService';
 import React, { useEffect, useState } from 'react';
+import QuestAvatar from './QuestAvatar';
 
 interface ListMemberProps {
   memberId: string;
@@ -54,11 +54,7 @@ const ListMember: React.FC<ListMemberProps> = ({ memberId, onRemove, type }) => 
   return (
     <HStack className="items-center justify-between p-3 h-16 flex-shrink-0">
       <HStack className="items-center gap-2 flex-1">
-        <Avatar size="sm">
-          <AvatarFallbackText>{name}</AvatarFallbackText>
-          {/* TODO: Check if this is dangerous. Error squiggle but it works */}
-          <AvatarImage source={{ uri: avatarUrl }} />
-        </Avatar>
+        <QuestAvatar size="sm" username={name} avatarUrl={avatarUrl} />
         <Text className="flex-1">{name}</Text>
         {determineLabel(type)}
       </HStack>

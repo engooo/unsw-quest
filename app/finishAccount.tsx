@@ -27,8 +27,8 @@ import {
   SelectPortal,
   SelectTrigger,
 } from '@/components/ui/select';
-import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
 import { useAlerts } from '@/hooks/useAlerts';
+import QuestAvatar from './components/QuestAvatar';
 
 const db = getFirestore();
 
@@ -176,14 +176,7 @@ const CreateAccountScreen = () => {
             {step === 3 && (
               <>
                 <View className="items-center mb-3">
-                  <Avatar size="2xl">
-                    <AvatarFallbackText>{username}</AvatarFallbackText>
-                    <AvatarImage
-                      source={{
-                        uri: avatarUrl,
-                      }}
-                    />
-                  </Avatar>
+                  <QuestAvatar size={"2xl"} username={username} avatarUrl={avatarUrl} />
                 </View>
                 <Text className="text-base">Optionally, upload a profile picture</Text>
                 <UploadAvatarButton setAvatarUrl={setAvatarUrl} />

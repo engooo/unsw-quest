@@ -1,8 +1,12 @@
+import ActivityFilterComponent, { ActivityFilter } from '@/app/components/ActivityFilter';
 import Tabs from '@/app/components/Tabs';
 import TimeFilterComponent, { TimeFilter } from '@/app/components/TimeFilter';
 import { Heading } from '@/components/ui/heading';
 import { HStack } from '@/components/ui/hstack';
+import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { collegeList } from '@/constants/CollegeList';
+import { PointActivity } from '@/constants/pointActivity';
 import {
   subscribeToAllTimeCollegeLeaderboard,
   subscribeToAllTimeLeaderboard,
@@ -13,25 +17,133 @@ import {
   subscribeToWeeklyCollegeLeaderboard,
   subscribeToWeeklyLeaderboard,
 } from '@/services/leaderboardService';
-import { getCurrentUserCollege } from '@/services/userService';
+import { getAllUsers, getCurrentUserCollege } from '@/services/userService';
+import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
 import { User } from '@/types/User';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import UserLeaderBoard from './UserLeaderboard';
-import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
 import CollegeLeaderboardList from './CollegeLeaderboardList';
-import ActivityFilterComponent, { ActivityFilter } from '@/app/components/ActivityFilter';
-import { PointActivity } from '@/constants/pointActivity';
-import { useFocusEffect } from 'expo-router';
-import { Text } from '@/components/ui/text';
+import UserLeaderBoard from './UserLeaderboard';
+
+type CachedUserData = {
+  [key in TimeFilter]: {
+    [key in ActivityFilter]: User[];
+  };
+};
+
+type CachedCollegeData = {
+  [key in TimeFilter]: {
+    [key in ActivityFilter]: CollegeLeaderboard[];
+  };
+};
 
 const LeaderboardScreen = () => {
   const [userCollege, setUserCollege] = useState<string>('');
-  const [users, setUsers] = useState<User[]>([]);
-  const [colleges, setColleges] = useState<CollegeLeaderboard[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
+  
+  const [cachedUserData, setCachedUserData] = useState<CachedUserData>({
+    'All-Time': {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Daily: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Weekly: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Term: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+  });
+
+  const [cachedCollegeData, setCachedCollegeData] = useState<CachedCollegeData>({
+    'All-Time': {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Daily: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Weekly: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+    Term: {
+      [PointActivity.AllPoints]: [],
+      [PointActivity.QuestChallenge]: [],
+      [PointActivity.QuestMate]: [],
+      [PointActivity.CampusCloseUp]: [],
+      [PointActivity.JourneyMap]: [],
+      [PointActivity.Events]: [],
+    },
+  });
+
+  const currentUsers = cachedUserData[timeFilter][activityFilter];
+  const currentColleges = cachedCollegeData[timeFilter][activityFilter];
+
+  const mergeUsersWithLeaderboardData = useCallback((leaderboardUsers: User[], allUsersList: User[]): User[] => {
+    const leaderboardMap = new Map(leaderboardUsers.map(user => [user.id, user]));
+    
+    return allUsersList.map(user => {
+      const leaderboardUser = leaderboardMap.get(user.id);
+      return {
+        ...user,
+        points: leaderboardUser?.points || 0,
+      };
+    }).sort((a, b) => b.points - a.points);
+  }, []);
+
+  const mergeCollegesWithLeaderboardData = useCallback((leaderboardColleges: CollegeLeaderboard[]): CollegeLeaderboard[] => {
+    const leaderboardMap = new Map(leaderboardColleges.map(college => [college.name, college]));
+    
+    return collegeList.map(collegeName => {
+      const leaderboardCollege = leaderboardMap.get(collegeName);
+      return {
+        name: collegeName,
+        points: leaderboardCollege?.points || 0,
+      };
+    }).sort((a, b) => b.points - a.points);
+  }, []);
+
+  const mergedUsers = mergeUsersWithLeaderboardData(currentUsers, allUsers);
+  const mergedColleges = mergeCollegesWithLeaderboardData(currentColleges);
 
   const refreshUserCollege = useCallback(async () => {
     try {
@@ -48,86 +160,113 @@ const LeaderboardScreen = () => {
   );
 
   useEffect(() => {
-    let unsubscribe: (() => void) | null = null;
-
-    const setupRealtimeListener = () => {
-      const handleUpdate = (updatedUsers: User[]) => {
-        const sortedUsers = [...updatedUsers].sort((a, b) => b.points - a.points);
-        setUsers(sortedUsers);
-      };
-
-      const subscriptionMap: {
-        [key in TimeFilter]: (
-          callback: (users: User[]) => void,
-          activityFilter: ActivityFilter,
-        ) => () => void;
-      } = {
-        'All-Time': subscribeToAllTimeLeaderboard,
-        Daily: subscribeToDailyLeaderboard,
-        Weekly: subscribeToWeeklyLeaderboard,
-        Term: subscribeToTermLeaderboard,
-      };
-
-      const subscriptionFunction = subscriptionMap[timeFilter];
-      if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
+    const loadAllUsers = async () => {
+      try {
+        const users = await getAllUsers();
+        setAllUsers(users);
+      } catch (error) {
+        console.error('Error loading all users:', error);
       }
     };
 
-    setupRealtimeListener();
-
-    return () => {
-      if (unsubscribe) {
-        unsubscribe();
-      }
-    };
-  }, [timeFilter, activityFilter]);
+    loadAllUsers();
+  }, []);
 
   useEffect(() => {
-    let unsubscribe: (() => void) | null = null;
+    const unsubscribeFunctions: (() => void)[] = [];
 
-    const setupRealtimeListener = () => {
-      const handleUpdate = (updatedColleges: CollegeLeaderboard[]) => {
-        const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
-        setColleges(sortedColleges);
-      };
+    const timeFilters: TimeFilter[] = ['All-Time', 'Daily', 'Weekly', 'Term'];
+    const activityFilters: ActivityFilter[] = [
+      PointActivity.AllPoints,
+      PointActivity.QuestChallenge,
+      PointActivity.QuestMate,
+      PointActivity.CampusCloseUp,
+      PointActivity.JourneyMap,
+      PointActivity.Events,
+    ];
 
-      const subscriptionMap: {
-        [key in TimeFilter]: (
-          callback: (colleges: CollegeLeaderboard[]) => void,
-          activityFilter: ActivityFilter,
-        ) => () => void;
-      } = {
-        'All-Time': subscribeToAllTimeCollegeLeaderboard,
-        Daily: subscribeToDailyCollegeLeaderboard,
-        Weekly: subscribeToWeeklyCollegeLeaderboard,
-        Term: subscribeToTermCollegeLeaderboard,
-      };
-
-      const subscriptionFunction = subscriptionMap[timeFilter];
-      if (subscriptionFunction) {
-        unsubscribe = subscriptionFunction(handleUpdate, activityFilter);
-      }
+    const subscriptionMapUsers: {
+      [key in TimeFilter]: (
+        callback: (users: User[]) => void,
+        activityFilter: ActivityFilter,
+      ) => () => void;
+    } = {
+      'All-Time': subscribeToAllTimeLeaderboard,
+      Daily: subscribeToDailyLeaderboard,
+      Weekly: subscribeToWeeklyLeaderboard,
+      Term: subscribeToTermLeaderboard,
     };
 
-    setupRealtimeListener();
+    const subscriptionMapColleges: {
+      [key in TimeFilter]: (
+        callback: (colleges: CollegeLeaderboard[]) => void,
+        activityFilter: ActivityFilter,
+      ) => () => void;
+    } = {
+      'All-Time': subscribeToAllTimeCollegeLeaderboard,
+      Daily: subscribeToDailyCollegeLeaderboard,
+      Weekly: subscribeToWeeklyCollegeLeaderboard,
+      Term: subscribeToTermCollegeLeaderboard,
+    };
+
+    timeFilters.forEach((timeFilter) => {
+      activityFilters.forEach((activityFilter) => {
+        const subscriptionFunction = subscriptionMapUsers[timeFilter];
+        if (subscriptionFunction) {
+          const unsubscribe = subscriptionFunction(
+            (updatedUsers: User[]) => {
+              const sortedUsers = [...updatedUsers].sort((a, b) => b.points - a.points);
+              setCachedUserData((prev) => ({
+                ...prev,
+                [timeFilter]: {
+                  ...prev[timeFilter],
+                  [activityFilter]: sortedUsers,
+                },
+              }));
+            },
+            activityFilter,
+          );
+          unsubscribeFunctions.push(unsubscribe);
+        }
+      });
+    });
+
+    timeFilters.forEach((timeFilter) => {
+      activityFilters.forEach((activityFilter) => {
+        const subscriptionFunction = subscriptionMapColleges[timeFilter];
+        if (subscriptionFunction) {
+          const unsubscribe = subscriptionFunction(
+            (updatedColleges: CollegeLeaderboard[]) => {
+              const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
+              setCachedCollegeData((prev) => ({
+                ...prev,
+                [timeFilter]: {
+                  ...prev[timeFilter],
+                  [activityFilter]: sortedColleges,
+                },
+              }));
+            },
+            activityFilter,
+          );
+          unsubscribeFunctions.push(unsubscribe);
+        }
+      });
+    });
 
     return () => {
-      if (unsubscribe) {
-        unsubscribe();
-      }
+      unsubscribeFunctions.forEach((unsubscribe) => unsubscribe());
     };
-  }, [timeFilter, activityFilter]);
+  }, []);
 
   const tabs = [
     {
       title: userCollege,
       content:
-        users.filter((user: User) => user.college === userCollege).length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedUsers.filter((user: User) => user.college === userCollege).length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No users found for this college.</Text>
         ) : (
           <UserLeaderBoard
-            users={users.filter((user: User) => user.college === userCollege)}
+            users={mergedUsers.filter((user: User) => user.college === userCollege)}
             displayCollege={false}
           />
         ),
@@ -135,19 +274,19 @@ const LeaderboardScreen = () => {
     {
       title: 'Overall',
       content:
-        users.length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedUsers.length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No users found.</Text>
         ) : (
-          <UserLeaderBoard users={users} displayCollege={true} />
+          <UserLeaderBoard users={mergedUsers} displayCollege={true} />
         ),
     },
     {
       title: 'Colleges',
       content:
-        colleges.length === 0 ? (
-          <Text className="text-center text-gray-500 mt-4">No Leaderboard Activity.</Text>
+        mergedColleges.length === 0 ? (
+          <Text className="text-center text-gray-500 mt-4">No colleges found.</Text>
         ) : (
-          <CollegeLeaderboardList colleges={colleges} />
+          <CollegeLeaderboardList colleges={mergedColleges} />
         ),
     },
   ];
