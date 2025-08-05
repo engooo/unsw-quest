@@ -80,5 +80,4 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
   );
 };
 
-
 export default UpcomingTasksList;
