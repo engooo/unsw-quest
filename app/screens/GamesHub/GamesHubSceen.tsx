@@ -41,7 +41,7 @@ Good luck, and have fun connecting with your college community!`,
       description: 'Identify daily UNSW locations from close-up photos',
       qp: 100,
       image: require('../../../assets/images/unsw_main_building.png'),
-      route: '/screens/games/campuscloseup',
+      route: '/screens/CloseUp/CloseUpScreen',
       instructions: `Welcome to Campus Close-Up!
 
 Each day, you'll be shown a zoomed-in image of a UNSW campus location. Your goal is to guess where it is!
