@@ -4,6 +4,10 @@ import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ResourceCard } from './ResourceCard';
+import { LinearGradient } from 'expo-linear-gradient';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Heading } from '@/components/ui/heading';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -150,69 +154,71 @@ export default function ResourcesScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-orange-50">
-      <View className="bg-white px-5 py-4 border-b border-gray-200">
-        <Text className="text-2xl font-bold text-black">Resources</Text>
-      </View>
-
-      <ScrollView className="flex-1 px-5 pt-5">
-        <View className="mb-5">
-          <View className="flex-row items-center bg-white rounded-xl px-4 py-3 shadow-md">
-            <View className="mr-3">
-              <IconSymbol name="magnifyingglass" size={20} color="#000" />
-            </View>
-            <TextInput
-              className="flex-1 text-base text-black"
-              placeholder="Search resources..."
-              placeholderTextColor="#000"
-              value={searchText}
-              onChangeText={setSearchText}
-            />
-          </View>
-        </View>
-
-        <View className="mb-5">
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-grow-0">
-            {filters.map((filter) => (
-              <TouchableOpacity
-                key={filter}
-                className={`border-2 px-4 py-2 rounded-md mr-2 ${
-                  activeFilter === filter
-                    ? 'bg-gray-600 border-gray-600'
-                    : 'bg-transparent border-gray-600'
-                }`}
-                onPress={() => setActiveFilter(filter)}
-              >
-                <Text
-                  className={`text-sm font-medium ${
-                    activeFilter === filter ? 'text-white' : 'text-gray-600'
-                  }`}
-                >
-                  {filter}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
-        </View>
-
-        {filteredResources.length === 0 ? (
-          <View className="flex-1 justify-center items-center py-10">
-            <Text className="text-base text-gray-500 text-center">No resources available</Text>
-          </View>
-        ) : (
-          filteredResources.map((resource, index) => (
-            <View key={index} className="mb-4">
-              <ResourceCard
-                title={resource.title}
-                description={resource.description}
-                link={resource.link}
-                phone={resource.phone}
-                category={resource.category}
+    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
+      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+        <VStack className="flex-1 p-4">
+          <HStack className="justify-between items-center mb-4">
+            <Heading>Resources</Heading>
+          </HStack>
+          <View className="mb-5">
+            <View className="flex-row items-center bg-white rounded-xl px-4 py-3 shadow-md">
+              <View className="mr-3">
+                <IconSymbol name="magnifyingglass" size={20} color="#000" />
+              </View>
+              <TextInput
+                className="flex-1 text-base text-black"
+                placeholder="Search resources..."
+                placeholderTextColor="#000"
+                value={searchText}
+                onChangeText={setSearchText}
               />
             </View>
-          ))
-        )}
-      </ScrollView>
-    </SafeAreaView>
+          </View>
+
+          <View className="mb-5">
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-grow-0">
+              {filters.map((filter) => (
+                <TouchableOpacity
+                  key={filter}
+                  className={`border-2 px-4 py-2 rounded-md mr-2 ${
+                    activeFilter === filter
+                      ? 'bg-gray-600 border-gray-600'
+                      : 'bg-transparent border-gray-600'
+                  }`}
+                  onPress={() => setActiveFilter(filter)}
+                >
+                  <Text
+                    className={`text-sm font-medium ${
+                      activeFilter === filter ? 'text-white' : 'text-gray-600'
+                    }`}
+                  >
+                    {filter}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
+          <ScrollView className="flex-1 px-5">
+            {filteredResources.length === 0 ? (
+              <View className="flex-1 justify-center items-center py-10">
+                <Text className="text-base text-gray-500 text-center">No resources available</Text>
+              </View>
+            ) : (
+              filteredResources.map((resource, index) => (
+                <View key={index} className="mb-4">
+                  <ResourceCard
+                    title={resource.title}
+                    description={resource.description}
+                    link={resource.link}
+                    phone={resource.phone}
+                    category={resource.category}
+                  />
+                </View>
+              ))
+            )}
+          </ScrollView>
+        </VStack>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
