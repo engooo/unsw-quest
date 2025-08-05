@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/ui/IconSymbol';
-import { ResourceCard } from './ResourceCard';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
+import React, { useState } from 'react';
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ResourceCard } from './ResourceCard';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -150,17 +150,19 @@ export default function ResourcesScreen() {
   });
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>Resources</Text>
+    <SafeAreaView className="flex-1 bg-orange-50">
+      <View className="bg-white px-5 py-4 border-b border-gray-200">
+        <Text className="text-2xl font-bold text-black">Resources</Text>
       </View>
 
-      <ScrollView style={styles.content}>
-        <View style={styles.searchContainer}>
-          <View style={styles.searchBar}>
-            <IconSymbol name="magnifyingglass" size={20} color="#000" style={styles.searchIcon} />
+      <ScrollView className="flex-1 px-5 pt-5">
+        <View className="mb-5">
+          <View className="flex-row items-center bg-white rounded-xl px-4 py-3 shadow-md">
+            <View className="mr-3">
+              <IconSymbol name="magnifyingglass" size={20} color="#000" />
+            </View>
             <TextInput
-              style={styles.searchInput}
+              className="flex-1 text-base text-black"
               placeholder="Search resources..."
               placeholderTextColor="#000"
               value={searchText}
@@ -169,20 +171,22 @@ export default function ResourcesScreen() {
           </View>
         </View>
 
-        <View style={styles.filterContainer}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.filterScrollView}
-          >
+        <View className="mb-5">
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-grow-0">
             {filters.map((filter) => (
               <TouchableOpacity
                 key={filter}
-                style={[styles.filterTab, activeFilter === filter && styles.activeFilterTab]}
+                className={`border-2 px-4 py-2 rounded-md mr-2 ${
+                  activeFilter === filter
+                    ? 'bg-gray-600 border-gray-600'
+                    : 'bg-transparent border-gray-600'
+                }`}
                 onPress={() => setActiveFilter(filter)}
               >
                 <Text
-                  style={[styles.filterText, activeFilter === filter && styles.activeFilterText]}
+                  className={`text-sm font-medium ${
+                    activeFilter === filter ? 'text-white' : 'text-gray-600'
+                  }`}
                 >
                   {filter}
                 </Text>
@@ -192,12 +196,12 @@ export default function ResourcesScreen() {
         </View>
 
         {filteredResources.length === 0 ? (
-          <View style={styles.noResourcesContainer}>
-            <Text style={styles.noResourcesText}>No resources available</Text>
+          <View className="flex-1 justify-center items-center py-10">
+            <Text className="text-base text-gray-500 text-center">No resources available</Text>
           </View>
         ) : (
           filteredResources.map((resource, index) => (
-            <View key={index} style={styles.resourceCardContainer}>
+            <View key={index} className="mb-4">
               <ResourceCard
                 title={resource.title}
                 description={resource.description}
@@ -212,95 +216,3 @@ export default function ResourcesScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#FDF6E3',
-  },
-  header: {
-    backgroundColor: '#fff',
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E5E5',
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: 20,
-  },
-  searchContainer: {
-    marginBottom: 20,
-  },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  searchIcon: {
-    marginRight: 12,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 16,
-    color: '#000',
-  },
-  filterContainer: {
-    marginBottom: 20,
-  },
-  filterScrollView: {
-    flexGrow: 0,
-  },
-  filterTab: {
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderColor: '#5E5E5E',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 6,
-    marginRight: 8,
-  },
-  activeFilterTab: {
-    backgroundColor: '#5E5E5E',
-    borderColor: '#5E5E5E',
-  },
-  filterText: {
-    fontSize: 14,
-    color: '#5E5E5E',
-    fontWeight: '500',
-  },
-  activeFilterText: {
-    color: '#fff',
-  },
-  resourceCardContainer: {
-    marginBottom: 16,
-  },
-  noResourcesContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 40,
-  },
-  noResourcesText: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-  },
-});
