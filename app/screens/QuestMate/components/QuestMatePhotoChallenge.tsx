@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Image, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/button';
 import * as ImagePicker from 'expo-image-picker';
 import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from '@/services/questMateService';
 import { getUserId } from '@/services/userService';
 import * as Device from 'expo-device';
+import { useAlerts } from '@/hooks/useAlerts';
 
 type QuestMatePhotoChallengeProps = {
   onPhotoSubmission: (uri: string) => void;
@@ -15,6 +16,8 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
   const [photoTaken, setPhotoTaken] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
   const isRealDevice = Device.isDevice && Platform.OS !== 'web';
+
+  const { showError } = useAlerts();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -43,7 +46,7 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
     console.log('Taking photo...');
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (!permissionResult.granted) {
-      Alert.alert('Permission to access camera is required!');
+      showError('Permission to access camera is required!');
       return;
     }
 
