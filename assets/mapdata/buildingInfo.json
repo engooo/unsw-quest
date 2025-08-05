@@ -14,7 +14,7 @@
   {
     "name": "Botany Street Carpark",
     "description": "A multi-level car park located on Botany Street, providing convenient parking for students and staff. One of two parking stations on campus that allows all-day paid parking without a permit. Entrance via gate 11.",
-    "faculty": "Administration",
+    "faculty": null,
     "image": "botany_street_carpark"
   },
   {
@@ -37,74 +37,74 @@
   },
   {
     "name": "Science Theatre - F13",
-    "description": "A large lecture theatre equipped with the latest audio-visual technology.",
-    "faculty": "Science",
+    "description": "A theatre hall which functions as a lecture theatre throughout the academic year as well as a performance space for various productions such as the UNSW revues.",
+    "faculty": null,
     "image": "science_theatre_f13"
   },
   {
     "name": "Dalton - F12",
-    "description": "A dedicated space for science students, featuring advanced laboratories and study areas.",
-    "faculty": "Science",
+    "description": "A dedicated space that has teaching and research laboratories on levels one, two and three of the Chemical Sciences Building and levels four and 10 of the Chemical Sciences tower. Offices of academic staff and most students are on levels one and two of the Dalton building.",
+    "faculty": "Chemistry",
     "image": "dalton_f12"
   },
   {
     "name": "Willis Annex - J18",
-    "description": "An extension of the main building, providing additional classrooms and study spaces.",
-    "faculty": "Administration",
+    "description": "Houses a flight simulator, mechatronics research space, a refrigeration lab, solids labs, mechatronics lab, and aerodynamics laboratory with wind tunnels.",
+    "faculty": "Mechanical & Manufacturing Engineering",
     "image": "willis_annex_j18"
   },
   {
     "name": "UNSW Business School - E12",
-    "description": "A modern facility for business education and research.",
-    "faculty": "Business",
+    "description": "A modern facility with CATS rooms, study spaces, study booths, lounges, and kitchenettes with microwaves.",
+    "faculty": "Banking and Finance (Level 3), Economics (Level 4), Management and Governance (Level 5), Risk and Actuarial (Level 5)",
     "image": "unsw_business_school_e12"
   },
   {
     "name": "Quadrangle - E15",
-    "description": "A central courtyard surrounded by key university buildings, often used for outdoor events and gatherings.",
-    "faculty": "Administration",
+    "description": "A central courtyard surrounded by key university buildings, student services and often used for outdoor events.",
+    "faculty": " Accounting, Auditing & Taxation (Level 3), Information Systems & Technology Management (Level 2), Marketing (Level 3)",
     "image": "quadrangle_e15"
   },
   {
     "name": "Electrical Engineering - F9",
     "description": "A state-of-the-art facility for electrical engineering research and education.",
-    "faculty": "Engineering",
+    "faculty": "Electrical Engineering & Telecommunications",
     "image": "electrical_engineering_f9"
   },
   {
     "name": "Sir John Clancy Auditorium - C24",
-    "description": "A large auditorium used for lectures and events.",
-    "faculty": "Administration",
+    "description": "A large auditorium used for lectures and events such as graduation. Seats up to 945 people and is the largest auditorium in the Eastern Suburbs.",
+    "faculty": null,
     "image": "sir_john_clancy_auditorium_c24"
   },
   {
     "name": "Lowy Cancer Research Centre - C25",
-    "description": "A leading research facility focused on cancer studies and treatment.",
+    "description": "A leading research facility focused on cancer studies and treatment. Australia’s first facility bringing together researchers in childhood and adult cancer, and one of the country’s largest dedicated cancer research facilities, with 400 scientists from UNSW Faculty of Medicine and Children’s Cancer Institute Australia (CCIA).",
     "faculty": "Medicine",
     "image": "lowy_cancer_research_centre_c25"
   },
   {
     "name": "Civil Engineering - H20",
-    "description": "A modern facility for civil engineering research and education.",
-    "faculty": "Engineering",
+    "description": "Facility for civil engineering lectures and research centres. iCinema Centre for interactive cinema research on level 6.",
+    "faculty": "Civil & Environmental Engineering",
     "image": "civil_engineering_h20"
   },
   {
     "name": "Patricia O'Shane Building K-E19",
-    "description": "A contemporary building designed for flexible learning and collaboration.",
-    "faculty": "Education",
+    "description": "General purpose theatres on Catherine Harris Courtyard. Previously known as the Central Lecture Block (CLB), this building was renamed in 2020 to honour Patricia O'Shane, the first Aboriginal Australian to graduate from UNSW.",
+    "faculty": null,
     "image": "patricia_o_shane_building_k_e19"
   },
   {
     "name": "Merilyn Sleigh Lawn",
-    "description": "A peaceful outdoor space for relaxation and study.",
-    "faculty": "Science",
+    "description": "The Merilyn Sleigh Lawn (in front of the theatre next to main walkway) is a common area for society events. It used to be named the Science Lawn, but was renamed after Professor Merilyn Sleigh, UNSW’s first female Dean, when she was made Dean for the Faculty of Life Sciences in 1997.",
+    "faculty": null,
     "image": "merilyn_sleigh_lawn"
   },
   {
     "name": "Quadrangle Rest Area",
-    "description": "A designated area for students to relax and recharge.",
-    "faculty": "Administration",
+    "description": "A designated area for students to relax and recharge right outside Quad Food Court.",
+    "faculty": null,
     "image": "quadrangle_rest_area"
   },
   {
@@ -116,7 +116,7 @@
   {
     "name": "Webster Theatres - G15",
     "description": "A set of modern theatres used for lectures and presentations.",
-    "faculty": "Administration",
+    "faculty": "Arts and Media",
     "image": "webster_theatres_g15"
   },
   {
@@ -288,10 +288,10 @@
     "image": "j2"
   },
   {
-    "name": "UNSW Library - F5",
+    "name": "UNSW Library",
     "description": "The main library of the University, providing a wide range of resources and study spaces.",
     "faculty": "Administration",
-    "image": "unsw_library_f5"
+    "image": "unsw_library"
   },
   {
     "name": "The White House - C15",

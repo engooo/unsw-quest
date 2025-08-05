@@ -288,7 +288,6 @@ const MapScreen = () => {
               strokeWidth={2}
               tappable={true}
               onPress={() => {
-                console.log(location.name);
                 const info = buildingInfo.find((b) => b.name === location.name);
                 if (info) {
                   const imageSource = getBuildingImage(info.image);
