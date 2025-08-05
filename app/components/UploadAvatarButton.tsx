@@ -1,8 +1,9 @@
 import React, { ReactNode, useState } from 'react';
-import { ActivityIndicator, Alert } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { Button, ButtonText } from '@/components/ui/button';
 import { updateUserAvatar } from '@/services/userService';
+import { useAlerts } from '@/hooks/useAlerts';
 
 interface UploadAvatarButtonProps {
   /**
@@ -62,17 +63,19 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   className = 'bg-blue-200 rounded-md px-4 py-2',
   textClassName = 'text-black ml-2',
   onUploadComplete,
-  deferCommit=false, 
+  deferCommit = false,
   onAvatarSelected,
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false);
 
+  const { showError } = useAlerts();
+
   const handlePickAndUpload = async () => {
     try {
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert('Permission denied', 'We need access to your photos.');
+        showError('Permission denied. Please allow access to your camera roll.');
         return;
       }
 
@@ -93,7 +96,7 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
       const resp = await fetch(uri);
       const blob = await resp.blob();
 
-      // For account page, we only want to change avatar if user saves changes 
+      // For account page, we only want to change avatar if user saves changes
       // in editing modal (EditProfileButton)
       if (deferCommit && onAvatarSelected) {
         onAvatarSelected(uri, blob);
@@ -104,7 +107,7 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
       }
     } catch (err) {
       console.error(err);
-      Alert.alert('Error', 'Failed to upload avatar.');
+      showError('Failed to upload avatar.');
     } finally {
       setUploading(false);
     }

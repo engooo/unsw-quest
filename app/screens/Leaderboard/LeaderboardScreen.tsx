@@ -44,7 +44,7 @@ const LeaderboardScreen = () => {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('All-Time');
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>(PointActivity.AllPoints);
   const [allUsers, setAllUsers] = useState<User[]>([]);
-  
+
   const [cachedUserData, setCachedUserData] = useState<CachedUserData>({
     'All-Time': {
       [PointActivity.AllPoints]: [],
@@ -118,29 +118,39 @@ const LeaderboardScreen = () => {
   const currentUsers = cachedUserData[timeFilter][activityFilter];
   const currentColleges = cachedCollegeData[timeFilter][activityFilter];
 
-  const mergeUsersWithLeaderboardData = useCallback((leaderboardUsers: User[], allUsersList: User[]): User[] => {
-    const leaderboardMap = new Map(leaderboardUsers.map(user => [user.id, user]));
-    
-    return allUsersList.map(user => {
-      const leaderboardUser = leaderboardMap.get(user.id);
-      return {
-        ...user,
-        points: leaderboardUser?.points || 0,
-      };
-    }).sort((a, b) => b.points - a.points);
-  }, []);
+  const mergeUsersWithLeaderboardData = useCallback(
+    (leaderboardUsers: User[], allUsersList: User[]): User[] => {
+      const leaderboardMap = new Map(leaderboardUsers.map((user) => [user.id, user]));
 
-  const mergeCollegesWithLeaderboardData = useCallback((leaderboardColleges: CollegeLeaderboard[]): CollegeLeaderboard[] => {
-    const leaderboardMap = new Map(leaderboardColleges.map(college => [college.name, college]));
-    
-    return collegeList.map(collegeName => {
-      const leaderboardCollege = leaderboardMap.get(collegeName);
-      return {
-        name: collegeName,
-        points: leaderboardCollege?.points || 0,
-      };
-    }).sort((a, b) => b.points - a.points);
-  }, []);
+      return allUsersList
+        .map((user) => {
+          const leaderboardUser = leaderboardMap.get(user.id);
+          return {
+            ...user,
+            points: leaderboardUser?.points || 0,
+          };
+        })
+        .sort((a, b) => b.points - a.points);
+    },
+    [],
+  );
+
+  const mergeCollegesWithLeaderboardData = useCallback(
+    (leaderboardColleges: CollegeLeaderboard[]): CollegeLeaderboard[] => {
+      const leaderboardMap = new Map(leaderboardColleges.map((college) => [college.name, college]));
+
+      return collegeList
+        .map((collegeName) => {
+          const leaderboardCollege = leaderboardMap.get(collegeName);
+          return {
+            name: collegeName,
+            points: leaderboardCollege?.points || 0,
+          };
+        })
+        .sort((a, b) => b.points - a.points);
+    },
+    [],
+  );
 
   const mergedUsers = mergeUsersWithLeaderboardData(currentUsers, allUsers);
   const mergedColleges = mergeCollegesWithLeaderboardData(currentColleges);
@@ -213,19 +223,16 @@ const LeaderboardScreen = () => {
       activityFilters.forEach((activityFilter) => {
         const subscriptionFunction = subscriptionMapUsers[timeFilter];
         if (subscriptionFunction) {
-          const unsubscribe = subscriptionFunction(
-            (updatedUsers: User[]) => {
-              const sortedUsers = [...updatedUsers].sort((a, b) => b.points - a.points);
-              setCachedUserData((prev) => ({
-                ...prev,
-                [timeFilter]: {
-                  ...prev[timeFilter],
-                  [activityFilter]: sortedUsers,
-                },
-              }));
-            },
-            activityFilter,
-          );
+          const unsubscribe = subscriptionFunction((updatedUsers: User[]) => {
+            const sortedUsers = [...updatedUsers].sort((a, b) => b.points - a.points);
+            setCachedUserData((prev) => ({
+              ...prev,
+              [timeFilter]: {
+                ...prev[timeFilter],
+                [activityFilter]: sortedUsers,
+              },
+            }));
+          }, activityFilter);
           unsubscribeFunctions.push(unsubscribe);
         }
       });
@@ -235,19 +242,16 @@ const LeaderboardScreen = () => {
       activityFilters.forEach((activityFilter) => {
         const subscriptionFunction = subscriptionMapColleges[timeFilter];
         if (subscriptionFunction) {
-          const unsubscribe = subscriptionFunction(
-            (updatedColleges: CollegeLeaderboard[]) => {
-              const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
-              setCachedCollegeData((prev) => ({
-                ...prev,
-                [timeFilter]: {
-                  ...prev[timeFilter],
-                  [activityFilter]: sortedColleges,
-                },
-              }));
-            },
-            activityFilter,
-          );
+          const unsubscribe = subscriptionFunction((updatedColleges: CollegeLeaderboard[]) => {
+            const sortedColleges = [...updatedColleges].sort((a, b) => b.points - a.points);
+            setCachedCollegeData((prev) => ({
+              ...prev,
+              [timeFilter]: {
+                ...prev[timeFilter],
+                [activityFilter]: sortedColleges,
+              },
+            }));
+          }, activityFilter);
           unsubscribeFunctions.push(unsubscribe);
         }
       });

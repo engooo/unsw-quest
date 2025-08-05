@@ -39,6 +39,7 @@ import {
 } from '@/services/userService';
 import UploadAvatarButton from '@/app/components/UploadAvatarButton';
 import { Image } from '@/components/ui/image';
+import { AlertProvider } from '@/contexts/AlertContext';
 
 type EditProfileButtonProps = {
   onSave: () => void;
@@ -108,103 +109,105 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
           setShowModal(false);
         }}
       >
-        <ModalBackdrop />
-        <ModalContent>
-          <ModalHeader className="gap-2 items-start">
-            <Heading className="text-typography-900">Edit Profile</Heading>
-            <ModalCloseButton>
-              <Icon as={CloseIcon} className="stroke-background-500" />
-            </ModalCloseButton>
-          </ModalHeader>
+        <AlertProvider>
+          <ModalBackdrop />
+          <ModalContent>
+            <ModalHeader className="gap-2 items-start">
+              <Heading className="text-typography-900">Edit Profile</Heading>
+              <ModalCloseButton>
+                <Icon as={CloseIcon} className="stroke-background-500" />
+              </ModalCloseButton>
+            </ModalHeader>
 
-          <ModalBody className="mb-4 pt-4 pb-4">
-            <VStack space="lg">
-              {/* Change Avatar */}
-              <UploadAvatarButton 
-                label="Select New Avatar"
-                deferCommit
-                onUploadComplete={onSave} 
-                onAvatarSelected={(uri, blob) => setPendingAvatar({ uri, blob })}
-              />
-              {/* Avatar Preview */}
-              <VStack className='items-center'>
-                {pendingAvatar && 
-                  <Image 
-                    className="h-20 w-20 rounded-full" 
-                    source={{ uri: pendingAvatar.uri }} 
-                    alt='Avatar'
-                  />
-                }
+            <ModalBody className="mb-4 pt-4 pb-4">
+              <VStack space="lg">
+                {/* Change Avatar */}
+                <UploadAvatarButton
+                  label="Select New Avatar"
+                  deferCommit
+                  onUploadComplete={onSave}
+                  onAvatarSelected={(uri, blob) => setPendingAvatar({ uri, blob })}
+                />
+                {/* Avatar Preview */}
+                <VStack className="items-center">
+                  {pendingAvatar && (
+                    <Image
+                      className="h-20 w-20 rounded-full"
+                      source={{ uri: pendingAvatar.uri }}
+                      alt="Avatar"
+                    />
+                  )}
+                </VStack>
+
+                {/* Change Name */}
+                <VStack space="xs">
+                  <Text className="font-bold">Change Name</Text>
+                  <Input>
+                    <InputField
+                      type="text"
+                      placeholder="New Name"
+                      value={newName}
+                      onChangeText={(text) => setNewName(text)}
+                    />
+                  </Input>
+                </VStack>
+
+                {/* Change College */}
+                <VStack space="xs">
+                  <Text className="font-bold">Change College</Text>
+                  <Select
+                    onValueChange={(value) => setSelectedCollege(value)}
+                    selectedValue={selectedCollege}
+                  >
+                    <SelectTrigger>
+                      <SelectInput placeholder="Select Option" className="flex-1" />
+                      <SelectIcon as={ChevronDownIcon} />
+                    </SelectTrigger>
+                    <SelectPortal>
+                      <SelectBackdrop />
+                      <SelectContent>
+                        <SelectDragIndicatorWrapper>
+                          <SelectDragIndicator />
+                        </SelectDragIndicatorWrapper>
+                        <SelectItem
+                          className="justify-center"
+                          label="Select Option"
+                          value="Select"
+                          isDisabled={true}
+                        />
+                        {collegeList.map((college) => (
+                          <SelectItem key={college} label={college} value={college} />
+                        ))}
+                      </SelectContent>
+                    </SelectPortal>
+                  </Select>
+                </VStack>
               </VStack>
+            </ModalBody>
+            <ModalFooter>
+              <Button
+                variant="outline"
+                action="secondary"
+                onPress={() => setShowModal(false)}
+                disabled={saving}
+              >
+                <ButtonText>Cancel</ButtonText>
+              </Button>
 
-              {/* Change Name */}
-              <VStack space="xs">
-                <Text className="font-bold">Change Name</Text>
-                <Input>
-                  <InputField
-                    type="text"
-                    placeholder="New Name"
-                    value={newName}
-                    onChangeText={(text) => setNewName(text)}
-                  />
-                </Input>
-              </VStack>
-
-              {/* Change College */}
-              <VStack space="xs">
-                <Text className="font-bold">Change College</Text>
-                <Select
-                  onValueChange={(value) => setSelectedCollege(value)}
-                  selectedValue={selectedCollege}
-                >
-                  <SelectTrigger>
-                    <SelectInput placeholder="Select Option" className="flex-1" />
-                    <SelectIcon as={ChevronDownIcon} />
-                  </SelectTrigger>
-                  <SelectPortal>
-                    <SelectBackdrop />
-                    <SelectContent>
-                      <SelectDragIndicatorWrapper>
-                        <SelectDragIndicator />
-                      </SelectDragIndicatorWrapper>
-                      <SelectItem
-                        className="justify-center"
-                        label="Select Option"
-                        value="Select"
-                        isDisabled={true}
-                      />
-                      {collegeList.map((college) => (
-                        <SelectItem key={college} label={college} value={college} />
-                      ))}
-                    </SelectContent>
-                  </SelectPortal>
-                </Select>
-              </VStack>
-            </VStack>
-          </ModalBody>
-          <ModalFooter>
-            <Button
-              variant="outline"
-              action="secondary"
-              onPress={() => setShowModal(false)}
-              disabled={saving}
-            >
-              <ButtonText>Cancel</ButtonText>
-            </Button>
-
-            <Button 
-              onPress={handleSave} 
-              disabled={saving}
-              className="min-w-[120px] flex-row items-center justify-center"
-            >
-              {saving ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <ButtonText>Save Changes</ButtonText>
-              )}
-            </Button>
-          </ModalFooter>
-        </ModalContent>
+              <Button
+                onPress={handleSave}
+                disabled={saving}
+                className="min-w-[120px] flex-row items-center justify-center"
+              >
+                {saving ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <ButtonText>Save Changes</ButtonText>
+                )}
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </AlertProvider>
       </Modal>
     </>
   );

@@ -4,7 +4,6 @@ import {
   TextInput,
   Text,
   TouchableOpacity,
-  Alert,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Platform,
@@ -28,6 +27,7 @@ import {
   SelectPortal,
   SelectTrigger,
 } from '@/components/ui/select';
+import { useAlerts } from '@/hooks/useAlerts';
 import QuestAvatar from './components/QuestAvatar';
 
 const db = getFirestore();
@@ -42,6 +42,8 @@ const CreateAccountScreen = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [triedToProgress, setTriedToProgress] = useState(false);
+
+  const { showError } = useAlerts();
 
   useEffect(() => {
     if (!username) {
@@ -98,7 +100,7 @@ const CreateAccountScreen = () => {
 
       router.replace('/(tabs)');
     } catch (error: any) {
-      alert('Error creating account:' + error.message);
+      showError('Error creating account:' + error.message);
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +111,7 @@ const CreateAccountScreen = () => {
       await signOut(auth);
       router.replace('/'); // or use `router.push('/login')` depending on your routing
     } catch (error: any) {
-      Alert.alert('Logout failed', error.message);
+      showError('Logout failed: ' + error.message);
     }
   };
 
@@ -173,7 +175,7 @@ const CreateAccountScreen = () => {
             {step === 3 && (
               <>
                 <View className="items-center mb-3">
-                  <QuestAvatar size={"2xl"} username={username} avatarUrl={avatarUrl} />
+                  <QuestAvatar size={'2xl'} username={username} avatarUrl={avatarUrl} />
                 </View>
                 <Text className="text-base">Optionally, upload a profile picture</Text>
                 <UploadAvatarButton setAvatarUrl={setAvatarUrl} />

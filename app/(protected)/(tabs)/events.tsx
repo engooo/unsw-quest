@@ -8,7 +8,8 @@ import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { getCategorizedEvents } from '@/services/eventService';
+import { useAlerts } from '@/hooks/useAlerts';
+import { getCategorisedEvents } from '@/services/eventService';
 import { getCurrentUserCollege } from '@/services/userService';
 import { Event } from '@/types/Event';
 import { useFocusEffect } from '@react-navigation/native';
@@ -19,6 +20,7 @@ import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const EventsTab = () => {
+  const { showSuccess } = useAlerts();
   const [categorizedEvents, setCategorizedEvents] = useState({
     upcoming: [] as Event[],
     new: [] as Event[],
@@ -50,12 +52,12 @@ const EventsTab = () => {
 
   const loadEvents = useCallback(async () => {
     try {
-      const events = await getCategorizedEvents();
+      const events = await getCategorisedEvents(showSuccess);
       setCategorizedEvents(events);
     } catch (error) {
       console.error('Error loading events:', error);
     }
-  }, []);
+  }, [showSuccess]);
 
   const handleEventCreated = async () => {
     console.log('Event created, refreshing events list...');
@@ -78,7 +80,7 @@ const EventsTab = () => {
         try {
           setLoading(true);
           const [events, college] = await Promise.all([
-            getCategorizedEvents(),
+            getCategorisedEvents(showSuccess),
             getCurrentUserCollege(),
           ]);
           setCategorizedEvents(events);
@@ -91,9 +93,8 @@ const EventsTab = () => {
       };
 
       loadData();
-    }, []),
+    }, [showSuccess]),
   );
-
   if (loading) {
     return (
       <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
