@@ -9,7 +9,7 @@ import {
   newUserCloseUpRound,
   saveUserCloseUpResults,
 } from '@/services/closeUpService';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { LatLng } from 'react-native-maps';
 import CloseUpTimer from './components/CloseUpTimer';
 import CloseUpImage from './components/CloseUpImage';
@@ -36,6 +36,7 @@ const CloseUpScreen = () => {
     pointsEarned: number;
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const scrollViewRef = useRef<ScrollView>(null);
 
   useEffect(() => {
     const fetchGameData = async () => {
@@ -64,6 +65,13 @@ const CloseUpScreen = () => {
 
     fetchGameData();
   }, []);
+
+  // Scroll to top when completion state changes
+  useEffect(() => {
+    if (isCompleted && scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ y: 0, animated: true });
+    }
+  }, [isCompleted]);
 
   const handleSubmitGuess = async () => {
     if (!guessLocation || isSubmitting) {
@@ -106,41 +114,44 @@ const CloseUpScreen = () => {
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={{ flexGrow: 1 }}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-      className="flex-1 bg-green-800 pt-12 px-5"
-    >
+    <View className="flex-1 bg-green-800">
       <CloseUpHeader />
-      <CloseUpTimer roundEnd={roundEnd} isCompleted={isCompleted} />
-      {isCompleted && results && config ? (
-        <CloseUpCompletedScreen
-          results={results}
-          config={config}
-          zoomLevel={zoomLevel}
-          currLocation={currLocation}
-        />
-      ) : (
-        <View className="items-center px-4">
-          <CloseUpImage
-            zoomLevel={zoomLevel}
-            setZoomLevel={setZoomLevel}
-            currLocation={currLocation}
-            penalty={config?.penalty}
-          />
-
-          <CloseUpMapPanel
-            guessLocation={guessLocation}
-            setGuessLocation={setGuessLocation}
-            zoomLevel={zoomLevel}
+      <ScrollView
+        ref={scrollViewRef}
+        contentContainerStyle={{ flexGrow: 1, paddingTop: 140 }} // Space for header
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        className="flex-1 px-5"
+      >
+        <CloseUpTimer roundEnd={roundEnd} isCompleted={isCompleted} />
+        {isCompleted && results && config ? (
+          <CloseUpCompletedScreen
+            results={results}
             config={config}
-            isSubmitting={isSubmitting}
-            onSubmitGuess={handleSubmitGuess}
+            zoomLevel={zoomLevel}
+            currLocation={currLocation}
           />
-        </View>
-      )}
-    </ScrollView>
+        ) : (
+          <View className="items-center px-4">
+            <CloseUpImage
+              zoomLevel={zoomLevel}
+              setZoomLevel={setZoomLevel}
+              currLocation={currLocation}
+              penalty={config?.penalty}
+            />
+
+            <CloseUpMapPanel
+              guessLocation={guessLocation}
+              setGuessLocation={setGuessLocation}
+              zoomLevel={zoomLevel}
+              config={config}
+              isSubmitting={isSubmitting}
+              onSubmitGuess={handleSubmitGuess}
+            />
+          </View>
+        )}
+      </ScrollView>
+    </View>
   );
 };
 
