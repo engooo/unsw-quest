@@ -15,7 +15,7 @@ import { collegeList } from '@/constants/CollegeList';
 import { User } from '@/types/User';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HStack } from '@/components/ui/hstack';
-import { UploadAvatarButton } from '@/components/UploadAvatarButton';
+import UploadAvatarButton from '@/app/components/UploadAvatarButton';
 import { getFirestore, doc, setDoc, Timestamp } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 

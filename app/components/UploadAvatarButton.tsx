@@ -7,6 +7,11 @@ import { useAlerts } from '@/hooks/useAlerts';
 
 interface UploadAvatarButtonProps {
   /**
+   * Function to receive the avatar URL after upload.
+   */
+  setAvatarUrl?: (url: string) => void;
+
+  /**
    * Text to display when not uploading.
    * If you pass `children`, this is ignored.
    * @default "Upload Avatar"
@@ -37,15 +42,29 @@ interface UploadAvatarButtonProps {
    * Added functionality to ensure the avatar renders in upon an edit instantly.
    */
   onUploadComplete?: () => void;
+
+  /**
+   * Added functionality to ensure the avatar only gets updated when editing in Account page when user hits save.
+   * @default false
+   */
+  deferCommit?: boolean;
+
+  /**
+   * Callback to pass the selected image blob/uri back when deferCommit is true
+   */
+  onAvatarSelected?: (uri: string, blob: Blob) => void;
 }
 
 const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
+  setAvatarUrl,
   label = 'Upload Avatar',
   uploadingIndicator,
   children,
   className = 'bg-blue-200 rounded-md px-4 py-2',
   textClassName = 'text-black ml-2',
   onUploadComplete,
+  deferCommit = false,
+  onAvatarSelected,
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false);
@@ -56,7 +75,7 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
     try {
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        showError('Permission denied. We need access to your photos.');
+        showError('Permission denied. Please allow access to your camera roll.');
         return;
       }
 
@@ -76,8 +95,16 @@ const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
 
       const resp = await fetch(uri);
       const blob = await resp.blob();
-      await updateUserAvatar(blob);
-      onUploadComplete?.();
+
+      // For account page, we only want to change avatar if user saves changes
+      // in editing modal (EditProfileButton)
+      if (deferCommit && onAvatarSelected) {
+        onAvatarSelected(uri, blob);
+      } else {
+        const url = await updateUserAvatar(blob);
+        if (setAvatarUrl) setAvatarUrl(url);
+        onUploadComplete?.();
+      }
     } catch (err) {
       console.error(err);
       showError('Failed to upload avatar.');
