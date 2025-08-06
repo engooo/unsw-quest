@@ -22,10 +22,10 @@ export default function RootLayout() {
   }
 
   return (
-    <GluestackUIProvider mode="light">
-      {/* <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}> */}
-      <AuthProvider>
-        <AlertProvider>
+    <AlertProvider>
+      <GluestackUIProvider mode="light">
+        {/* <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}> */}
+        <AuthProvider>
           <View style={{ flex: 1 }}>
             <StatusBar style="auto" />
             <Stack>
@@ -56,12 +56,18 @@ export default function RootLayout() {
                   headerShown: false,
                 }}
               />
+              <Stack.Screen
+                name="screens/CloseUp/CloseUpScreen"
+                options={{
+                  headerShown: false,
+                }}
+              />
             </Stack>
             <AlertContainer />
           </View>
-        </AlertProvider>
-      </AuthProvider>
-      {/* </ThemeProvider> */}
-    </GluestackUIProvider>
+        </AuthProvider>
+        {/* </ThemeProvider> */}
+      </GluestackUIProvider>
+    </AlertProvider>
   );
 }
