@@ -130,7 +130,8 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
               <VStack className="items-center">
                 {pendingAvatar && (
                   <Image
-                    className="h-20 w-20 rounded-full"
+                    size="xl"
+                    className="rounded-full"
                     source={{ uri: pendingAvatar.uri }}
                     alt="Avatar"
                   />
