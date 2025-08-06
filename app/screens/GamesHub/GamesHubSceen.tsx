@@ -1,11 +1,9 @@
-import React from 'react';
-import { Pressable, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
+import { PageLayout } from '@/components/PageLayout';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { HStack } from '@/components/ui/hstack';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { Pressable } from 'react-native';
 import GameCard from './GameCard';
 
 const GamesHubScreen = () => {
@@ -61,34 +59,31 @@ Think carefully, and good luck exploring the campus!`,
   ];
 
   return (
-    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView style={{ flex: 1 }}>
-        <VStack className="gap-2">
-          <HStack className="justify-between items-center px-4 pt-4 mb-2">
-            <Text className="text-2xl font-extrabold">Minigames</Text>
-            <Pressable onPress={() => router.back()}>
-              <Text className="text-base text-blue-500 font-medium">Back</Text>
-            </Pressable>
-          </HStack>
-        </VStack>
-
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 16 }}>
-          <VStack className="gap-5">
-            {games.map((game) => (
-              <GameCard
-                key={game.title}
-                title={game.title}
-                description={game.description}
-                qp={game.qp}
-                image={game.image}
-                instructions={game.instructions}
-                onPress={() => router.push(game.route)}
-              />
-            ))}
-          </VStack>
-        </ScrollView>
-      </SafeAreaView>
-    </LinearGradient>
+    <PageLayout
+      title="Minigames"
+      headerRight={
+        <Pressable onPress={() => router.back()}>
+          <Text className="text-base text-blue-500 font-medium">Back</Text>
+        </Pressable>
+      }
+      showScrollView={true}
+      showsVerticalScrollIndicator={false}
+      contentClassName="gap-2 justify-between px-4 pt-4 mb-2"
+    >
+      <VStack className="gap-2 ">
+        {games.map((game, index) => (
+          <GameCard
+            key={index}
+            title={game.title}
+            description={game.description}
+            qp={game.qp}
+            image={game.image}
+            instructions={game.instructions}
+            onPress={() => router.push(game.route)}
+          />
+        ))}
+      </VStack>
+    </PageLayout>
   );
 };
 
