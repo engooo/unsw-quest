@@ -9,6 +9,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -43,27 +44,40 @@ const LoginScreen = () => {
   };
 
   return (
-    <LinearGradient
-      colors={['#B0AF67', '#FFFDC2']}
-      style={{ flex: 1, justifyContent: 'center', padding: 16 }}
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
     >
-      <Card size="lg" variant="elevated" className="bg-white rounded-3xl shadow-2xl">
-        <VStack space="md" className="p-6">
-          <LoginHeader />
-          <LoginForm
-            email={email}
-            setEmail={setEmail}
-            password={password}
-            setPassword={setPassword}
-            showPassword={showPassword}
-            setShowPassword={setShowPassword}
-            isLoading={isLoading}
-            onLogin={signIn}
-            onSignUp={signUp}
-          ></LoginForm>
-        </VStack>
-      </Card>
-    </LinearGradient>
+      <LinearGradient colors={['#B0AF67', '#FFFDC2']} style={{ flex: 1 }}>
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1,
+            justifyContent: 'center',
+            padding: 16,
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <Card size="lg" variant="elevated" className="bg-white rounded-3xl shadow-2xl">
+            <VStack space="md" className="p-6">
+              <LoginHeader />
+              <LoginForm
+                email={email}
+                setEmail={setEmail}
+                password={password}
+                setPassword={setPassword}
+                showPassword={showPassword}
+                setShowPassword={setShowPassword}
+                isLoading={isLoading}
+                onLogin={signIn}
+                onSignUp={signUp}
+              ></LoginForm>
+            </VStack>
+          </Card>
+        </ScrollView>
+      </LinearGradient>
+    </KeyboardAvoidingView>
   );
 };
 
