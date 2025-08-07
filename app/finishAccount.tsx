@@ -8,6 +8,7 @@ import {
   TouchableWithoutFeedback,
   Platform,
   Keyboard,
+  Image,
 } from 'react-native';
 import { auth } from '@/firebaseConfig';
 import { useRouter } from 'expo-router';
@@ -44,6 +45,19 @@ const CreateAccountScreen = () => {
   const [triedToProgress, setTriedToProgress] = useState(false);
 
   const { showError } = useAlerts();
+
+  const getClancyMessage = () => {
+    switch (step) {
+      case 1:
+        return "Hi there! 👋 Let's start by choosing a cool display name that everyone will see!";
+      case 2:
+        return "Great choice! 🎓 Now let's select your UNSW college so we can connect you with your community!";
+      case 3:
+        return 'Almost done! 📸 You can add a profile picture to personalize your account, or skip this step!';
+      default:
+        return "Welcome to Quest! Let's get you set up! 🚀";
+    }
+  };
 
   useEffect(() => {
     if (!username) {
@@ -209,6 +223,30 @@ const CreateAccountScreen = () => {
               </HStack>
             </View>
           </SafeAreaView>
+
+          {/* Clancy Mascot with Speech Bubble */}
+          <View className="absolute bottom-8 right-6 flex-row items-end">
+            {/* Speech Bubble */}
+            <View className="mb-16 mr-3">
+              <View className="bg-white rounded-2xl px-4 py-3 shadow-lg border border-gray-200 max-w-64">
+                <Text className="text-sm font-medium text-gray-800 leading-5">
+                  {getClancyMessage()}
+                </Text>
+                {/* Speech bubble tail pointing right */}
+                <View className="absolute bottom-4 right-[-8px] w-0 h-0 border-l-8 border-t-8 border-b-8 border-l-white border-t-transparent border-b-transparent" />
+                <View className="absolute bottom-4 right-[-9px] w-0 h-0 border-l-8 border-t-8 border-b-8 border-l-gray-200 border-t-transparent border-b-transparent" />
+              </View>
+            </View>
+
+            {/* Clancy Image */}
+            <View>
+              <Image
+                source={require('@/assets/images/clancy.png')}
+                className="w-36 h-36"
+                resizeMode="contain"
+              />
+            </View>
+          </View>
         </SafeAreaView>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
