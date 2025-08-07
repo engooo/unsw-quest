@@ -77,7 +77,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="games"
+        name="gameshub"
         options={{
           href: null,
         }}

@@ -1,5 +1,5 @@
-import LoginForm from '@/components/LoginForm';
-import LoginHeader from '@/components/LoginHeader';
+import LoginForm from '@/app/screens/Login/LoginForm';
+import LoginHeader from '@/app/screens/Login/LoginHeader';
 import { Card } from '@/components/ui/card';
 import { VStack } from '@/components/ui/vstack';
 import { auth } from '@/firebaseConfig';

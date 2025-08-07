@@ -6,9 +6,9 @@ import { useRouter } from 'expo-router';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
-import GameCard from '../../components/GameCard';
+import GameCard from './GameCard';
 
-const GamesScreen = () => {
+const GamesHubScreen = () => {
   const router = useRouter();
 
   const games = [
@@ -92,4 +92,4 @@ Think carefully, and good luck exploring the campus!`,
   );
 };
 
-export default GamesScreen;
+export default GamesHubScreen;

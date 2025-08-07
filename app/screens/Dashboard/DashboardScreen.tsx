@@ -68,7 +68,7 @@ export const DashboardScreen: React.FC = () => {
           <Ionicons name="game-controller" size={24} color="black" />
         </Box>
       ),
-      route: 'games',
+      route: 'gameshub',
     },
     {
       label: 'Map',
