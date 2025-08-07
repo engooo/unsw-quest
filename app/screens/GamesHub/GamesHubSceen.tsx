@@ -1,5 +1,4 @@
 import { PageLayout } from '@/components/PageLayout';
-import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { useRouter } from 'expo-router';
 import React from 'react';
