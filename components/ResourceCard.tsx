@@ -8,6 +8,7 @@ import { Button, ButtonText } from '@/components/ui/button';
 import { clsx } from 'clsx';
 import { ResourceCardProps, selectResourceCategory } from '@/types/ResourceCardProps';
 import { ReadMoreText } from './ReadMoreText';
+import { Phone } from 'lucide-react-native';
 
 export const ResourceCard: React.FC<ResourceCardProps> = ({
   title,
@@ -35,19 +36,6 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
       </VStack>
 
       <HStack space="xs" className="justify-end">
-        {/* Adds in a link and contact button if one is given */}
-        {link && link.trim() !== '' && (
-          <Button
-            size="md"
-            className="rounded-lg"
-            onPress={() => {
-              Linking.openURL(link);
-            }}
-          >
-            <ButtonText>Access Resource</ButtonText>
-          </Button>
-        )}
-
         {phone && phone.trim() !== '' && (
           <Button
             size="md"
@@ -57,7 +45,19 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
               Linking.openURL(`tel:${phone}`);
             }}
           >
-            <ButtonText>Contact</ButtonText>
+            <Phone size={20} color="#000" />
+          </Button>
+        )}
+
+        {link && link.trim() !== '' && (
+          <Button
+            size="md"
+            className="rounded-lg"
+            onPress={() => {
+              Linking.openURL(link);
+            }}
+          >
+            <ButtonText>Access Resource</ButtonText>
           </Button>
         )}
       </HStack>
