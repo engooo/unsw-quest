@@ -20,9 +20,13 @@ const LeaderboardRow: React.FC<{ user: User; rank: number; showCollege: boolean 
       <HStack className="items-center flex-1">
         <Text className="text-lg font-semibold w-6 text-right mr-3">{rank}</Text>
         <QuestAvatar size="md" username={user.name} avatarUrl={user.avatarUrl} className="mr-3" />
-        <VStack>
+        <VStack className="flex-shrink max-w-[60%]">
           <Text className="text-base font-extrabold">{user.name}</Text>
-          {showCollege && <Text size="sm">{user.college}</Text>}
+          {showCollege && (
+            <Text size="sm" className="flex-wrap leading-tight">
+              {user.college}
+            </Text>
+          )}
         </VStack>
       </HStack>
       <Text className="text-base font-semibold">{user.points} pts</Text>
