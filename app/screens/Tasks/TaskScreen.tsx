@@ -83,6 +83,13 @@ const TaskScreen = () => {
       alert('Please fill name and description fields.');
       return;
     }
+
+    const now = new Date();
+    if (dueDate.getTime() < now.getTime()) {
+      alert('Due date cannot be in the past.');
+      return;
+    }
+
     const newIndividualTask: Omit<Task, 'id'> = {
       title,
       description,
