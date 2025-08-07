@@ -2,12 +2,8 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { ResourceCard } from './ResourceCard';
-import { LinearGradient } from 'expo-linear-gradient';
-import { VStack } from '@/components/ui/vstack';
-import { HStack } from '@/components/ui/hstack';
-import { Heading } from '@/components/ui/heading';
+import { PageLayout } from '@/components/PageLayout';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -154,71 +150,72 @@ export default function ResourcesScreen() {
   });
 
   return (
-    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <VStack className="flex-1 p-4">
-          <HStack className="justify-between items-center mb-4">
-            <Heading>Resources</Heading>
-          </HStack>
-          <View className="mb-5">
-            <View className="flex-row items-center bg-white rounded-xl px-4 py-3 shadow-md">
-              <View className="mr-3">
-                <IconSymbol name="magnifyingglass" size={20} color="#000" />
-              </View>
-              <TextInput
-                className="flex-1 text-base text-black"
-                placeholder="Search resources..."
-                placeholderTextColor="#000"
-                value={searchText}
-                onChangeText={setSearchText}
+    <PageLayout title="Resources">
+      <View className="px-5 pb-4">
+        <View className="mb-6">
+          <View className="flex-row items-center bg-white/90 rounded-2xl px-5 py-4 shadow-sm border border-white/80">
+            <IconSymbol
+              name="magnifyingglass"
+              size={20}
+              color="#6B7280"
+              style={{ marginRight: 16 }}
+            />
+            <TextInput
+              className="flex-1 text-base font-medium text-gray-800"
+              placeholder="Search for resources..."
+              placeholderTextColor="#9CA3AF"
+              value={searchText}
+              onChangeText={setSearchText}
+            />
+          </View>
+        </View>
+
+        <View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-grow-0">
+            {filters.map((filter) => (
+              <TouchableOpacity
+                key={filter}
+                className={`px-5 py-3 rounded-full mr-3 shadow-sm mb-1 ${
+                  activeFilter === filter
+                    ? 'bg-indigo-600 shadow-indigo-600/25'
+                    : 'bg-white/80 shadow-black/6'
+                }`}
+                onPress={() => setActiveFilter(filter)}
+              >
+                <Text
+                  className={`text-sm font-semibold tracking-wide ${
+                    activeFilter === filter ? 'text-white' : 'text-gray-500'
+                  }`}
+                >
+                  {filter}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+      </View>
+
+      <ScrollView className="flex-1 px-5 pt-4">
+        {filteredResources.length === 0 ? (
+          <View className="flex-1 justify-center items-center py-15">
+            <Text className="text-lg text-gray-400 text-center font-medium tracking-wide">
+              No resources available
+            </Text>
+          </View>
+        ) : (
+          filteredResources.map((resource, index) => (
+            <View key={index} className="mb-5">
+              <ResourceCard
+                title={resource.title}
+                description={resource.description}
+                link={resource.link}
+                phone={resource.phone}
+                category={resource.category}
               />
             </View>
-          </View>
-
-          <View className="mb-5">
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-grow-0">
-              {filters.map((filter) => (
-                <TouchableOpacity
-                  key={filter}
-                  className={`border-2 px-4 py-2 rounded-md mr-2 ${
-                    activeFilter === filter
-                      ? 'bg-gray-600 border-gray-600'
-                      : 'bg-transparent border-gray-600'
-                  }`}
-                  onPress={() => setActiveFilter(filter)}
-                >
-                  <Text
-                    className={`text-sm font-medium ${
-                      activeFilter === filter ? 'text-white' : 'text-gray-600'
-                    }`}
-                  >
-                    {filter}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          </View>
-          <ScrollView className="flex-1 px-5">
-            {filteredResources.length === 0 ? (
-              <View className="flex-1 justify-center items-center py-10">
-                <Text className="text-base text-gray-500 text-center">No resources available</Text>
-              </View>
-            ) : (
-              filteredResources.map((resource, index) => (
-                <View key={index} className="mb-4">
-                  <ResourceCard
-                    title={resource.title}
-                    description={resource.description}
-                    link={resource.link}
-                    phone={resource.phone}
-                    category={resource.category}
-                  />
-                </View>
-              ))
-            )}
-          </ScrollView>
-        </VStack>
-      </SafeAreaView>
-    </LinearGradient>
+          ))
+        )}
+      </ScrollView>
+    </PageLayout>
   );
 }
