@@ -36,8 +36,11 @@ import Tabs, { Tab } from '../../components/Tabs';
 import CompletedTasksList from './CompletedTasksList';
 import QuestChallengesList from './QuestChallenges';
 import UpcomingTasksList from './UpcomingTasksList';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const TaskScreen = () => {
+  const { showError } = useAlerts();
+
   const [allTasks, setAllTasks] = useState<Task[]>([]);
   const [subscribedQuestChallenges, setSubscribedQuestChallenges] = useState<
     SubscribedQuestChallenge[]
@@ -80,13 +83,13 @@ const TaskScreen = () => {
 
   const handleAddTask = async () => {
     if (!title || !description) {
-      alert('Please fill name and description fields.');
+      showError('Please fill name and description fields.');
       return;
     }
 
     const now = new Date();
     if (dueDate.getTime() < now.getTime()) {
-      alert('Due date cannot be in the past.');
+      showError('Please use a due date that is not in the past.');
       return;
     }
 
