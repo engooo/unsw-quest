@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable } from 'react-native';
 import GameCard from './GameCard';
+import { Ionicons } from '@expo/vector-icons';
 
 const GamesHubScreen = () => {
   const router = useRouter();
@@ -61,9 +62,9 @@ Think carefully, and good luck exploring the campus!`,
   return (
     <PageLayout
       title="Minigames"
-      headerRight={
+      headerLeft={
         <Pressable onPress={() => router.back()}>
-          <Text className="text-base text-blue-500 font-medium">Back</Text>
+          <Ionicons name="chevron-back" size={24} color="black" />
         </Pressable>
       }
       showScrollView={true}
