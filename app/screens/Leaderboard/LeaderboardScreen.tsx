@@ -1,10 +1,8 @@
 import ActivityFilterComponent, { ActivityFilter } from '@/app/components/ActivityFilter';
 import Tabs from '@/app/components/Tabs';
 import TimeFilterComponent, { TimeFilter } from '@/app/components/TimeFilter';
-import { Heading } from '@/components/ui/heading';
-import { HStack } from '@/components/ui/hstack';
+import { PageLayout } from '@/components/PageLayout';
 import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
 import { collegeList } from '@/constants/CollegeList';
 import { PointActivity } from '@/constants/pointActivity';
 import {
@@ -20,10 +18,8 @@ import {
 import { getAllUsers, getCurrentUserCollege } from '@/services/userService';
 import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
 import { User } from '@/types/User';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import CollegeLeaderboardList from './CollegeLeaderboardList';
 import UserLeaderBoard from './UserLeaderboard';
 
@@ -295,29 +291,21 @@ const LeaderboardScreen = () => {
     },
   ];
   return (
-    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <VStack className="flex-1 p-4">
-          <HStack className="justify-between items-center mb-4">
-            <Heading>Leaderboard</Heading>
-          </HStack>
+    <PageLayout title="Leaderboard" showScrollView={false} contentClassName="flex-1 p-4">
+      <TimeFilterComponent
+        selectedFilter={timeFilter}
+        onFilterChange={(filter: TimeFilter) => setTimeFilter(filter)}
+        showLabel={false}
+      />
 
-          <TimeFilterComponent
-            selectedFilter={timeFilter}
-            onFilterChange={(filter: TimeFilter) => setTimeFilter(filter)}
-            showLabel={false}
-          />
+      <ActivityFilterComponent
+        selectedFilter={activityFilter}
+        onFilterChange={(filter: ActivityFilter) => setActivityFilter(filter)}
+        showLabel={true}
+      />
 
-          <ActivityFilterComponent
-            selectedFilter={activityFilter}
-            onFilterChange={(filter: ActivityFilter) => setActivityFilter(filter)}
-            showLabel={true}
-          />
-
-          <Tabs tabs={tabs} defaultTab="Overall" />
-        </VStack>
-      </SafeAreaView>
-    </LinearGradient>
+      <Tabs tabs={tabs} defaultTab="Overall" />
+    </PageLayout>
   );
 };
 
