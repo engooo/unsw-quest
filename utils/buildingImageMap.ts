@@ -79,6 +79,9 @@ const buildingImageMap: Record<string, any> = {
   international_house: require('../assets/images/buildings/international_house.jpg'),
   morven_brown_c20: require('../assets/images/buildings/morven_brown_c20.jpg'),
   unsw_village: require('../assets/images/buildings/unsw_village.jpg'),
+  library_lawn: require('../assets/images/buildings/library_lawn.jpg'),
+  scientia_lawn: require('../assets/images/buildings/scientia_lawn.jpg'),
+  scientia_building: require('../assets/images/buildings/scientia_building.jpg'),
   default: require('../assets/images/no-image-found.png'),
 };
 

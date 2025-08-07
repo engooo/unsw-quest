@@ -972,7 +972,7 @@
       }
     ],
     "holes": [],
-    "name": "Electrical Engineering",
+    "name": "Electrical Engineering - F9",
     "type": "building",
     "center": {
       "latitude": -33.917677867857144,
@@ -2183,7 +2183,7 @@
       }
     ],
     "holes": [],
-    "name": "Old Main - K15",
+    "name": "Old Main Building- K15",
     "type": "building",
     "center": {
       "latitude": -33.91841902631579,
@@ -3379,7 +3379,7 @@
       }
     ],
     "holes": [],
-    "name": "Gym - B5, B6, B7",
+    "name": "UNSW Fitness Centre",
     "type": "building",
     "center": {
       "latitude": -33.91539031111111,
@@ -6219,7 +6219,7 @@
       }
     ],
     "holes": [],
-    "name": "H11",
+    "name": "Sports Hub",
     "type": "building",
     "center": {
       "latitude": -33.918054520000005,
@@ -7112,6 +7112,73 @@
     "center": {
       "latitude": -33.915780815624984,
       "longitude": 151.22985214999997
+    }
+  },
+  {
+    "coordinates": [
+      {
+        "latitude": -33.91771583085296,
+        "longitude": 151.23268460204972
+      },
+      {
+        "latitude": -33.9180547476543,
+        "longitude": 151.2326222488973
+      },
+      {
+        "latitude": -33.91804698621592,
+        "longitude": 151.23254742511435
+      },
+      {
+        "latitude": -33.91814894629351,
+        "longitude": 151.23252560151084
+      },
+      {
+        "latitude": -33.91814765272205,
+        "longitude": 151.23251677205155
+      },
+      {
+        "latitude": -33.918380727432584,
+        "longitude": 151.23246878367364
+      },
+      {
+        "latitude": -33.918341920382055,
+        "longitude": 151.23214212962327
+      },
+      {
+        "latitude": -33.91810260984661,
+        "longitude": 151.2321873356588
+      },
+      {
+        "latitude": -33.91809872912969,
+        "longitude": 151.23216862971307
+      },
+      {
+        "latitude": -33.91801718739328,
+        "longitude": 151.23218440912456
+      },
+      {
+        "latitude": -33.91802052705102,
+        "longitude": 151.23220654373833
+      },
+      {
+        "latitude": -33.91780796569436,
+        "longitude": 151.2322447772212
+      },
+      {
+        "latitude": -33.9178131138068,
+        "longitude": 151.23228735765477
+      },
+      {
+        "latitude": -33.91767010596075,
+        "longitude": 151.2323141797449
+      }
+    ],
+    "holes": [],
+    "name": "Scientia Building",
+    "type": "building",
+    "center": {
+      "latitude": -33.91802949556346,
+      "longitude": 151.23237652787785
     }
   }
 ]
