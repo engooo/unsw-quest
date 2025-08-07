@@ -4,7 +4,6 @@ import {
   TextInput,
   Text,
   TouchableOpacity,
-  Alert,
   KeyboardAvoidingView,
   TouchableWithoutFeedback,
   Platform,
@@ -16,7 +15,7 @@ import { collegeList } from '@/constants/CollegeList';
 import { User } from '@/types/User';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HStack } from '@/components/ui/hstack';
-import { UploadAvatarButton } from '@/components/UploadAvatarButton';
+import UploadAvatarButton from '@/app/components/UploadAvatarButton';
 import { getFirestore, doc, setDoc, Timestamp } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 
@@ -28,7 +27,8 @@ import {
   SelectPortal,
   SelectTrigger,
 } from '@/components/ui/select';
-import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
+import { useAlerts } from '@/hooks/useAlerts';
+import QuestAvatar from './components/QuestAvatar';
 
 const db = getFirestore();
 
@@ -42,6 +42,8 @@ const CreateAccountScreen = () => {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [triedToProgress, setTriedToProgress] = useState(false);
+
+  const { showError } = useAlerts();
 
   useEffect(() => {
     if (!username) {
@@ -98,7 +100,7 @@ const CreateAccountScreen = () => {
 
       router.replace('/(tabs)');
     } catch (error: any) {
-      alert('Error creating account:' + error.message);
+      showError('Error creating account:' + error.message);
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +111,7 @@ const CreateAccountScreen = () => {
       await signOut(auth);
       router.replace('/'); // or use `router.push('/login')` depending on your routing
     } catch (error: any) {
-      Alert.alert('Logout failed', error.message);
+      showError('Logout failed: ' + error.message);
     }
   };
 
@@ -173,14 +175,7 @@ const CreateAccountScreen = () => {
             {step === 3 && (
               <>
                 <View className="items-center mb-3">
-                  <Avatar size="2xl">
-                    <AvatarFallbackText>{username}</AvatarFallbackText>
-                    <AvatarImage
-                      source={{
-                        uri: avatarUrl,
-                      }}
-                    />
-                  </Avatar>
+                  <QuestAvatar size={'2xl'} username={username} avatarUrl={avatarUrl} />
                 </View>
                 <Text className="text-base">Optionally, upload a profile picture</Text>
                 <UploadAvatarButton setAvatarUrl={setAvatarUrl} />

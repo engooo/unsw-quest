@@ -1,6 +1,6 @@
 import { Badge } from '@/types/Badge';
 import * as turf from '@turf/turf';
-import { LatLng, Region } from 'react-native-maps';
+import MapView, { LatLng, Region } from 'react-native-maps';
 import LocationData from '../constants/LocationData';
 
 export const EXPLORER_BADGE: Badge = 'Christopher Colombo';
@@ -85,4 +85,40 @@ export const clampRegion = (region: Region): Region => {
   const longitudeDelta = clamp(region.longitudeDelta, UNSW_BOUNDS.minDelta, UNSW_BOUNDS.maxDelta);
 
   return { latitude, longitude, latitudeDelta, longitudeDelta };
+};
+
+export const handleRegionChangeComplete = (
+  newRegion: Region,
+  isAnimatingRef: React.RefObject<boolean>,
+  mapRef: React.RefObject<MapView | null>,
+  animationTimeoutRef: React.RefObject<NodeJS.Timeout | null>,
+) => {
+  // Skip if we are currently animating to avoid infinite loops
+  if (isAnimatingRef.current) {
+    return;
+  }
+
+  const clamped = clampRegion(newRegion);
+
+  const hasChanged =
+    Math.abs(clamped.latitude - newRegion.latitude) > 0.0001 ||
+    Math.abs(clamped.longitude - newRegion.longitude) > 0.0001 ||
+    Math.abs(clamped.latitudeDelta - newRegion.latitudeDelta) > 0.0001 ||
+    Math.abs(clamped.longitudeDelta - newRegion.longitudeDelta) > 0.0001;
+
+  if (hasChanged && mapRef.current) {
+    isAnimatingRef.current = true;
+
+    // Clear any existing timeout
+    if (animationTimeoutRef.current) {
+      clearTimeout(animationTimeoutRef.current);
+    }
+
+    mapRef.current.animateToRegion(clamped, 300);
+
+    // Reset animation flag after a delay
+    animationTimeoutRef.current = setTimeout(() => {
+      isAnimatingRef.current = false;
+    }, 500);
+  }
 };

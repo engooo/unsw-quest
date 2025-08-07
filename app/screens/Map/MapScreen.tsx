@@ -16,10 +16,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import LocationData from '../../../constants/LocationData';
 import { getBuildingImage } from '../../../utils/buildingImageMap';
 import {
-  clampRegion,
   determineColour,
   determineStrokeColor,
   EXPLORER_BADGE,
+  handleRegionChangeComplete,
   is_visited,
   isPointInPolygon,
   UNSW_REGION,
@@ -32,6 +32,7 @@ import PermissionError from './PermissionError';
 import ProgressBar from './ProgessBar';
 import RewardModal from './RewardModal';
 import UnlockButton from './UnlockButton';
+import { useAlerts } from '@/hooks/useAlerts';
 
 const MapScreen = () => {
   const mapRef = useRef<MapView>(null);
@@ -60,6 +61,8 @@ const MapScreen = () => {
     description?: string;
     image: string;
   } | null>(null);
+
+  const { showError } = useAlerts();
 
   // Load visited locations from Firestore
   useEffect(() => {
@@ -207,13 +210,13 @@ const MapScreen = () => {
 
     // Award points
     await addCurrentUserPoints(totalPoints, PointActivity.JourneyMap).catch(() => {
-      alert('Failed to award points. Please try again later.');
+      showError('Failed to award points. Please try again later.');
     });
 
     // Award badge if all buildings unlocked
     if (isAllUnlocked) {
       await addCurrentUserBadges([EXPLORER_BADGE]).catch(() => {
-        alert('Failed to award badge. Please try again later.');
+        showError('Failed to award badge. Please try again later.');
       });
     }
   };
@@ -227,40 +230,9 @@ const MapScreen = () => {
           applyRewards(currentBuilding);
         })
         .catch(() => {
-          alert('Failed to unlock building. Please try again later.');
+          showError('Failed to unlock building. Please try again later.');
           setCanUnlock(true);
         });
-    }
-  };
-
-  const handleRegionChangeComplete = (newRegion: Region) => {
-    // Skip if we are currently animating to avoid infinite loops
-    if (isAnimatingRef.current) {
-      return;
-    }
-
-    const clamped = clampRegion(newRegion);
-
-    const hasChanged =
-      Math.abs(clamped.latitude - newRegion.latitude) > 0.0001 ||
-      Math.abs(clamped.longitude - newRegion.longitude) > 0.0001 ||
-      Math.abs(clamped.latitudeDelta - newRegion.latitudeDelta) > 0.0001 ||
-      Math.abs(clamped.longitudeDelta - newRegion.longitudeDelta) > 0.0001;
-
-    if (hasChanged && mapRef.current) {
-      isAnimatingRef.current = true;
-
-      // Clear any existing timeout
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-      }
-
-      mapRef.current.animateToRegion(clamped, 300);
-
-      // Reset animation flag after a delay
-      animationTimeoutRef.current = setTimeout(() => {
-        isAnimatingRef.current = false;
-      }, 500);
     }
   };
 
@@ -275,7 +247,9 @@ const MapScreen = () => {
           style={{ width: '100%', height: '100%' }}
           initialRegion={UNSW_REGION}
           rotateEnabled={false}
-          onRegionChangeComplete={handleRegionChangeComplete}
+          onRegionChangeComplete={(region: Region) =>
+            handleRegionChangeComplete(region, isAnimatingRef, mapRef, animationTimeoutRef)
+          }
           showsUserLocation={locationPermissionGranted === true}
         >
           {buildingData.map((location: LocationData, index: number) => (

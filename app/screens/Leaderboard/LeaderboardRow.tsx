@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallbackText, AvatarImage } from '@/components/ui/avatar';
+import QuestAvatar from '@/app/components/QuestAvatar';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
@@ -19,10 +19,7 @@ const LeaderboardRow: React.FC<{ user: User; rank: number; showCollege: boolean 
     >
       <HStack className="items-center flex-1">
         <Text className="text-lg font-semibold w-6 text-right mr-3">{rank}</Text>
-        <Avatar size="md" className="mr-3">
-          <AvatarFallbackText>{user.name}</AvatarFallbackText>
-          {user.avatarUrl && <AvatarImage source={{ uri: user.avatarUrl }} alt={user.name} />}
-        </Avatar>
+        <QuestAvatar size="md" username={user.name} avatarUrl={user.avatarUrl} className="mr-3" />
         <VStack>
           <Text className="text-base font-extrabold">{user.name}</Text>
           {showCollege && <Text size="sm">{user.college}</Text>}

@@ -1,3 +1,4 @@
+import { PointActivity } from '@/constants/pointActivity';
 import { firestore } from '@/firebaseConfig';
 import { Event } from '@/types/Event';
 import {
@@ -16,13 +17,16 @@ import {
   completeEventForCurrentUser,
   getCurrentUserEvents,
 } from './userService';
-import { PointActivity } from '@/constants/pointActivity';
 
+/**
+ * Fetches upcoming events for the current user.
+ *
+ * @returns {Promise<Event[]>} The upcoming events
+ */
 export const getUpcomingEvents = async (): Promise<Event[]> => {
   try {
     const now = Timestamp.now();
 
-    // Get user's subscribed events
     const userEvents = await getCurrentUserEvents();
     const subscribedEventIds = userEvents
       .filter((userEvent) => !userEvent.completed)
@@ -39,7 +43,6 @@ export const getUpcomingEvents = async (): Promise<Event[]> => {
     const events: Event[] = [];
 
     querySnapshot.forEach((doc) => {
-      // Only include events the user is subscribed to
       if (subscribedEventIds.includes(doc.id)) {
         const data = doc.data();
         events.push({
@@ -56,7 +59,6 @@ export const getUpcomingEvents = async (): Promise<Event[]> => {
       }
     });
 
-    console.log('Fetched upcoming events:', events.length);
     return events;
   } catch (error) {
     console.error('Error fetching upcoming events:', error);
@@ -64,6 +66,11 @@ export const getUpcomingEvents = async (): Promise<Event[]> => {
   }
 };
 
+/**
+ * Fetches all events from the database.
+ *
+ * @returns {Promise<Event[]>} The list of all events
+ */
 export const getAllEvents = async (): Promise<Event[]> => {
   try {
     const eventsCollection = collection(firestore, 'events');
@@ -94,6 +101,12 @@ export const getAllEvents = async (): Promise<Event[]> => {
   }
 };
 
+/**
+ * Creates a new event.
+ *
+ * @param event - The event data to create
+ * @returns {Promise<string>} The ID of the created event
+ */
 export const createEvent = async (event: Omit<Event, 'id'>): Promise<string> => {
   try {
     console.log('Creating event:', { title: event.title, date: event.date });
@@ -111,7 +124,6 @@ export const createEvent = async (event: Omit<Event, 'id'>): Promise<string> => 
     };
 
     const docRef = await addDoc(eventsCollection, eventData);
-    console.log('Event created with ID:', docRef.id);
     return docRef.id;
   } catch (error) {
     console.error('Error creating event:', error);
@@ -119,6 +131,12 @@ export const createEvent = async (event: Omit<Event, 'id'>): Promise<string> => 
   }
 };
 
+/**
+ * Fetches an event by its ID.
+ *
+ * @param eventId - The ID of the event to fetch
+ * @returns {Promise<Event | null>} The event data or null if not found
+ */
 export const getEventById = async (eventId: string): Promise<Event | null> => {
   try {
     const eventDoc = await getDoc(doc(firestore, 'events', eventId));
@@ -145,11 +163,15 @@ export const getEventById = async (eventId: string): Promise<Event | null> => {
   }
 };
 
+/**
+ * Fetches completed events for the current user.
+ *
+ * @returns {Promise<Event[]>} The completed events
+ */
 export const getCompletedEvents = async (): Promise<Event[]> => {
   try {
     const now = Timestamp.now();
 
-    // Get user's subscribed events (all of them, regardless of completion status)
     const userEvents = await getCurrentUserEvents();
     const subscribedEventIds = userEvents.map((userEvent) => userEvent.eventId);
 
@@ -164,7 +186,6 @@ export const getCompletedEvents = async (): Promise<Event[]> => {
     const events: Event[] = [];
 
     querySnapshot.forEach((doc) => {
-      // Only include events the user is subscribed to that are in the past
       if (subscribedEventIds.includes(doc.id)) {
         const data = doc.data();
         events.push({
@@ -181,7 +202,6 @@ export const getCompletedEvents = async (): Promise<Event[]> => {
       }
     });
 
-    console.log('Fetched completed events:', events.length);
     return events;
   } catch (error) {
     console.error('Error fetching completed events:', error);
@@ -189,11 +209,15 @@ export const getCompletedEvents = async (): Promise<Event[]> => {
   }
 };
 
+/**
+ * Fetches new events for the current user.
+ *
+ * @returns {Promise<Event[]>} The new events
+ */
 export const getNewEvents = async (): Promise<Event[]> => {
   try {
     const now = Timestamp.now();
 
-    // Get user's subscribed events
     const userEvents = await getCurrentUserEvents();
     const subscribedEventIds = userEvents.map((userEvent) => userEvent.eventId);
 
@@ -204,7 +228,6 @@ export const getNewEvents = async (): Promise<Event[]> => {
     const events: Event[] = [];
 
     querySnapshot.forEach((doc) => {
-      // Only include events the user is NOT subscribed to (new events they can join)
       if (!subscribedEventIds.includes(doc.id)) {
         const data = doc.data();
         events.push({
@@ -221,7 +244,6 @@ export const getNewEvents = async (): Promise<Event[]> => {
       }
     });
 
-    console.log('Fetched new events:', events.length);
     return events;
   } catch (error) {
     console.error('Error fetching new events:', error);
@@ -229,10 +251,15 @@ export const getNewEvents = async (): Promise<Event[]> => {
   }
 };
 
-export const getCategorizedEvents = async () => {
+/**
+ * Fetches categorized events for the current user.
+ *
+ * @param showAlert - Optional callback to show alerts
+ * @returns {Promise<{ upcoming: Event[]; new: Event[]; completed: Event[] }>} The categorized events
+ */
+export const getCategorisedEvents = async (showAlert?: (message: string) => void) => {
   try {
-    // First, check and complete any past events that should be marked as complete
-    await checkAndCompleteEvents();
+    await checkAndCompleteEvents(showAlert);
 
     const [upcoming, newEvents, completed] = await Promise.all([
       getUpcomingEvents(),
@@ -259,20 +286,21 @@ export const getCategorizedEvents = async () => {
  * Checks for completed events and automatically marks them as complete in the user's events,
  * awarding points for newly completed events.
  *
+ * @param showAlert - Optional callback to show alerts when points are awarded
  * @returns {Promise<number>} The number of events that were newly marked as complete.
  */
-export const checkAndCompleteEvents = async (): Promise<number> => {
+export const checkAndCompleteEvents = async (
+  showAlert?: (message: string) => void,
+): Promise<number> => {
   try {
     const now = Timestamp.now();
 
-    // Get user's subscribed events
     const userEvents = await getCurrentUserEvents();
 
     if (userEvents.length === 0) {
       return 0;
     }
 
-    // Get all events that are in the past and user is subscribed to but not marked complete
     const incompleteUserEvents = userEvents.filter((userEvent) => !userEvent.completed);
     const incompleteEventIds = incompleteUserEvents.map((userEvent) => userEvent.eventId);
 
@@ -280,8 +308,7 @@ export const checkAndCompleteEvents = async (): Promise<number> => {
       return 0;
     }
 
-    // Fetch the actual event data to check dates and get reward points
-    const eventsToComplete: { eventId: string; reward: number }[] = [];
+    const eventsToComplete: { eventId: string; reward: number; title: string }[] = [];
 
     for (const eventId of incompleteEventIds) {
       const event = await getEventById(eventId);
@@ -289,6 +316,7 @@ export const checkAndCompleteEvents = async (): Promise<number> => {
         eventsToComplete.push({
           eventId: eventId,
           reward: event.reward,
+          title: event.title,
         });
       }
     }
@@ -297,24 +325,21 @@ export const checkAndCompleteEvents = async (): Promise<number> => {
       return 0;
     }
 
-    // Mark events as complete and award points
     let completedCount = 0;
-    for (const { eventId, reward } of eventsToComplete) {
+    for (const { eventId, reward, title } of eventsToComplete) {
       try {
-        // Mark event as complete
         await completeEventForCurrentUser(eventId);
-
-        // Award points
         await addCurrentUserPoints(reward, PointActivity.Events);
-
         completedCount++;
-        console.log(`Completed event ${eventId} and awarded ${reward} points`);
+
+        if (showAlert) {
+          showAlert(`Event "${title}" completed! +${reward} points awarded! 🎉`);
+        }
       } catch (error) {
         console.error(`Error completing event ${eventId}:`, error);
       }
     }
 
-    console.log(`Auto-completed ${completedCount} events`);
     return completedCount;
   } catch (error) {
     console.error('Error checking and completing events:', error);
