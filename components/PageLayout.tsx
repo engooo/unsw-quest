@@ -12,6 +12,8 @@ interface PageLayoutProps {
   /** Optional title to display in the header */
   title?: string;
   /** Optional component to render on the right side of the header */
+  headerLeft?: React.ReactNode;
+  /** Optional component to render on the right side of the header */
   headerRight?: React.ReactNode;
   /** Whether to wrap content in a ScrollView (default: true) */
   showScrollView?: boolean;
@@ -29,16 +31,17 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   children,
   title,
   headerRight,
+  headerLeft,
   showScrollView = true,
   contentClassName = 'flex-1 p-4',
   showsVerticalScrollIndicator = false,
 }) => {
   const content = (
     <VStack className={contentClassName}>
-      {title && (
-        <HStack className="justify-between items-center mb-4">
-          <Heading>{title}</Heading>
-          {headerRight && headerRight}
+      {(headerLeft || title) && (
+        <HStack className="items-center mb-4 space-x-2">
+          {headerLeft && headerLeft}
+          {title && <Heading>{title}</Heading>}
         </HStack>
       )}
       {children}
