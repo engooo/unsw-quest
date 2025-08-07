@@ -82,6 +82,7 @@ const buildingImageMap: Record<string, any> = {
   library_lawn: require('../assets/images/buildings/library_lawn.jpg'),
   scientia_lawn: require('../assets/images/buildings/scientia_lawn.jpg'),
   scientia_building: require('../assets/images/buildings/scientia_building.jpg'),
+  unsw_library: require('../assets/images/buildings/unsw_library.jpg'),
   default: require('../assets/images/no-image-found.png'),
 };
 
