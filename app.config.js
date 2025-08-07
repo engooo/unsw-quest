@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 export default {
-  name: 'unsw-quest',
+  name: 'UNSW Quest',
   slug: 'unsw-quest',
   version: '1.0.0',
   orientation: 'portrait',

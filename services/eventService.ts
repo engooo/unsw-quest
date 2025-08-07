@@ -18,6 +18,8 @@ import {
   getCurrentUserEvents,
 } from './userService';
 
+const DEFAULT_EVENT_POINTS = 30;
+
 /**
  * Fetches upcoming events for the current user.
  *
@@ -119,7 +121,7 @@ export const createEvent = async (event: Omit<Event, 'id'>): Promise<string> => 
       date: Timestamp.fromDate(event.date),
       members: event.members || [],
       tags: event.tags || [],
-      reward: event.reward,
+      reward: DEFAULT_EVENT_POINTS,
       college: event.college,
     };
 
