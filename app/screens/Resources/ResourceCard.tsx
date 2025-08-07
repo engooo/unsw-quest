@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, Linking } from 'react-native';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 import { ReadMoreText } from './ReadMoreText';
-import { Phone, ExternalLink } from 'lucide-react-native';
+import { Phone } from 'lucide-react-native';
 
 export const ResourceCard: React.FC<ResourceCardProps> = ({
   title,

@@ -1,4 +1,5 @@
 import StreakCard from '@/app/components/StreakCard';
+import { PageLayout } from '@/components/PageLayout';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Checkbox, CheckboxIcon, CheckboxIndicator, CheckboxLabel } from '@/components/ui/checkbox';
 import { Heading } from '@/components/ui/heading';
@@ -27,12 +28,10 @@ import {
 import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
 import { Task } from '@/types/Task';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from 'expo-router';
 import { Timestamp } from 'firebase/firestore';
 import React, { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Tabs, { Tab } from '../../components/Tabs';
 import CompletedTasksList from './CompletedTasksList';
 import QuestChallengesList from './QuestChallenges';
@@ -148,99 +147,97 @@ const TaskScreen = () => {
   ];
 
   return (
-    <LinearGradient colors={['#FFFFFF', '#FEF9C3']} style={{ flex: 1 }}>
-      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <VStack className="flex-1 p-4">
-          <HStack className="justify-between items-center mb-4">
-            <Heading>Tasks</Heading>
-            <Pressable onPress={() => setShowModal(true)}>
-              <Icon as={AddIcon} size="xl" />
-            </Pressable>
-          </HStack>
+    <PageLayout
+      title="Tasks"
+      headerRight={
+        <Pressable onPress={() => setShowModal(true)}>
+          <Icon as={AddIcon} size="xl" />
+        </Pressable>
+      }
+      showScrollView={false}
+      contentClassName="flex-1 p-4"
+    >
+      <VStack className="mb-4">
+        <StreakCard refreshTrigger={streakRefreshTrigger} />
+      </VStack>
 
-          <VStack className="mb-4">
-            <StreakCard refreshTrigger={streakRefreshTrigger} />
-          </VStack>
+      <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
+        <ModalBackdrop />
+        <ModalContent>
+          <ModalHeader>
+            <Heading>Add New Task</Heading>
+            <ModalCloseButton>
+              <Icon as={AddIcon} className="rotate-45" />
+            </ModalCloseButton>
+          </ModalHeader>
+          <ModalBody>
+            <VStack space="md">
+              <Input>
+                <InputField placeholder="Title" value={title} onChangeText={setTitle} />
+              </Input>
+              <Input>
+                <InputField
+                  placeholder="Description"
+                  value={description}
+                  onChangeText={setDescription}
+                />
+              </Input>
+              <Input>
+                <InputField
+                  placeholder="Tags (comma-separated)"
+                  value={tags}
+                  onChangeText={setTags}
+                />
+              </Input>
+              <Checkbox
+                size="md"
+                isInvalid={false}
+                isDisabled={false}
+                value="isShared"
+                aria-label="Share task"
+                isChecked={isShared}
+                onChange={setIsShared}
+              >
+                <CheckboxIndicator>
+                  <CheckboxIcon as={CheckIcon} />
+                </CheckboxIndicator>
+                <CheckboxLabel>Share with Friends</CheckboxLabel>
+              </Checkbox>
+              <Pressable onPress={() => setShowDatePicker(true)}>
+                <Input pointerEvents="none" isReadOnly>
+                  <InputField value={dueDate.toLocaleString()} editable={false} />
+                </Input>
+              </Pressable>
+              {showDatePicker && (
+                <DateTimePicker
+                  value={dueDate}
+                  mode={Platform.OS === 'ios' ? 'datetime' : 'date'}
+                  display="default"
+                  onChange={handleDateChange}
+                />
+              )}
+            </VStack>
+          </ModalBody>
+          <ModalFooter>
+            <HStack space="md">
+              <Button
+                variant="outline"
+                size="sm"
+                action="secondary"
+                onPress={() => setShowModal(false)}
+              >
+                <ButtonText>Cancel</ButtonText>
+              </Button>
+              <Button size="sm" action="primary" onPress={handleAddTask}>
+                <ButtonText>Save</ButtonText>
+              </Button>
+            </HStack>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
 
-          <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
-            <ModalBackdrop />
-            <ModalContent>
-              <ModalHeader>
-                <Heading>Add New Task</Heading>
-                <ModalCloseButton>
-                  <Icon as={AddIcon} className="rotate-45" />
-                </ModalCloseButton>
-              </ModalHeader>
-              <ModalBody>
-                <VStack space="md">
-                  <Input>
-                    <InputField placeholder="Title" value={title} onChangeText={setTitle} />
-                  </Input>
-                  <Input>
-                    <InputField
-                      placeholder="Description"
-                      value={description}
-                      onChangeText={setDescription}
-                    />
-                  </Input>
-                  <Input>
-                    <InputField
-                      placeholder="Tags (comma-separated)"
-                      value={tags}
-                      onChangeText={setTags}
-                    />
-                  </Input>
-                  <Checkbox
-                    size="md"
-                    isInvalid={false}
-                    isDisabled={false}
-                    value="isShared"
-                    aria-label="Share task"
-                    isChecked={isShared}
-                    onChange={setIsShared}
-                  >
-                    <CheckboxIndicator>
-                      <CheckboxIcon as={CheckIcon} />
-                    </CheckboxIndicator>
-                    <CheckboxLabel>Share with Friends</CheckboxLabel>
-                  </Checkbox>
-                  <Pressable onPress={() => setShowDatePicker(true)}>
-                    <Input pointerEvents="none" isReadOnly>
-                      <InputField value={dueDate.toLocaleString()} editable={false} />
-                    </Input>
-                  </Pressable>
-                  {showDatePicker && (
-                    <DateTimePicker
-                      value={dueDate}
-                      mode={Platform.OS === 'ios' ? 'datetime' : 'date'}
-                      display="default"
-                      onChange={handleDateChange}
-                    />
-                  )}
-                </VStack>
-              </ModalBody>
-              <ModalFooter>
-                <HStack space="md">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    action="secondary"
-                    onPress={() => setShowModal(false)}
-                  >
-                    <ButtonText>Cancel</ButtonText>
-                  </Button>
-                  <Button size="sm" action="primary" onPress={handleAddTask}>
-                    <ButtonText>Save</ButtonText>
-                  </Button>
-                </HStack>
-              </ModalFooter>
-            </ModalContent>
-          </Modal>
-
-          <Tabs tabs={tabs} defaultTab="Upcoming" showCounts={true} />
-        </VStack>
-      </SafeAreaView>
-    </LinearGradient>
+      <Tabs tabs={tabs} defaultTab="Upcoming" showCounts={true} />
+    </PageLayout>
   );
 };
 
