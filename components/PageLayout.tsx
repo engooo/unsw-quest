@@ -13,6 +13,8 @@ interface PageLayoutProps {
   title?: string;
   /** Optional component to render on the right side of the header */
   headerLeft?: React.ReactNode;
+  /** Optional component to render on the right side of the header */
+  headerRight?: React.ReactNode;
   /** Whether to wrap content in a ScrollView (default: true) */
   showScrollView?: boolean;
   /** Custom className for the main content VStack */
@@ -28,6 +30,7 @@ interface PageLayoutProps {
 export const PageLayout: React.FC<PageLayoutProps> = ({
   children,
   title,
+  headerRight,
   headerLeft,
   showScrollView = true,
   contentClassName = 'flex-1 p-4',
