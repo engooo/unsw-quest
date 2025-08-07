@@ -2,14 +2,8 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { ResourceCard } from './ResourceCard';
-import { LinearGradient } from 'expo-linear-gradient';
-import { VStack } from '@/components/ui/vstack';
-import { HStack } from '@/components/ui/hstack';
-import { Heading } from '@/components/ui/heading';
-import { router } from 'expo-router';
-import PageLayout from '@/components/PageLayout';
+import { PageLayout } from '@/components/PageLayout';
 
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -157,17 +151,6 @@ export default function ResourcesScreen() {
 
   return (
     <PageLayout title="Resources">
-      {/* <View className="bg-white/95 px-6 py-5 shadow-lg">
-        <View className="flex-row items-center">
-          <TouchableOpacity onPress={() => router.back()} className="mr-4 p-2 -ml-2">
-            <IconSymbol name="chevron.left" size={24} color="#374151" />
-          </TouchableOpacity>
-          <View className="flex-1">
-            <Text className="text-3xl font-extrabold text-gray-800">Resources Hub</Text>
-          </View>
-        </View>
-      </View> */}
-
       <View className="px-5 pb-4">
         <View className="mb-6">
           <View className="flex-row items-center bg-white/90 rounded-2xl px-5 py-4 shadow-sm border border-white/80">
