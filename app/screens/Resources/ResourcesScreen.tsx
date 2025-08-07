@@ -132,6 +132,46 @@ export default function ResourcesScreen() {
       phone: '',
       category: ResourceCategory.Wellbeing,
     },
+    {
+      title: 'Graduates First',
+      description:
+        'Job Assessment Experts. Free unlimited access to 160+ practice job assessments including aptitude tests, games and video interviews.',
+      link: 'https://www.unsw.edu.au/employability/resources/graduates-first',
+      phone: '',
+      category: ResourceCategory.Career,
+    },
+    {
+      title: 'International Student Resources',
+      description:
+        'UNSW Employability is committed to helping you enhance your global employability, and empowering you to succeed beyond the classroom and find employment, throughout and after university.',
+      link: 'https://www.unsw.edu.au/employability/resources/international-student-resources',
+      phone: '',
+      category: ResourceCategory.Career,
+    },
+    {
+      title: 'Job Opportunities',
+      description:
+        'Here you will find thousands of local and global opportunities relevant to your degree and future aspirations. Login to UNSWConnect to search for part time, full time, internship and graduate opportunities.',
+      link: 'https://www.unsw.edu.au/employability/resources/job-opportunities',
+      phone: '',
+      category: ResourceCategory.Career,
+    },
+    {
+      title: 'Resume Checker',
+      description:
+        'Resume Checker is an online tool that provides AI-based feedback on your resume, allowing you to create a new or update an existing resume.',
+      link: 'https://www.unsw.edu.au/employability/resources/resume-checker',
+      phone: '',
+      category: ResourceCategory.Career,
+    },
+    {
+      title: 'UNSW Advantage',
+      description:
+        'Co-curricular and professional development opportunities designed to enhance your skills, knowledge, experiences and attributes formally recognised when you graduate.',
+      link: 'https://www.unsw.edu.au/employability/resources/unsw-advantage',
+      phone: '',
+      category: ResourceCategory.Career,
+    },
   ];
 
   const filteredResources = resourcesList.filter((resource) => {
