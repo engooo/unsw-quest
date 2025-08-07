@@ -90,12 +90,6 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
       newErrors.college = 'College selection is required';
     }
 
-    if (!formData.reward.trim()) {
-      newErrors.reward = 'Quest rewards are required';
-    } else if (isNaN(Number(formData.reward)) || Number(formData.reward) <= 0) {
-      newErrors.reward = 'Quest rewards must be a positive number';
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -338,19 +332,6 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
                 </SelectPortal>
               </Select>
               {errors.college && <Text className="text-sm text-red-500">{errors.college}</Text>}
-            </VStack>
-
-            <VStack className="gap-2">
-              <Text className="text-sm font-medium text-gray-700">Quest Rewards *</Text>
-              <Input className={`border ${errors.reward ? 'border-red-500' : 'border-gray-300'}`}>
-                <InputField
-                  placeholder="Enter reward points"
-                  value={formData.reward}
-                  onChangeText={(value) => updateFormData('reward', value)}
-                  keyboardType="numeric"
-                />
-              </Input>
-              {errors.reward && <Text className="text-sm text-red-500">{errors.reward}</Text>}
             </VStack>
           </VStack>
         </ModalBody>
