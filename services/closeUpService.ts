@@ -1,6 +1,6 @@
 import { getDownloadURL, ref } from 'firebase/storage';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
-import { storage, firestore, auth } from '../firebaseConfig';
+import { storage, firestore, auth } from '@/firebaseConfig';
 import { LatLng } from 'react-native-maps';
 
 /**

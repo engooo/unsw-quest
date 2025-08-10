@@ -1,4 +1,4 @@
-import MapScreen from '@/app/screens/Map/MapScreen';
+import MapScreen from '@/features/Map/MapScreen';
 
 const MapTab = () => <MapScreen />;
 

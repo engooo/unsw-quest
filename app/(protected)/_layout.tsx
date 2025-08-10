@@ -1,4 +1,4 @@
-import { useAuth } from '../../contexts/authContext';
+import { useAuth } from '@/contexts/authContext';
 import { Redirect, Stack } from 'expo-router';
 
 export default function ProtectedLayout() {
@@ -16,6 +16,18 @@ export default function ProtectedLayout() {
     <Stack>
       <Stack.Screen
         name="(tabs)"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="questmate"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="campuscloseup"
         options={{
           headerShown: false,
         }}

@@ -1,13 +1,13 @@
-import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import AlertContainer from '@/components/AlertContainer';
+import { GluestackUIProvider } from '@/components/library/ui/gluestack-ui-provider';
+import { AlertProvider } from '@/contexts/AlertContext';
+import { AuthProvider } from '@/contexts/authContext';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { View } from 'react-native';
-import { AlertProvider } from '../contexts/AlertContext';
-import { AuthProvider } from '../contexts/authContext';
 import '../global.css';
-import AlertContainer from './components/AlertContainer';
 // import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function RootLayout() {
@@ -51,13 +51,13 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
-                name="screens/QuestMate/QuestMateScreen"
+                name="features/QuestMate/QuestMateScreen"
                 options={{
                   headerShown: false,
                 }}
               />
               <Stack.Screen
-                name="screens/CloseUp/CloseUpScreen"
+                name="features/CloseUp/CloseUpScreen"
                 options={{
                   headerShown: false,
                 }}

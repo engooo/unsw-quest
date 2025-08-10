@@ -1,24 +1,24 @@
+import { HStack } from '@/components/library/ui/hstack';
+import UploadAvatarButton from '@/components/UploadAvatarButton';
+import { collegeList } from '@/constants/CollegeList';
+import { auth } from '@/firebaseConfig';
+import { User } from '@/types/User';
+import { useRouter } from 'expo-router';
+import { signOut } from 'firebase/auth';
+import { doc, getFirestore, setDoc, Timestamp } from 'firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
-  View,
-  TextInput,
-  Text,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  TouchableWithoutFeedback,
-  Platform,
-  Keyboard,
   Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
 } from 'react-native';
-import { auth } from '@/firebaseConfig';
-import { useRouter } from 'expo-router';
-import { collegeList } from '@/constants/CollegeList';
-import { User } from '@/types/User';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HStack } from '@/components/ui/hstack';
-import UploadAvatarButton from '@/app/components/UploadAvatarButton';
-import { getFirestore, doc, setDoc, Timestamp } from 'firebase/firestore';
-import { signOut } from 'firebase/auth';
 
 import {
   Select,
@@ -27,9 +27,9 @@ import {
   SelectItem,
   SelectPortal,
   SelectTrigger,
-} from '@/components/ui/select';
+} from '@/components/library/ui/select';
+import QuestAvatar from '@/components/QuestAvatar';
 import { useAlerts } from '@/hooks/useAlerts';
-import QuestAvatar from './components/QuestAvatar';
 
 const db = getFirestore();
 
