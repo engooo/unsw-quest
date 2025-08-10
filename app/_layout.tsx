@@ -1,7 +1,7 @@
 import AlertContainer from '@/components/AlertContainer';
 import { GluestackUIProvider } from '@/components/library/ui/gluestack-ui-provider';
 import { AlertProvider } from '@/contexts/AlertContext';
-import { AuthProvider } from '@/contexts/authContext';
+import { AuthProvider } from '@/contexts/AuthContext';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -44,22 +44,10 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
-                name="finishAccount"
+                name="finishaccount"
                 options={{
                   headerShown: false,
                   animation: 'none',
-                }}
-              />
-              <Stack.Screen
-                name="features/QuestMate/QuestMateScreen"
-                options={{
-                  headerShown: false,
-                }}
-              />
-              <Stack.Screen
-                name="features/CloseUp/CloseUpScreen"
-                options={{
-                  headerShown: false,
                 }}
               />
             </Stack>

@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       if (userDocSnap.exists() && userDocSnap.data()?.name) {
         router.replace('/(tabs)/'); // TODO: replace with dashboard
       } else {
-        router.replace('/finishAccount');
+        router.replace('/finishaccount');
       }
     });
 

@@ -1,10 +1,10 @@
-import { View, Text } from 'react-native';
-import { useState } from 'react';
-import { useAuth } from '@/contexts/authContext';
-import LogoutModal from '@/features/Account/LogoutModal';
-import { Pressable } from '@/components/library/ui/pressable';
 import { Box } from '@/components/library/ui/box';
-import { Icon, ExternalLinkIcon } from '@/components/library/ui/icon';
+import { ExternalLinkIcon, Icon } from '@/components/library/ui/icon';
+import { Pressable } from '@/components/library/ui/pressable';
+import { useAuth } from '@/contexts/AuthContext';
+import LogoutModal from '@/features/Account/LogoutModal';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 
 const LogoutButton = () => {
   const { logOut } = useAuth();
