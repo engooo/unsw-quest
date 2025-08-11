@@ -1,9 +1,10 @@
+import { BadgeType } from '@/config/badges';
 import { Badge } from '@/types/Badge';
 import * as turf from '@turf/turf';
 import MapView, { LatLng, Region } from 'react-native-maps';
 import LocationData from '../constants/LocationData';
 
-export const EXPLORER_BADGE: Badge = 'Christopher Colombo';
+export const EXPLORER_BADGE: Badge = BadgeType.ChristopherColombo;
 
 export const UNSW_BOUNDS = {
   north: -33.9138,

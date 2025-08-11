@@ -30,7 +30,11 @@ const UpcomingTasksList: React.FC<UpcomingTasksListProps> = ({
   const { showSuccess } = useAlerts();
 
   if (tasks.length === 0) {
-    return <Text>No upcoming tasks.</Text>;
+    return (
+      <Box className="flex-1 items-center py-20">
+        <Text className="text-lg text-gray-500 text-center">No upcoming tasks</Text>
+      </Box>
+    );
   }
 
   return (

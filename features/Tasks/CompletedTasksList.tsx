@@ -12,7 +12,11 @@ interface UpcomingTasksListProps {
 
 const CompletedTasksList: React.FC<UpcomingTasksListProps> = ({ tasks, onRefresh }) => {
   if (tasks.length === 0) {
-    return <Text>No completed tasks.</Text>;
+    return (
+      <Box className="flex-1 items-center py-20">
+        <Text className="text-lg text-gray-500 text-center">No completed tasks</Text>
+      </Box>
+    );
   }
 
   return (

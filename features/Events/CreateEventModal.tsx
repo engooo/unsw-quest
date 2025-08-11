@@ -1,39 +1,41 @@
-import React, { useState } from 'react';
-import { Platform, TouchableOpacity } from 'react-native';
-import DateTimePicker from '@react-native-community/datetimepicker';
+import { Button, ButtonText } from '@/components/library/ui/button';
+import { HStack } from '@/components/library/ui/hstack';
+import { Icon } from '@/components/library/ui/icon';
+import { Input, InputField } from '@/components/library/ui/input';
 import {
   Modal,
   ModalBackdrop,
-  ModalContent,
-  ModalHeader,
-  ModalCloseButton,
   ModalBody,
+  ModalCloseButton,
+  ModalContent,
   ModalFooter,
+  ModalHeader,
 } from '@/components/library/ui/modal';
-import { Box } from '@/components/library/ui/box';
-import { Text } from '@/components/library/ui/text';
-import { VStack } from '@/components/library/ui/vstack';
-import { HStack } from '@/components/library/ui/hstack';
-import { Button, ButtonText } from '@/components/library/ui/button';
-import { Input, InputField } from '@/components/library/ui/input';
+import { Pressable } from '@/components/library/ui/pressable';
 import {
   Select,
-  SelectTrigger,
-  SelectInput,
-  SelectIcon,
-  SelectPortal,
   SelectBackdrop,
   SelectContent,
-  SelectDragIndicatorWrapper,
   SelectDragIndicator,
+  SelectDragIndicatorWrapper,
+  SelectIcon,
+  SelectInput,
   SelectItem,
+  SelectPortal,
+  SelectTrigger,
 } from '@/components/library/ui/select';
-import { Icon } from '@/components/library/ui/icon';
-import { ChevronDownIcon, XIcon, CalendarIcon, ClockIcon } from 'lucide-react-native';
-import { Event } from '@/types/Event';
-import { College } from '@/types/College';
+import { Text } from '@/components/library/ui/text';
+import { VStack } from '@/components/library/ui/vstack';
+import { AllEventTagType } from '@/config/eventTags';
 import { collegeList } from '@/constants/CollegeList';
 import { createEvent } from '@/services/eventService';
+import { College } from '@/types/College';
+import { Event } from '@/types/Event';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { ChevronDownIcon, XIcon } from 'lucide-react-native';
+import React, { useState } from 'react';
+import { Platform } from 'react-native';
+import EventTagSelector from './EventTagSelector';
 
 interface CreateEventModalProps {
   isOpen: boolean;
@@ -52,13 +54,12 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     title: '',
     description: '',
     location: '',
-    tags: '',
     college: userCollege || '',
     reward: '',
   });
+  const [selectedTags, setSelectedTags] = useState<AllEventTagType[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [showTimePicker, setShowTimePicker] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -82,7 +83,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
       newErrors.datetime = 'Event date and time must be in the future';
     }
 
-    if (!formData.tags.trim()) {
+    if (selectedTags.length === 0) {
       newErrors.tags = 'At least one tag is required';
     }
 
@@ -102,18 +103,13 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      const tags = formData.tags
-        .split(',')
-        .map((tag) => tag.trim())
-        .filter((tag) => tag.length > 0);
-
       const newEvent: Event = {
         title: formData.title,
         description: formData.description,
         location: formData.location,
         date: selectedDate,
         members: [],
-        tags,
+        tags: selectedTags,
         reward: Number(formData.reward),
         college: formData.college as College,
       };
@@ -133,13 +129,12 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
       title: '',
       description: '',
       location: '',
-      tags: '',
       college: userCollege || '',
       reward: '',
     });
+    setSelectedTags([]);
     setSelectedDate(new Date());
     setShowDatePicker(false);
-    setShowTimePicker(false);
     setErrors({});
     setIsSubmitting(false);
     onClose();
@@ -152,43 +147,27 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
     }
   };
 
+  const handleTagsChange = (tags: AllEventTagType[]) => {
+    setSelectedTags(tags);
+    if (errors.tags && tags.length > 0) {
+      setErrors((prev) => ({ ...prev, tags: '' }));
+    }
+  };
+
   const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(Platform.OS === 'ios');
+    if (event.type === 'dismissed') {
+      if (Platform.OS === 'android') setShowDatePicker(false);
+      return;
+    }
     if (selectedDate) {
       setSelectedDate(selectedDate);
       if (errors.datetime) {
         setErrors((prev) => ({ ...prev, datetime: '' }));
       }
     }
-  };
-
-  const handleTimeChange = (event: any, selectedTime?: Date) => {
-    setShowTimePicker(Platform.OS === 'ios');
-    if (selectedTime) {
-      const newDateTime = new Date(selectedDate);
-      newDateTime.setHours(selectedTime.getHours());
-      newDateTime.setMinutes(selectedTime.getMinutes());
-      setSelectedDate(newDateTime);
-      if (errors.datetime) {
-        setErrors((prev) => ({ ...prev, datetime: '' }));
-      }
+    if (Platform.OS === 'android' && event.type === 'set') {
+      setShowDatePicker(false);
     }
-  };
-
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString('en-AU', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    });
-  };
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('en-AU', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
   };
 
   return (
@@ -202,7 +181,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
           </ModalCloseButton>
         </ModalHeader>
 
-        <ModalBody className="p-6">
+        <ModalBody className="px-6">
           <VStack className="gap-4">
             <VStack className="gap-2">
               <Text className="text-sm font-medium text-gray-700">Event Title *</Text>
@@ -218,50 +197,26 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
 
             <VStack className="gap-2">
               <Text className="text-sm font-medium text-gray-700">Date & Time *</Text>
-              <HStack className="gap-4">
-                <VStack className="gap-2 flex-1">
-                  <TouchableOpacity onPress={() => setShowDatePicker(true)}>
-                    <Box
-                      className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}
-                    >
-                      <Text className="text-gray-700">{formatDate(selectedDate)}</Text>
-                      <Icon as={CalendarIcon} className="w-4 h-4 text-gray-500" />
-                    </Box>
-                  </TouchableOpacity>
-                </VStack>
-
-                <VStack className="gap-2 flex-1">
-                  <TouchableOpacity onPress={() => setShowTimePicker(true)}>
-                    <Box
-                      className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'} rounded-md p-3 bg-white flex-row items-center justify-between`}
-                    >
-                      <Text className="text-gray-700">{formatTime(selectedDate)}</Text>
-                      <Icon as={ClockIcon} className="w-4 h-4 text-gray-500" />
-                    </Box>
-                  </TouchableOpacity>
-                </VStack>
-              </HStack>
+              <Pressable onPress={() => setShowDatePicker(true)}>
+                <Input
+                  pointerEvents="none"
+                  isReadOnly
+                  className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'}`}
+                >
+                  <InputField value={selectedDate.toLocaleString()} editable={false} />
+                </Input>
+              </Pressable>
               {errors.datetime && <Text className="text-sm text-red-500">{errors.datetime}</Text>}
+              {showDatePicker && (
+                <DateTimePicker
+                  value={selectedDate}
+                  mode={Platform.OS === 'ios' ? 'datetime' : 'date'}
+                  display="default"
+                  onChange={handleDateChange}
+                  minimumDate={new Date()}
+                />
+              )}
             </VStack>
-
-            {showDatePicker && (
-              <DateTimePicker
-                value={selectedDate}
-                mode="date"
-                display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                onChange={handleDateChange}
-                minimumDate={new Date()}
-              />
-            )}
-
-            {showTimePicker && (
-              <DateTimePicker
-                value={selectedDate}
-                mode="time"
-                display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                onChange={handleTimeChange}
-              />
-            )}
 
             <VStack className="gap-2">
               <Text className="text-sm font-medium text-gray-700">Description *</Text>
@@ -281,17 +236,12 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
               )}
             </VStack>
 
-            <VStack className="gap-2">
-              <Text className="text-sm font-medium text-gray-700">Tags *</Text>
-              <Input className={`border ${errors.tags ? 'border-red-500' : 'border-gray-300'}`}>
-                <InputField
-                  placeholder="Enter tags separated by commas"
-                  value={formData.tags}
-                  onChangeText={(value) => updateFormData('tags', value)}
-                />
-              </Input>
-              {errors.tags && <Text className="text-sm text-red-500">{errors.tags}</Text>}
-            </VStack>
+            <EventTagSelector
+              selectedTags={selectedTags}
+              onTagsChange={handleTagsChange}
+              hasError={!!errors.tags}
+            />
+            {errors.tags && <Text className="text-sm text-red-500">{errors.tags}</Text>}
 
             <VStack className="gap-2">
               <Text className="text-sm font-medium text-gray-700">Location *</Text>
@@ -336,7 +286,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
           </VStack>
         </ModalBody>
 
-        <ModalFooter className="border-t border-gray-200">
+        <ModalFooter className="border-t border-gray-200 pt-4">
           <HStack className="gap-3 justify-end">
             <Button variant="outline" onPress={handleClose} disabled={isSubmitting}>
               <ButtonText>Cancel</ButtonText>

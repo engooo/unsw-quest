@@ -1,41 +1,21 @@
-import { Box } from '@/components/library/ui/box';
-import { Text } from '@/components/library/ui/text';
-import { useThemeScheme } from '@/hooks/useThemeScheme';
+import { ALL_EVENT_TAG_CONFIG } from '@/config/eventTags';
+import { ALL_TASK_TAG_CONFIG } from '@/config/taskTags';
+import React from 'react';
+import Pill from './Pill';
 
-interface QuestTagProps {
+interface TagPillProps {
   label: string;
+  size?: 'small' | 'medium' | 'large';
 }
 
-const TagPill: React.FC<QuestTagProps> = ({ label }) => {
-  const { colors } = useThemeScheme();
-
-  // Use scheme colors for better integration
-  const getTagStyle = () => {
-    switch (label) {
-      case 'Quest Challenge':
-        return {
-          backgroundColor: colors.accent + '40', // Add transparency
-          borderColor: colors.accent,
-        };
-      case 'O-Week':
-        return {
-          backgroundColor: colors.secondary,
-          borderColor: colors.primary,
-        };
-      default:
-        return {
-          backgroundColor: colors.secondary,
-          borderColor: colors.primary,
-        };
-    }
-  };
-
+const TagPill: React.FC<TagPillProps> = ({ label, size = 'medium' }) => {
   return (
-    <Box className="rounded-full px-2 py-1 border" style={getTagStyle()}>
-      <Text className="text-[10px] font-medium" style={{ color: colors.text }}>
-        {label}
-      </Text>
-    </Box>
+    <Pill
+      label={label}
+      type="tag"
+      size={size}
+      tagConfigs={[ALL_EVENT_TAG_CONFIG, ALL_TASK_TAG_CONFIG]}
+    />
   );
 };
 

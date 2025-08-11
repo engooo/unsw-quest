@@ -1,10 +1,13 @@
-import React from 'react';
-import { ScrollView } from 'react-native';
-import { Box } from '@/components/library/ui/box';
-import { Text } from '@/components/library/ui/text';
-import { VStack } from '@/components/library/ui/vstack';
-import { HStack } from '@/components/library/ui/hstack';
 import { Button, ButtonText } from '@/components/library/ui/button';
+import { HStack } from '@/components/library/ui/hstack';
+import {
+  CalendarDaysIcon,
+  ClockIcon,
+  CloseIcon,
+  GlobeIcon,
+  Icon,
+  StarIcon,
+} from '@/components/library/ui/icon';
 import {
   Modal,
   ModalBackdrop,
@@ -14,16 +17,13 @@ import {
   ModalFooter,
   ModalHeader,
 } from '@/components/library/ui/modal';
-import {
-  Icon,
-  CalendarDaysIcon,
-  ClockIcon,
-  GlobeIcon,
-  CloseIcon,
-  StarIcon,
-} from '@/components/library/ui/icon';
+import { Text } from '@/components/library/ui/text';
+import { VStack } from '@/components/library/ui/vstack';
+import TagPill from '@/components/TagPill';
 import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Event } from '@/types/Event';
+import React from 'react';
+import { ScrollView } from 'react-native';
 
 interface EventDetailsModalProps {
   isOpen: boolean;
@@ -118,12 +118,10 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({ isOpen, onClose, 
 
               {event.tags.length > 0 && (
                 <VStack className="gap-3">
-                  <Text className="text-lg font-semibold text-gray-900">Categories</Text>
+                  <Text className="text-lg font-semibold text-gray-900">Tags</Text>
                   <HStack className="flex-wrap gap-2">
                     {event.tags.map((tag, index) => (
-                      <Box key={index} className="bg-blue-100 px-3 py-2 rounded-full">
-                        <Text className="text-sm text-blue-800 font-medium">{tag}</Text>
-                      </Box>
+                      <TagPill key={index} label={tag} size="medium" />
                     ))}
                   </HStack>
                 </VStack>

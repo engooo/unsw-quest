@@ -1,4 +1,4 @@
-import { Box } from '@/components/library/ui/box';
+import BadgePill from '@/components/BadgePill';
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,10 +8,8 @@ const RewardRow: React.FC<{ badges?: string[]; points?: number }> = ({ badges, p
   if (!badges?.length && !points) return null;
   return (
     <HStack className="items-center gap-x-2 flex-wrap">
-      {badges?.map((b) => (
-        <Box key={b} className="rounded-full bg-amber-100 px-2 py-0.5 border border-amber-300">
-          <Text className="text-[10px] font-medium text-amber-800">{b}</Text>
-        </Box>
+      {badges?.map((badge) => (
+        <BadgePill key={badge} badge={badge} size="small" />
       ))}
       {points ? (
         <HStack key="points" className="items-center gap-x-1">
