@@ -1,36 +1,15 @@
 import { View, Text, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { getQuestMate } from '@/services/questMateService';
-import { getUserId } from '@/services/userService';
-import { firestore } from '@/firebaseConfig';
-import { doc, getDoc } from 'firebase/firestore';
 
-const QuestMateProfileCard = () => {
-  const [mateData, setMateData] = useState<any>(null);
-
-  useEffect(() => {
-    const fetchMateData = async () => {
-      const userId = await getUserId();
-      const partnerId = await getQuestMate(userId);
-
-      if (partnerId) {
-        const partnerRef = doc(firestore, 'users', partnerId);
-        const partnerSnap = await getDoc(partnerRef);
-        if (partnerSnap.exists()) {
-          setMateData(partnerSnap.data());
-        }
-      }
-    };
-
-    fetchMateData();
-  }, []);
-
+type QuestMateProfileCardProps = {
+  mateData?: any; 
+};
+const QuestMateProfileCard = ({mateData} : QuestMateProfileCardProps) => {
   return (
     <>
       <View className="bg-white/15 rounded-3xl p-5 border border-white/20">
         {!mateData ? (
-          <Text>Loading your QuestMate...</Text>
+          <Text className="text-white text-xl font-bold">Loading your QuestMate...</Text>
         ) : (
           <View className="flex-row items-center">
             <View className="relative">

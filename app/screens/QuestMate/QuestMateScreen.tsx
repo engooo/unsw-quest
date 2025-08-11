@@ -15,28 +15,56 @@ import {
   tryMatchQuestMate,
   markChallengeComplete,
   getQuestMate,
+  hasPhotoTakenToday,
+  fetchPhotoTaken,
+  fetchFunFactAnswer,
+  fetchRandomQuestion,
+  saveFunFactAnswer,
+  getUserData,
+  uploadQuestmatePhoto
 } from '@/services/questMateService';
-import { getUserId, addCurrentUserPoints } from '@/services/userService';
+import { addCurrentUserPoints } from '@/services/userService';
 import { useRouter } from 'expo-router';
 import { PointActivity } from '@/constants/pointActivity';
 
 const QuestMateScreen = () => {
-  const [isPhotoTaken, setIsPhotoTaken] = useState(false);
   const [isFactAnswered, setIsFactAnswered] = useState(false);
   const [showOptIn, setShowOptIn] = useState(true);
   const [hasDeclined, setHasDeclined] = useState(false);
   const [challengeCompleted, setChallengeCompleted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  const [question, setQuestion] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<string>('');
+  const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);
+  const [noAnswer, setNoAnswer] = useState<boolean>(false);
+
+  const [mateData, setMateData] = useState<any>(null);
+
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [photoTaken, setPhotoTaken] = useState<boolean>(false);
+
+  const [hasMate, setHasMate] = useState<boolean>(false);
   const router = useRouter();
 
-  const handlePhotoSubmission = (uri: string | null) => {
+  const handlePhotoSubmission = async (uri: string | null) => {
     if (uri) {
-      setIsPhotoTaken(true);
+      setPhotoTaken(true);
+      const uploadedPhotoUrl = await uploadQuestmatePhoto(uri);
+      setPhoto(uploadedPhotoUrl);
     }
   };
 
   const handleFactSubmission = (answer: string) => {
     setIsFactAnswered(answer.length > 0);
+    
+    if (answer.trim().length > 0) {
+      setHasSubmitted(true);
+      saveFunFactAnswer(answer);
+    } else {
+      setNoAnswer(true);
+    }
+    
   };
 
   const handleChallengeSubmit = async () => {
@@ -46,9 +74,8 @@ const QuestMateScreen = () => {
   };
 
   const handleOptInComplete = async () => {
-    const id = await getUserId();
     await optInForWeek();
-    await tryMatchQuestMate(id);
+    await tryMatchQuestMate();
 
     const questMate = await getQuestMate();
 
@@ -56,6 +83,7 @@ const QuestMateScreen = () => {
       setIsLoading(true); // show loading while waiting for match
     } else {
       setIsLoading(false); // immediately found a match
+      setHasMate(true);
     }
 
     setShowOptIn(false);
@@ -66,12 +94,12 @@ const QuestMateScreen = () => {
     setShowOptIn(false);
     router.back();
   };
-
+  
   useEffect(() => {
-    const fetchOptInAndCompleteStatus = async () => {
+    // Check if the user has opted in or completed for the QuestMate challenge
+    const fetchOnMount = async () => {
       const optInStatus = await hasOptedInForWeek();
       const completedStatus = await hasCompletedChallenge();
-
       setChallengeCompleted(completedStatus);
       setShowOptIn(!optInStatus);
 
@@ -86,9 +114,79 @@ const QuestMateScreen = () => {
         setIsLoading(false); // no loading needed if showing opt-in screen
       }
     };
-
-    fetchOptInAndCompleteStatus();
+    fetchOnMount()
   }, []);
+
+  useEffect(() => {
+    const fetchMateData = async () => {
+      const partnerId = await getQuestMate();
+
+      if (partnerId) {
+        const mateData = await getUserData(partnerId)
+        setMateData(mateData);
+      }
+    };
+    
+    const fetchPhotoSubmissionData = async () => {
+      // Check if the user has taken photo today
+      try {
+        const hasTakenPhoto = await hasPhotoTakenToday();
+        setPhotoTaken(hasTakenPhoto);
+        if (hasTakenPhoto) {
+          const photoUri = await fetchPhotoTaken();
+          if (photoUri) {
+            setPhoto(photoUri);
+          }
+          setPhotoTaken(true);
+        }
+      } catch (error) {
+        console.error('Error checking if photo taken today:', error);
+      }
+    };
+    
+    const fetchFunFactData = async () => {
+      // Check if the user has answered today
+      try {
+        const answer = await fetchFunFactAnswer();
+        if (answer) {
+          setHasSubmitted(true);
+          setAnswer(answer)
+        } else {
+          setHasSubmitted(false)
+          setAnswer('')
+        }
+      } catch (error) {
+        console.error('Error checking if answered today:', error);
+        setHasSubmitted(false);
+        setAnswer('');
+      }
+
+      // Fetch the last question generated for the user
+      try {
+        const lastQuestionData = await fetchRandomQuestion();
+        if (lastQuestionData) {
+          setQuestion(lastQuestionData);
+        } else {
+          setQuestion('No question available.');
+        }
+      } catch (error) {
+        console.error('Error fetching last question:', error);
+        setQuestion('Error fetching last question.');
+      }
+    }
+
+    const fetchAll = async () => {
+      const hasMate = await getQuestMate();
+      if (hasMate) {
+        await fetchPhotoSubmissionData();
+        await fetchFunFactData();
+        await fetchMateData();
+      }
+        console.log('QuestMate data fetched successfully');
+    };
+    
+    fetchAll();
+  }, [hasMate]);
 
   if (isLoading) {
     return <QuestMateLoading />;
@@ -121,15 +219,21 @@ const QuestMateScreen = () => {
                 <>
                   <QuestMateHeader />
                   <View className="gap-6 pb-32">
-                    <QuestMateProfileCard />
+                    <QuestMateProfileCard mateData={mateData}/>
                     <QuestMatePhotoChallenge
                       onPhotoSubmission={(uri) => handlePhotoSubmission(uri)}
+                      takenPhoto={photoTaken}
+                      photoUri={photo}
                     />
                     <QuestMateFactChallenge
                       onSubmitFact={(answer) => handleFactSubmission(answer)}
+                      fetchedQuestion={question}
+                      fetchedAnswer={answer}
+                      fetchedSubmissionState={hasSubmitted}
+                      fetchedAnswerState={noAnswer}
                     />
                     <QuestMateSubmit
-                      hasPhotoTaken={isPhotoTaken}
+                      hasPhotoTaken={photoTaken}
                       hasAnswer={isFactAnswered}
                       onSubmitChallenge={handleChallengeSubmit}
                     />

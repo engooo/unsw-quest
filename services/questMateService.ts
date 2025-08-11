@@ -381,8 +381,14 @@ export const hasOptedInForWeek = async (): Promise<boolean> => {
     const data = weekDocSnap.data();
     const queue = data.waitingQueue || [];
     const isInQueue = queue.includes(user.uid);
-    const matches = data.matches || [];
-    const isInMatches = matches.includes(user.uid);
+    // const matches = data.matches || [];
+    // const isInMatches = matches.includes(user.uid);
+
+    const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+    const matchSnap = await getDoc(matchRef);
+    const isInMatches = matchSnap.exists()
+
+    console.log('isInQueue:', isInQueue, 'isInMatches:', isInMatches);
     return isInQueue || isInMatches;
   }
 
