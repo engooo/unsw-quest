@@ -3,6 +3,7 @@ import { Button, ButtonText } from '@/components/library/ui/button';
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { addEventForCurrentUser } from '@/services/userService';
 import { Event } from '@/types/Event';
 import formatDateTime from '@/utils/formatDateTime';
@@ -23,6 +24,7 @@ const EventCard: React.FC<EventCardProps> = ({
   onAttend,
 }) => {
   const [isAttending, setIsAttending] = useState(false);
+  const { colors } = useThemeScheme();
 
   const handleAttend = async () => {
     if (!event.id) return;
@@ -44,7 +46,9 @@ const EventCard: React.FC<EventCardProps> = ({
         <VStack className="gap-2">
           <HStack className="justify-between items-start">
             <Text className="text-lg font-bold text-gray-900 flex-1">{event.title}</Text>
-            <Text className="text-sm font-semibold text-yellow-400 ml-2">+{event.reward} pts</Text>
+            <Text className="text-sm font-semibold ml-2" style={{ color: colors.accent }}>
+              +{event.reward} pts
+            </Text>
           </HStack>
           <Text className="text-sm text-gray-600 leading-5">{event.description}</Text>
         </VStack>
@@ -66,10 +70,10 @@ const EventCard: React.FC<EventCardProps> = ({
             <Button
               onPress={handleAttend}
               size="sm"
-              className="bg-green-600"
+              style={{ backgroundColor: colors.primary }}
               disabled={isAttending}
             >
-              <ButtonText className="text-white">
+              <ButtonText className="text-black">
                 {isAttending ? 'Joining...' : 'Attend'}
               </ButtonText>
             </Button>

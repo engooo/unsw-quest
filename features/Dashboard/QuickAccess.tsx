@@ -13,7 +13,7 @@ type QuickCardProps = QuickAccessItem & { onPress: () => void };
 
 const QuickAccessCard: React.FC<QuickCardProps> = ({ label, description, icon, onPress }) => (
   <Pressable
-    className="flex-1 bg-white rounded-2xl p-4 items-center justify-center shadow-sm"
+    className="flex-1 bg-gray-50 rounded-2xl p-4 items-center justify-center shadow-sm"
     onPress={onPress}
   >
     {icon}

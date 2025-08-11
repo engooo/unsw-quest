@@ -8,11 +8,11 @@ import { Button, ButtonText } from '@/components/library/ui/button';
 import {
   Modal,
   ModalBackdrop,
-  ModalContent,
-  ModalHeader,
   ModalBody,
-  ModalFooter,
   ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
 } from '@/components/library/ui/modal';
 import {
   Icon,
@@ -22,6 +22,7 @@ import {
   CloseIcon,
   StarIcon,
 } from '@/components/library/ui/icon';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Event } from '@/types/Event';
 
 interface EventDetailsModalProps {
@@ -31,6 +32,8 @@ interface EventDetailsModalProps {
 }
 
 const EventDetailsModal: React.FC<EventDetailsModalProps> = ({ isOpen, onClose, event }) => {
+  const { colors } = useThemeScheme();
+
   if (!event) return null;
 
   const formatFullDate = (date: Date) => {
@@ -130,9 +133,11 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({ isOpen, onClose, 
                 <VStack className="gap-3">
                   <Text className="text-lg font-semibold text-gray-900">Rewards</Text>
                   <HStack className="items-center gap-3">
-                    <Icon as={StarIcon} size="md" className="text-yellow-500" />
+                    <Icon as={StarIcon} size="md" style={{ color: colors.accent }} />
                     <Text className="text-base text-gray-700">
-                      <Text className="font-semibold text-yellow-500">{event.reward} points</Text>{' '}
+                      <Text className="font-semibold" style={{ color: colors.accent }}>
+                        {event.reward} points
+                      </Text>{' '}
                       for attending this event
                     </Text>
                   </HStack>

@@ -3,6 +3,8 @@ import { Box } from '@/components/library/ui/box';
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
+
 import { getUpcomingEvents } from '@/services/eventService';
 import { getCurrentUserAllTasks, getCurrentUserQuestPoints } from '@/services/userService';
 import { Event } from '@/types/Event';
@@ -16,18 +18,9 @@ import PendingTaskCard from './PendingTaskCard';
 import QuickAccessCard, { QuickAccessItem } from './QuickAccess';
 import StatCard from './StatCard';
 
-const formatEventDateTime = (date: Date): string => {
-  return date.toLocaleDateString('en-AU', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-};
-
 export const DashboardScreen: React.FC = () => {
   const router = useRouter();
+  const { colors } = useThemeScheme(); // Add theme scheme hook
   const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
@@ -59,8 +52,8 @@ export const DashboardScreen: React.FC = () => {
       label: 'Games',
       description: 'Play minigames',
       icon: (
-        <Box className="bg-yellow-200 rounded-md p-2">
-          <Ionicons name="game-controller" size={24} color="black" />
+        <Box className="rounded-md p-2" style={{ backgroundColor: colors.secondary }}>
+          <Ionicons name="game-controller" size={24} color={colors.text} />
         </Box>
       ),
       route: 'gameshub',
@@ -69,8 +62,8 @@ export const DashboardScreen: React.FC = () => {
       label: 'Map',
       description: 'Explore campus',
       icon: (
-        <Box className="bg-yellow-200 rounded-md p-2">
-          <Ionicons name="map" size={24} color="black" />
+        <Box className="rounded-md p-2" style={{ backgroundColor: colors.secondary }}>
+          <Ionicons name="map" size={24} color={colors.text} />
         </Box>
       ),
       route: 'map',
@@ -79,8 +72,8 @@ export const DashboardScreen: React.FC = () => {
       label: 'Resources',
       description: 'Access study materials',
       icon: (
-        <Box className="bg-yellow-200 rounded-md p-2">
-          <Ionicons name="book" size={24} color="black" />
+        <Box className="rounded-md p-2" style={{ backgroundColor: colors.secondary }}>
+          <Ionicons name="book" size={24} color={colors.text} />
         </Box>
       ),
       route: 'resources',
@@ -89,8 +82,8 @@ export const DashboardScreen: React.FC = () => {
       label: 'Leaderboard',
       description: 'View rankings',
       icon: (
-        <Box className="bg-yellow-200 rounded-md p-2">
-          <Ionicons name="trophy" size={24} color="black" />
+        <Box className="rounded-md p-2" style={{ backgroundColor: colors.secondary }}>
+          <Ionicons name="trophy" size={24} color={colors.text} />
         </Box>
       ),
       route: 'leaderboard',
@@ -147,8 +140,8 @@ export const DashboardScreen: React.FC = () => {
             .map((event: Event) => (
               <EventTile
                 key={event.id || event.title}
-                title={event.title}
-                time={formatEventDateTime(event.date)}
+                event={event}
+                onPress={() => router.push('events')}
               />
             ))
         ) : (
