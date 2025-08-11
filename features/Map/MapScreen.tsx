@@ -1,6 +1,6 @@
 import { PointActivity } from '@/constants/pointActivity';
-import buildingInfo from '@/assets/mapdata/buildingInfo.json';
-import buildingData from '@/assets/mapdata/locations.json';
+import buildingInfo from '@/assets/data/buildingInfo.json';
+import buildingData from '@/assets/data/locations.json';
 import {
   addCurrentUserBadges,
   addCurrentUserPoints,
