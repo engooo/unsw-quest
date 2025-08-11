@@ -1,4 +1,4 @@
-import EventsScreen from '@/app/screens/Events/EventsScreen';
+import EventsScreen from '@/features/Events/EventsScreen';
 
 const EventsTab = () => <EventsScreen />;
 

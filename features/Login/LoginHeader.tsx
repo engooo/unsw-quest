@@ -1,0 +1,40 @@
+import React from 'react';
+import { Image } from 'react-native';
+import { Box } from '@/components/library/ui/box';
+import { VStack } from '@/components/library/ui/vstack';
+import { Text } from '@/components/library/ui/text';
+import { Heading } from '@/components/library/ui/heading';
+import LoginCharacters from '@/assets/images/login-characters.svg';
+
+export default function LoginHeader() {
+  return (
+    <>
+      {/* Logo Section  */}
+      <Box className="items-center">
+        <Image
+          source={require('@/assets/images/unsw-logo.png')}
+          style={{ width: 150, height: 58 }}
+          resizeMode="contain"
+        />
+      </Box>
+      {/* Welcome Section  */}
+      <VStack space="xs" className="items-center">
+        <Heading size="xl" className="text-black text-center font-bold">
+          Welcome to UNSW Quest!
+        </Heading>
+        <Text size="md" className="text-black font-semibold text-center">
+          Your College Life —Levelled up!
+        </Text>
+        <Text size="xs" className="text-gray-600 text-left leading-4 -mb-2.5 -ml-2.5 -mr-3.5">
+          Track your academic progress, complete College tasks, and explore campus to earn badges.
+          Compete with friends and climb the leaderboard — all while staying on top of your events!
+        </Text>
+      </VStack>
+
+      {/* Illustration */}
+      <Box className="items-center z-10">
+        <LoginCharacters className="w-30 h-25" />
+      </Box>
+    </>
+  );
+}

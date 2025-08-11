@@ -1,4 +1,4 @@
-import GamesHubScreen from '@/app/screens/GamesHub/GamesHubSceen';
+import GamesHubScreen from '@/features/GamesHub/GamesHubSceen';
 
 const GamesHubTab = () => <GamesHubScreen />;
 

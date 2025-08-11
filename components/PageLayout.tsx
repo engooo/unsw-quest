@@ -1,6 +1,6 @@
-import { Heading } from '@/components/ui/heading';
-import { HStack } from '@/components/ui/hstack';
-import { VStack } from '@/components/ui/vstack';
+import { Heading } from '@/components/library/ui/heading';
+import { HStack } from '@/components/library/ui/hstack';
+import { VStack } from '@/components/library/ui/vstack';
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
