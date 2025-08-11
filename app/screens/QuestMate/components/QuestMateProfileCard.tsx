@@ -1,9 +1,11 @@
 import { View, Text, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { QuestMateProfile } from '@/types/QuestMateProfile';
 
 type QuestMateProfileCardProps = {
-  mateData?: any; 
+  mateData?: QuestMateProfile; 
 };
+
 const QuestMateProfileCard = ({mateData} : QuestMateProfileCardProps) => {
   return (
     <>

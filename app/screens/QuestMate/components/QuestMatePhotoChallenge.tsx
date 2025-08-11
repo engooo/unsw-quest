@@ -20,13 +20,13 @@ const QuestMatePhotoChallenge = ({
   const [photo, setPhoto] = useState<string | null>(photoUri);
   const [photoTaken, setPhotoTaken] = useState(takenPhoto);
   const isRealDevice = Device.isDevice && Platform.OS !== 'web';
-
+  
   const takePhoto = async () => {
     console.log('Taking photo...');
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (!permissionResult.granted) {
       Alert.alert('Permission to access camera is required!');
-      return;
+      return;  
     }
 
     const result = isRealDevice
