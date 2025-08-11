@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Image, Platform } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/library/ui/button';
-import * as ImagePicker from 'expo-image-picker';
+import { useAlerts } from '@/hooks/useAlerts';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from '@/services/questMateService';
 import { getUserId } from '@/services/userService';
+import { Ionicons } from '@expo/vector-icons';
 import * as Device from 'expo-device';
-import { useAlerts } from '@/hooks/useAlerts';
+import * as ImagePicker from 'expo-image-picker';
+import { useEffect, useState } from 'react';
+import { Image, Platform, Text, TouchableOpacity, View } from 'react-native';
 
 type QuestMatePhotoChallengeProps = {
   onPhotoSubmission: (uri: string) => void;
@@ -16,6 +17,7 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
   const [photoTaken, setPhotoTaken] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
   const isRealDevice = Device.isDevice && Platform.OS !== 'web';
+  const { colors } = useThemeScheme();
 
   const { showError } = useAlerts();
 
@@ -113,7 +115,9 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
             >
               <Ionicons name="camera-outline" size={40} color="white" />
               <Text className="text-white mt-3">Take a photo together with</Text>
-              <Text className="text-yellow-300 font-bold">Clancy the Lion!</Text>
+              <Text className="font-bold" style={{ color: colors.accent }}>
+                Clancy the Lion!
+              </Text>
             </TouchableOpacity>
             <Button
               onPress={takePhoto}

@@ -1,5 +1,6 @@
 import { Alert, AlertIcon, AlertText } from '@/components/library/ui/alert';
 import { AlertCircleIcon, StarIcon } from '@/components/library/ui/icon';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import React from 'react';
 
 interface QuestAlertProps {
@@ -8,17 +9,32 @@ interface QuestAlertProps {
   className?: string;
 }
 
-const QuestAlert: React.FC<QuestAlertProps> = ({ type, message, className }) => {
+const QuestAlert: React.FC<QuestAlertProps> = ({ type, message, className = '' }) => {
   const isSuccess = type === 'success';
+  const { colors } = useThemeScheme();
 
   return (
     <Alert
       action={isSuccess ? 'warning' : 'error'}
       variant="solid"
-      className={`${className} ${isSuccess ? 'bg-yellow-200' : ''}`}
+      className={className}
+      style={{
+        backgroundColor: isSuccess ? colors.secondary : colors.errorBackground,
+      }}
     >
-      <AlertIcon as={isSuccess ? StarIcon : AlertCircleIcon} />
-      <AlertText className={isSuccess ? 'text-yellow-600' : ''}>{message}</AlertText>
+      <AlertIcon
+        as={isSuccess ? StarIcon : AlertCircleIcon}
+        style={{
+          color: isSuccess ? colors.accent : colors.error,
+        }}
+      />
+      <AlertText
+        style={{
+          color: isSuccess ? colors.accent : colors.error,
+        }}
+      >
+        {message}
+      </AlertText>
     </Alert>
   );
 };

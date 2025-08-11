@@ -1,3 +1,4 @@
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Modal, TouchableOpacity, View } from 'react-native';
 import LocationData from '@/constants/LocationData';
 import { Text } from '@/components/library/ui/text';
@@ -16,6 +17,8 @@ interface RewardModalProps {
 }
 
 const RewardModal = ({ showRewardModal, setShowRewardModal, rewardData }: RewardModalProps) => {
+  const { colors } = useThemeScheme();
+
   return (
     <Modal
       visible={showRewardModal}
@@ -45,24 +48,27 @@ const RewardModal = ({ showRewardModal, setShowRewardModal, rewardData }: Reward
               </Text>
             </View>
           )}
-          <View className="bg-yellow-50 rounded-xl p-4 mb-6 w-full">
+          <View
+            className="rounded-xl p-4 mb-6 w-full"
+            style={{ backgroundColor: colors.secondary }}
+          >
             <Text className="text-center text-gray-700 text-base mb-2">Points Earned:</Text>
             {rewardData?.isAllUnlocked ? (
               <View>
-                <Text className="text-center text-yellow-600 font-semibold">
+                <Text className="text-center font-semibold" style={{ color: colors.accent }}>
                   Building unlock: +{rewardData.basePoints}
                 </Text>
-                <Text className="text-center text-yellow-600 font-semibold">
+                <Text className="text-center font-semibold" style={{ color: colors.accent }}>
                   Completion bonus: +{rewardData.bonusPoints}
                 </Text>
-                <View className="border-t border-yellow-200 mt-2 pt-2">
-                  <Text className="text-center text-3xl font-bold text-yellow-600">
+                <View className="border-t mt-2 pt-2" style={{ borderColor: colors.primary }}>
+                  <Text className="text-center text-3xl font-bold" style={{ color: colors.accent }}>
                     +{rewardData.points} Total
                   </Text>
                 </View>
               </View>
             ) : (
-              <Text className="text-center text-3xl font-bold text-yellow-600">
+              <Text className="text-center text-3xl font-bold" style={{ color: colors.accent }}>
                 +{rewardData?.points}
               </Text>
             )}

@@ -2,10 +2,10 @@ import LoginForm from '@/features/Login/LoginForm';
 import LoginHeader from '@/features/Login/LoginHeader';
 import { Card } from '@/components/library/ui/card';
 import { VStack } from '@/components/library/ui/vstack';
+import { PageLayout } from '@/components/PageLayout';
 import { auth } from '@/firebaseConfig';
 import { useAlerts } from '@/hooks/useAlerts';
 import { handleAuthError } from '@/utils/authErrorMessages';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react';
@@ -44,12 +44,12 @@ const LoginScreen = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
-    >
-      <LinearGradient colors={['#B0AF67', '#FFFDC2']} style={{ flex: 1 }}>
+    <PageLayout showScrollView={false}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      >
         <ScrollView
           contentContainerStyle={{
             flexGrow: 1,
@@ -59,7 +59,7 @@ const LoginScreen = () => {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Card size="lg" variant="elevated" className="bg-white rounded-3xl shadow-2xl">
+          <Card size="lg" variant="ghost" className="bg-white rounded-3xl shadow-lg">
             <VStack space="md" className="p-6">
               <LoginHeader />
               <LoginForm
@@ -76,8 +76,8 @@ const LoginScreen = () => {
             </VStack>
           </Card>
         </ScrollView>
-      </LinearGradient>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </PageLayout>
   );
 };
 

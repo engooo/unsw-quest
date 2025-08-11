@@ -1,19 +1,18 @@
 import { HapticTab } from '@/components/library/HapticTab';
 import TabBarBackground from '@/components/library/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { Platform } from 'react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { colors } = useThemeScheme();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: colors.accent,
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
