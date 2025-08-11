@@ -39,12 +39,15 @@ import {
 } from '@/services/userService';
 import UploadAvatarButton from '@/components/UploadAvatarButton';
 import { Image } from '@/components/library/ui/image';
+import { useAlerts } from '@/hooks/useAlerts';
 
 type EditProfileButtonProps = {
   onSave: () => void;
 };
 
 const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
+  const { showError } = useAlerts();
+
   const [showModal, setShowModal] = React.useState(false);
   const [newName, setNewName] = useState('');
   const [selectedCollege, setSelectedCollege] = useState('');
@@ -71,6 +74,10 @@ const EditProfileButton: React.FC<EditProfileButtonProps> = ({ onSave }) => {
         await setCurrentUserAvatarUrl(url);
       }
 
+      if (newName === '') {
+        showError('You cannot have an empty name.');
+        return;
+      }
       if (newName.trim()) await setCurrentUserName(newName);
       if (selectedCollege.trim()) await setCurrentUserCollege(selectedCollege);
 

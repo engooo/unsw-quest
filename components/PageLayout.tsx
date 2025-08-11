@@ -3,7 +3,7 @@ import { HStack } from '@/components/library/ui/hstack';
 import { VStack } from '@/components/library/ui/vstack';
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface PageLayoutProps {
@@ -41,7 +41,8 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
       {(headerLeft || title) && (
         <HStack className="items-center mb-4 space-x-2">
           {headerLeft && headerLeft}
-          {title && <Heading>{title}</Heading>}
+          {title && <Heading className="ml-2">{title}</Heading>}
+          {headerRight && <View className="ml-auto">{headerRight}</View>}
         </HStack>
       )}
       {children}
