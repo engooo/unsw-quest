@@ -31,6 +31,7 @@ import { collegeList } from '@/constants/CollegeList';
 import { createEvent } from '@/services/eventService';
 import { College } from '@/types/College';
 import { Event } from '@/types/Event';
+import { formatDateTime } from '@/utils/dateUtils';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { ChevronDownIcon, XIcon } from 'lucide-react-native';
 import React, { useState } from 'react';
@@ -203,7 +204,7 @@ const CreateEventModal: React.FC<CreateEventModalProps> = ({
                   isReadOnly
                   className={`border ${errors.datetime ? 'border-red-500' : 'border-gray-300'}`}
                 >
-                  <InputField value={selectedDate.toLocaleString()} editable={false} />
+                  <InputField value={formatDateTime(selectedDate)} editable={false} />
                 </Input>
               </Pressable>
               {errors.datetime && <Text className="text-sm text-red-500">{errors.datetime}</Text>}

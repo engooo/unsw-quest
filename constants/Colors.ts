@@ -33,13 +33,14 @@ export const SCHEME_PALETTES: Record<Scheme, string[]> = {
   ocean: ['#F5FAFF', '#E7F2FF', '#D6ECFF'], // cool (default)
 };
 
-// Scheme-specific colors that adapt to the chosen palette
 export const SCHEME_COLORS: Record<
   Scheme,
   {
     primary: string;
     secondary: string;
     accent: string;
+    alternate: string;
+    alternateLight: string;
     text: string;
     textSecondary: string;
     overlay: string;
@@ -53,6 +54,8 @@ export const SCHEME_COLORS: Record<
     primary: '#FFE299',
     secondary: '#FFF1C9',
     accent: '#FF8C42',
+    alternate: '#4F46E5',
+    alternateLight: '#EEF2FF',
     text: '#5D4E37',
     textSecondary: '#8B7355',
     overlay: 'rgba(255, 249, 241, 0.9)',
@@ -65,6 +68,8 @@ export const SCHEME_COLORS: Record<
     primary: '#D6ECFF',
     secondary: '#E7F2FF',
     accent: '#4A90E2',
+    alternate: '#4F46E5',
+    alternateLight: '#EEF2FF',
     text: '#1F2937',
     textSecondary: '#6B7280',
     overlay: 'rgba(245, 250, 255, 0.9)',

@@ -1,6 +1,7 @@
 import resourcesData from '@/assets/data/resources.json';
 import { IconSymbol } from '@/components/library/ui/IconSymbol';
 import { PageLayout } from '@/components/PageLayout';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
 import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -9,6 +10,7 @@ import { ResourceCard } from './ResourceCard';
 export default function ResourcesScreen() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchText, setSearchText] = useState('');
+  const { colors } = useThemeScheme();
 
   const filters = ['All', 'Study Help', 'Wellbeing Support', 'Career Advice'];
 
@@ -66,17 +68,18 @@ export default function ResourcesScreen() {
             {filters.map((filter) => (
               <TouchableOpacity
                 key={filter}
-                className={`px-5 py-3 rounded-full mr-3 shadow-sm mb-1 ${
-                  activeFilter === filter
-                    ? 'bg-indigo-600 shadow-indigo-600/25'
-                    : 'bg-white/80 shadow-black/6'
-                }`}
+                className="px-5 py-3 rounded-full mr-3 shadow-sm mb-1"
+                style={{
+                  backgroundColor:
+                    activeFilter === filter ? colors.alternate : 'rgba(255, 255, 255, 0.8)',
+                }}
                 onPress={() => setActiveFilter(filter)}
               >
                 <Text
-                  className={`text-sm font-semibold tracking-wide ${
-                    activeFilter === filter ? 'text-white' : 'text-gray-500'
-                  }`}
+                  className="text-sm font-semibold tracking-wide"
+                  style={{
+                    color: activeFilter === filter ? 'white' : '#6B7280',
+                  }}
                 >
                   {filter}
                 </Text>

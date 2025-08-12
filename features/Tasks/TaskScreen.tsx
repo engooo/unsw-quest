@@ -39,6 +39,7 @@ import {
 } from '@/services/userService';
 import { SubscribedQuestChallenge } from '@/types/QuestChallenge';
 import { Task } from '@/types/Task';
+import { formatDateTime } from '@/utils/dateUtils';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useFocusEffect } from 'expo-router';
 import { Timestamp } from 'firebase/firestore';
@@ -243,7 +244,7 @@ const TaskScreen = () => {
               </Checkbox>
               <Pressable onPress={() => setShowDatePicker(true)}>
                 <Input pointerEvents="none" isReadOnly>
-                  <InputField value={dueDate.toLocaleString()} editable={false} />
+                  <InputField value={formatDateTime(dueDate)} editable={false} />
                 </Input>
               </Pressable>
               {showDatePicker && (
