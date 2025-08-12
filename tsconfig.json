@@ -9,6 +9,6 @@
       "tailwind-variants/dist/config": ["./node_modules/tailwind-variants/dist/config"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", "nativewind-env.d.ts"],
+  "include": ["**/*.ts", "**/*.tsx", "nativewind-env.d.ts", "jest", "@testing-library/jest-native"],
   "exclude": ["node_modules", "functions", "./components"]
 }

@@ -12,7 +12,6 @@ module.exports = defineConfig([
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-var-requires': 'off',
-      
     },
     languageOptions: {
       globals: {
