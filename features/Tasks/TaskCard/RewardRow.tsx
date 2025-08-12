@@ -1,4 +1,4 @@
-import BadgePill from '@/components/BadgePill';
+import BadgePill from '@/components/Pill/BadgePill';
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { Ionicons } from '@expo/vector-icons';

@@ -1,6 +1,6 @@
-import BadgePill from '@/components/BadgePill';
 import LogoutButton from '@/components/LogoutButton';
 import { PageLayout } from '@/components/PageLayout';
+import BadgePill from '@/components/Pill/BadgePill';
 import QuestAvatar from '@/components/QuestAvatar';
 import { Box } from '@/components/library/ui/box';
 import { HStack } from '@/components/library/ui/hstack';

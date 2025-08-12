@@ -1,4 +1,4 @@
-import TagPill from '@/components/TagPill';
+import TagPill from '@/components/Pill/TagPill';
 import { HStack } from '@/components/library/ui/hstack';
 import { Pressable } from '@/components/library/ui/pressable';
 import { Text } from '@/components/library/ui/text';
