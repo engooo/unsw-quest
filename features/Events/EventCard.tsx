@@ -3,12 +3,12 @@ import { Button, ButtonText } from '@/components/library/ui/button';
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
+import TagPill from '@/components/Pill/TagPill';
 import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { addEventForCurrentUser } from '@/services/userService';
 import { Event } from '@/types/Event';
 import formatDateTime from '@/utils/formatDateTime';
 import React, { useState } from 'react';
-import TagPill from '@/components/TagPill';
 
 interface EventCardProps {
   event: Event;

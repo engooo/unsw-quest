@@ -1,3 +1,5 @@
+import FilterButton from '@/components/Filter/TagFilter/TagFilterButton';
+import FilterStatusBar from '@/components/Filter/TagFilter/TagFilterStatusBar';
 import { Button, ButtonText } from '@/components/library/ui/button';
 import {
   Checkbox,
@@ -24,6 +26,7 @@ import { PageLayout } from '@/components/PageLayout';
 import StreakCard from '@/components/StreakCard';
 import Tabs, { Tab } from '@/components/Tabs';
 import { AllTaskTagType } from '@/config/taskTags';
+import TaskTagFilter from '@/features/Tasks/TaskTagFilter';
 import TaskTagSelector from '@/features/Tasks/TaskTagSelector';
 import { useAlerts } from '@/hooks/useAlerts';
 import { getAllQuestChallenges } from '@/services/questChallengeService';
@@ -55,6 +58,10 @@ const TaskScreen = () => {
   const [allQuestChallenges, setAllQuestChallenges] = useState<Task[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [streakRefreshTrigger, setStreakRefreshTrigger] = useState(0);
+
+  // Filter state
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [selectedFilterTags, setSelectedFilterTags] = useState<AllTaskTagType[]>([]);
 
   // Form state
   const [title, setTitle] = useState('');
@@ -130,13 +137,25 @@ const TaskScreen = () => {
   const upcomingTasks = allTasks.filter((t) => !t.complete);
   const completedTasks = allTasks.filter((t) => t.complete);
 
+  // Apply tag filtering
+  const filterTasksByTags = (tasks: Task[]) => {
+    if (selectedFilterTags.length === 0) return tasks;
+    return tasks.filter((task) =>
+      task.tags?.some((tag) => selectedFilterTags.includes(tag as AllTaskTagType)),
+    );
+  };
+
+  const filteredUpcomingTasks = filterTasksByTags(upcomingTasks);
+  const filteredCompletedTasks = filterTasksByTags(completedTasks);
+  const filteredQuestChallenges = filterTasksByTags(allQuestChallenges);
+
   const tabs: Tab[] = [
     {
       title: 'Upcoming',
-      count: upcomingTasks.length,
+      count: filteredUpcomingTasks.length,
       content: (
         <UpcomingTasksList
-          tasks={upcomingTasks}
+          tasks={filteredUpcomingTasks}
           onRefresh={fetchTasks}
           onStreakRefresh={refreshStreak}
         />
@@ -144,10 +163,10 @@ const TaskScreen = () => {
     },
     {
       title: 'Quest Challenges',
-      count: allQuestChallenges.length,
+      count: filteredQuestChallenges.length,
       content: (
         <QuestChallengesList
-          allQuests={allQuestChallenges}
+          allQuests={filteredQuestChallenges}
           subscribedQuestChallenges={subscribedQuestChallenges}
           onRefresh={fetchTasks}
         />
@@ -155,8 +174,8 @@ const TaskScreen = () => {
     },
     {
       title: 'Completed',
-      count: completedTasks.length,
-      content: <CompletedTasksList tasks={completedTasks} onRefresh={fetchTasks} />,
+      count: filteredCompletedTasks.length,
+      content: <CompletedTasksList tasks={filteredCompletedTasks} onRefresh={fetchTasks} />,
     },
   ];
 
@@ -164,9 +183,15 @@ const TaskScreen = () => {
     <PageLayout
       title="Tasks"
       headerRight={
-        <Pressable onPress={() => setShowModal(true)}>
-          <Icon as={AddIcon} size="xl" />
-        </Pressable>
+        <HStack className="items-center gap-3">
+          <FilterButton
+            onPress={() => setShowFilterModal(true)}
+            filterCount={selectedFilterTags.length}
+          />
+          <Pressable onPress={() => setShowModal(true)}>
+            <Icon as={AddIcon} size="xl" />
+          </Pressable>
+        </HStack>
       }
       showScrollView={false}
       contentClassName="flex-1 p-4"
@@ -174,6 +199,11 @@ const TaskScreen = () => {
       <VStack className="mb-4">
         <StreakCard refreshTrigger={streakRefreshTrigger} />
       </VStack>
+
+      <FilterStatusBar
+        filterCount={selectedFilterTags.length}
+        onClearFilters={() => setSelectedFilterTags([])}
+      />
 
       <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
         <ModalBackdrop />
@@ -243,6 +273,13 @@ const TaskScreen = () => {
           </ModalFooter>
         </ModalContent>
       </Modal>
+
+      <TaskTagFilter
+        selectedTags={selectedFilterTags}
+        onTagsChange={setSelectedFilterTags}
+        isOpen={showFilterModal}
+        onClose={() => setShowFilterModal(false)}
+      />
 
       <Tabs tabs={tabs} defaultTab="Upcoming" showCounts={true} />
     </PageLayout>

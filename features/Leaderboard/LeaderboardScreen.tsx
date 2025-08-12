@@ -1,6 +1,6 @@
-import ActivityFilterComponent, { ActivityFilter } from '@/components/ActivityFilter';
+import ActivityFilterComponent, { ActivityFilter } from '@/components/Filter/ActivityFilter';
 import Tabs from '@/components/Tabs';
-import TimeFilterComponent, { TimeFilter } from '@/components/TimeFilter';
+import TimeFilterComponent, { TimeFilter } from '@/components/Filter/TimeFilter';
 import { PageLayout } from '@/components/PageLayout';
 import { Text } from '@/components/library/ui/text';
 import { collegeList } from '@/constants/CollegeList';

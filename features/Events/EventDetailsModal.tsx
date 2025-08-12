@@ -19,7 +19,7 @@ import {
 } from '@/components/library/ui/modal';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
-import TagPill from '@/components/TagPill';
+import TagPill from '@/components/Pill/TagPill';
 import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Event } from '@/types/Event';
 import React from 'react';
