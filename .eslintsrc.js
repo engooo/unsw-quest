@@ -64,7 +64,7 @@ module.exports = {
       files: [
         '**/*.{test,spec}.{ts,tsx,js,jsx}',
         'jest.setup.{js,ts}',
-        '__mocks__/**/*.{js,ts,tsx}'
+        '__mocks__/**/*.{js,ts,tsx}',
       ],
       env: { jest: true },
       rules: {
