@@ -1,8 +1,9 @@
+import { Heading } from '@/components/library/ui/heading';
+import { Text } from '@/components/library/ui/text';
+import { BadgeType } from '@/config/badges';
+import LocationData from '@/constants/LocationData';
 import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { Modal, TouchableOpacity, View } from 'react-native';
-import LocationData from '@/constants/LocationData';
-import { Text } from '@/components/library/ui/text';
-import { Heading } from '@/components/library/ui/heading';
 
 interface RewardModalProps {
   showRewardModal: boolean;
@@ -42,7 +43,9 @@ const RewardModal = ({ showRewardModal, setShowRewardModal, rewardData }: Reward
               <Text className="text-center text-purple-800 font-bold text-lg mb-1">
                 🏆 Badge Earned!
               </Text>
-              <Text className="text-center text-purple-600 font-semibold">Christopher Colombo</Text>
+              <Text className="text-center text-purple-600 font-semibold">
+                {BadgeType.ChristopherColombo}
+              </Text>
               <Text className="text-center text-purple-500 text-sm mt-1">
                 Discovered all locations
               </Text>

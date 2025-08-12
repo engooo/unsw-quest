@@ -1,12 +1,8 @@
 // Tag type for UNSW Quest
 
-/**
- * TODO: Maybe Tag can be an enum of set values
- * Things to consider for this:
- *    - Can users create their own tags?
- *    - Do tags have any other properties?
- */
+import { AllEventTagType } from '@/config/eventTags';
+import { GlobalTagType } from '@/config/globalTags';
+import { AllTaskTagType } from '@/config/taskTags';
 
-export type Tag = string;
-
-export const exampleTag: Tag = 'exampleTag';
+// Union type for all possible tags
+export type Tag = AllEventTagType | AllTaskTagType | GlobalTagType;

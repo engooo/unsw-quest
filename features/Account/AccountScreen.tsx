@@ -1,7 +1,7 @@
+import BadgePill from '@/components/BadgePill';
 import LogoutButton from '@/components/LogoutButton';
-import QuestAvatar from '@/components/QuestAvatar';
-import RewardCard from '@/components/RewardCard';
 import { PageLayout } from '@/components/PageLayout';
+import QuestAvatar from '@/components/QuestAvatar';
 import { Box } from '@/components/library/ui/box';
 import { HStack } from '@/components/library/ui/hstack';
 import { Icon } from '@/components/library/ui/icon';
@@ -17,7 +17,6 @@ import {
   getCurrentUserQuestPoints,
 } from '@/services/userService';
 import { Badge } from '@/types/Badge';
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { UserIcon } from 'lucide-react-native';
 import React, { useCallback, useState } from 'react';
@@ -107,13 +106,12 @@ export const AccountScreen: React.FC = () => {
         <HStack className="flex-wrap justify-center" style={{ rowGap: 16, columnGap: 16 }}>
           {badges.map((badge: Badge, index: number) => (
             <Box key={index} style={{ width: '45%' }}>
-              <RewardCard
-                key={index}
-                icon={<Ionicons name={'shield'} size={24} color={'gold'} />}
-                name={badge}
-              />
+              <BadgePill badge={badge} size="large" />
             </Box>
           ))}
+          {badges.length === 0 && (
+            <Text className="text-gray-500 text-sm">No badges earned yet</Text>
+          )}
         </HStack>
       </VStack>
 

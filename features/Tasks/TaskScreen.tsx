@@ -1,6 +1,3 @@
-import { PageLayout } from '@/components/PageLayout';
-import StreakCard from '@/components/StreakCard';
-import Tabs, { Tab } from '@/components/Tabs';
 import { Button, ButtonText } from '@/components/library/ui/button';
 import {
   Checkbox,
@@ -23,6 +20,11 @@ import {
 } from '@/components/library/ui/modal';
 import { Pressable } from '@/components/library/ui/pressable';
 import { VStack } from '@/components/library/ui/vstack';
+import { PageLayout } from '@/components/PageLayout';
+import StreakCard from '@/components/StreakCard';
+import Tabs, { Tab } from '@/components/Tabs';
+import { AllTaskTagType } from '@/config/taskTags';
+import TaskTagSelector from '@/features/Tasks/TaskTagSelector';
 import { useAlerts } from '@/hooks/useAlerts';
 import { getAllQuestChallenges } from '@/services/questChallengeService';
 import { addSharedTask } from '@/services/sharedTaskService';
@@ -58,7 +60,7 @@ const TaskScreen = () => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [points, setPoints] = useState('');
-  const [tags, setTags] = useState('');
+  const [selectedTags, setSelectedTags] = useState<AllTaskTagType[]>([]);
   const [dueDate, setDueDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [isShared, setIsShared] = useState(false);
@@ -102,10 +104,7 @@ const TaskScreen = () => {
       title,
       description,
       points: parseInt(points, 10),
-      tags: tags
-        .split(',')
-        .map((tag) => tag.trim())
-        .filter((tag) => tag),
+      tags: selectedTags,
       dueDate: Timestamp.fromDate(dueDate),
       shared: isShared,
     };
@@ -122,7 +121,7 @@ const TaskScreen = () => {
     setTitle('');
     setDescription('');
     setPoints('');
-    setTags('');
+    setSelectedTags([]);
     setDueDate(new Date());
     setIsShared(false);
     fetchTasks();
@@ -197,13 +196,7 @@ const TaskScreen = () => {
                   onChangeText={setDescription}
                 />
               </Input>
-              <Input>
-                <InputField
-                  placeholder="Tags (comma-separated)"
-                  value={tags}
-                  onChangeText={setTags}
-                />
-              </Input>
+              <TaskTagSelector selectedTags={selectedTags} onTagsChange={setSelectedTags} />
               <Checkbox
                 size="md"
                 isInvalid={false}

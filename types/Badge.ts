@@ -1,6 +1,8 @@
 // Badge template for UNSW Quest
 
-// TODO: add icons for badges
-export type Badge = string;
+import { BadgeType } from '@/config/badges';
 
-export const exampleBadge: Badge = 'Example Badge';
+// Badges are now controlled by the BadgeType enum with configurable icons
+export type Badge = BadgeType;
+
+export const exampleBadge: Badge = BadgeType.FirstSteps;

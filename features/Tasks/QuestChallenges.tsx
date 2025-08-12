@@ -19,7 +19,11 @@ const QuestChallengesList: React.FC<QuestChallengesListProps> = ({
   onRefresh,
 }) => {
   if (allQuests.length === 0) {
-    return <Text>No quest challenges available.</Text>;
+    return (
+      <Box className="flex-1 items-center py-20">
+        <Text className="text-lg text-gray-500 text-center">No quest challenges</Text>
+      </Box>
+    );
   }
 
   return (

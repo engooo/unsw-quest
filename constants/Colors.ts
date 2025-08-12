@@ -3,8 +3,6 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-import { Tag } from '@/types/Tag';
-
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
@@ -75,11 +73,4 @@ export const SCHEME_COLORS: Record<
     success: '#059669',
     successBackground: '#D1FAE5',
   },
-};
-
-// Tag colors that adapt to the current scheme
-// These will be replaced by scheme-aware colors in components
-export const TagColors: Record<Tag, string> = {
-  'Quest Challenge': 'scheme-secondary', // Will use scheme.secondary
-  'O-Week': 'scheme-primary', // Will use scheme.primary
 };
