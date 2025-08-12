@@ -1,8 +1,9 @@
+import { calculateStreakPoints, getMilestoneForStreak } from '@/config/streakRewards';
 import { auth, firestore } from '@/firebaseConfig';
 import { Badge } from '@/types/Badge';
-import { doc, getDoc, updateDoc, Timestamp } from 'firebase/firestore';
+import { areConsecutiveDays, isSameDay } from '@/utils/dateHelpers';
+import { doc, getDoc, Timestamp, updateDoc } from 'firebase/firestore';
 import { addCurrentUserBadges, addCurrentUserPoints, getCurrentUserAllTasks } from './userService';
-import { isSameDay, areConsecutiveDays } from '@/utils/dateHelpers';
 
 export interface StreakData {
   currentStreak: number;
@@ -161,16 +162,17 @@ const generateStreakReward = async (
   currentStreak: number,
   streakGoal: number,
 ): Promise<StreakReward> => {
-  const milestoneMultiplier = Math.floor(currentStreak / streakGoal);
-  const basePoints = 50;
-  const bonusPoints = basePoints * milestoneMultiplier;
+  const bonusPoints = calculateStreakPoints(currentStreak, streakGoal);
+  const milestone = getMilestoneForStreak(currentStreak);
 
   const badges: Badge[] = [];
   let message = `Congratulations! You've completed ${currentStreak} days in a row!`;
 
-  if (currentStreak === 5) {
-    badges.push('Streak Starter');
-    message += " You've earned the Streak Starter badge!";
+  if (milestone?.badge) {
+    badges.push(milestone.badge);
+    if (milestone.message) {
+      message += ` ${milestone.message}`;
+    }
   }
 
   await addCurrentUserPoints(bonusPoints, 'Streak Reward');

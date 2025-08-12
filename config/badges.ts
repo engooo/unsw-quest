@@ -29,6 +29,7 @@ export enum BadgeType {
   NightOwlExpert = 'Night Owl Expert',
   ConsistencyChampion = 'Consistency Champion',
   InnovationIcon = 'Innovation Icon',
+  StreakStarter = 'Streak Starter',
 
   // Special badges
   EventMaestro = 'Event Maestro',
@@ -66,6 +67,7 @@ export const BADGE_CONFIG: Record<BadgeType, { icon: string; color: string }> = 
   [BadgeType.NightOwlExpert]: { icon: 'moon', color: '#B19CD9' },
   [BadgeType.ConsistencyChampion]: { icon: 'calendar-check', color: '#00CEC9' },
   [BadgeType.InnovationIcon]: { icon: 'lightbulb', color: '#81ECEC' },
+  [BadgeType.StreakStarter]: { icon: 'flame', color: '#FF6B35' },
 
   // Special badges
   [BadgeType.EventMaestro]: { icon: 'calendar-plus', color: '#DDA0DD' },
