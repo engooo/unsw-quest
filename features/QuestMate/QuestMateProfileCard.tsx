@@ -22,14 +22,13 @@ const QuestMateProfileCard = ({ mateData }: QuestMateProfileCardProps) => {
                 avatarUrl={mateData.avatarUrl ?? 'Loading avatar...'}
               />
             </View>
-            <View className="ml-4 flex-1">
-              <Text className="text-white text-xl font-bold">{mateData.name}</Text>
-              <View className="flex-row items-center gap-1">
+            <View className="ml-4 flex-1 items-cen">
+              <Text className="text-white text-xl font-semibold px-1">{mateData.name}</Text>
+              <View className="mt-2 self-start flex-row items-center rounded-full bg-white/10 px-2.5 py-1.5">
                 <Ionicons name="home" size={16} color="white" />
-                <Text className="text-white">{mateData.college}</Text>
-              </View>
-              <View className="flex-row items-center gap-1">
-                <Text className="text-white text-sm">1st year • Commerce</Text>
+                <Text className="text-white ml-1.5" numberOfLines={1}>
+                  {mateData.college}
+                </Text>
               </View>
             </View>
           </View>
