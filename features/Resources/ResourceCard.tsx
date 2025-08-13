@@ -1,8 +1,9 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, Linking } from 'react-native';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { ResourceCardProps, ResourceCategory } from '@/types/ResourceCardProps';
-import { ReadMoreText } from './ReadMoreText';
 import { Phone } from 'lucide-react-native';
+import React from 'react';
+import { Linking, Text, TouchableOpacity, View } from 'react-native';
+import { ReadMoreText } from './ReadMoreText';
 
 export const ResourceCard: React.FC<ResourceCardProps> = ({
   title,
@@ -11,6 +12,8 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
   category,
   phone,
 }) => {
+  const { colors } = useThemeScheme();
+
   const getCategoryInfo = (category: ResourceCategory) => {
     switch (category) {
       case ResourceCategory.Study:
@@ -51,18 +54,25 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         <View className="flex-row justify-end space-x-3 pt-2 gap-2">
           {phone && phone.trim() !== '' && (
             <TouchableOpacity
-              className="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3 flex-row items-center shadow-sm"
+              className="rounded-xl px-4 py-3 flex-row items-center shadow-sm border"
+              style={{
+                backgroundColor: colors.alternateLight,
+                borderColor: colors.alternate,
+              }}
               onPress={() => {
                 Linking.openURL(`tel:${phone}`);
               }}
             >
-              <Phone size={18} color="#4F46E5" />
+              <Phone size={18} color={colors.alternate} />
             </TouchableOpacity>
           )}
 
           {link && link.trim() !== '' && (
             <TouchableOpacity
-              className="bg-indigo-600 rounded-xl px-5 py-3 flex-row items-center space-x-2 shadow-lg shadow-indigo-600/25"
+              className="rounded-xl px-5 py-3 flex-row items-center space-x-2 shadow-lg"
+              style={{
+                backgroundColor: colors.alternate,
+              }}
               onPress={() => {
                 Linking.openURL(link);
               }}

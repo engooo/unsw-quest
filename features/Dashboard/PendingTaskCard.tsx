@@ -1,13 +1,13 @@
-import React from 'react';
 import { Box } from '@/components/library/ui/box';
+import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
-import { HStack } from '@/components/library/ui/hstack';
+import React from 'react';
 
-import { Timestamp } from 'firebase/firestore';
-import getDueDate from '@/utils/formatDueDate';
 import { Pressable } from '@/components/library/ui/pressable';
+import { formatRelativeDueDate } from '@/utils/dateUtils';
 import { useRouter } from 'expo-router';
+import { Timestamp } from 'firebase/firestore';
 
 export interface PendingTasksProps {
   title: string;
@@ -33,7 +33,7 @@ const PendingTaskCard: React.FC<PendingTasksProps> = ({ title, dueDate, points }
             size="sm"
             className={`${dueDate.toDate().getTime() < Date.now() ? 'text-red-500' : ''}`}
           >
-            {getDueDate(dueDate.toDate())}
+            {formatRelativeDueDate(dueDate.toDate())}
           </Text>
         </VStack>
       </Box>

@@ -2,7 +2,7 @@
  * Hook for managing color schemes that integrates with the existing theme system
  */
 
-import { APP_THEME } from '@/constants/AppTheme';
+import { APP_THEME } from '@/config/appTheme';
 import { Colors, SCHEME_COLORS, SCHEME_PALETTES } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
 

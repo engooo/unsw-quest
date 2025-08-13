@@ -4,6 +4,7 @@ import { Pressable } from '@/components/library/ui/pressable';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
 import { auth } from '@/firebaseConfig';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { User } from '@/types/User';
 import React, { useState } from 'react';
 import UserDetailsModal from './UserDetails/UserDetailsModal';
@@ -14,14 +15,16 @@ const LeaderboardRow: React.FC<{ user: User; rank: number; showCollege: boolean 
   showCollege,
 }) => {
   const [showUserModal, setShowUserModal] = useState(false);
+  const { colors } = useThemeScheme();
 
   return (
     <>
       <Pressable onPress={() => setShowUserModal(true)}>
         <HStack
-          className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between ${
-            user.id === auth.currentUser?.uid ? 'border-2 border-blue-500' : ''
-          }`}
+          className="bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between"
+          style={
+            user.id === auth.currentUser?.uid ? { borderWidth: 2, borderColor: colors.accent } : {}
+          }
         >
           <HStack className="items-center flex-1">
             <Text className="text-lg font-semibold w-6 text-right mr-3">{rank}</Text>
