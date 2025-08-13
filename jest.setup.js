@@ -1,3 +1,27 @@
+import { jest } from '@jest/globals';
+import 'react-native-gesture-handler/jestSetup';
+
+// Prevent Expo's winter runtime from throwing in Jest
+// (define before anything imports `expo`)
+Object.defineProperty(globalThis, '__ExpoImportMetaRegistry', {
+  value: { getValue: () => undefined },
+  writable: true,
+});
+
+// Stub out expo + modules (keeps deps from pulling in the winter runtime)
+jest.mock('expo', () => ({}));
+jest.mock('expo-modules-core', () => ({
+  NativeModulesProxy: {},
+  EventEmitter: function () {},
+}));
+
+// Mock @gluestack-ui components with simple React elements
+jest.mock('@gluestack-ui/pressable', () => ({
+  Pressable: 'Pressable',
+  createPressable: () => 'Pressable',
+}));
+
+// Mock React Native modules
 jest.mock('react-native-reanimated', () => {
   const Reanimated = require('react-native-reanimated/mock');
   Reanimated.default.call = () => {};
@@ -10,10 +34,102 @@ jest.mock('expo-router', () => ({
     replace: jest.fn(),
     back: jest.fn(),
   }),
-  useLocalSearchParams: () => ({}),
-  Link: ({ children, ...props }) => {
-    const { Text } = require('react-native');
-    return <Text {...props}>{children}</Text>;
+  useFocusEffect: jest.fn((callback) => {
+    // Call the callback immediately in tests
+    if (typeof callback === 'function') {
+      callback();
+    }
+  }),
+}));
+
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useFocusEffect: jest.fn((callback) => {
+    // Call the callback immediately in tests
+    if (typeof callback === 'function') {
+      callback();
+    }
+  }),
+}));
+
+jest.mock('@expo/vector-icons', () => ({
+  Ionicons: 'Ionicons',
+}));
+
+jest.mock('expo-haptics', () => ({
+  impactAsync: jest.fn(),
+  selectionAsync: jest.fn(),
+}));
+
+// Mock gluestack-ui components
+jest.mock('@gluestack-ui/nativewind-utils/tva', () => ({
+  tva: () => () => '',
+}));
+
+jest.mock('@gluestack-ui/nativewind-utils', () => ({
+  cssInterop: jest.fn(),
+}));
+
+jest.mock('nativewind', () => ({
+  cssInterop: jest.fn(),
+}));
+
+// Mock PageLayout component
+jest.mock('@/components/PageLayout', () => ({
+  PageLayout: 'View',
+}));
+
+// Mock UI library components
+jest.mock('@/components/library/ui/box', () => ({
+  Box: 'View',
+}));
+
+jest.mock('@/components/library/ui/text', () => ({
+  Text: 'Text',
+}));
+
+jest.mock('@/components/library/ui/vstack', () => ({
+  VStack: 'View',
+}));
+
+jest.mock('@/components/library/ui/hstack', () => ({
+  HStack: 'View',
+}));
+
+jest.mock('@/components/library/ui/pressable', () => ({
+  Pressable: 'Pressable',
+}));
+
+// Mock Firebase
+jest.mock('@/firebaseConfig', () => ({
+  auth: {
+    currentUser: {
+      uid: 'test-user-id',
+      email: 'test@example.com',
+    },
+  },
+  firestore: {},
+}));
+
+jest.mock('firebase/firestore', () => ({
+  collection: jest.fn(),
+  doc: jest.fn(),
+  getDoc: jest.fn(),
+  getDocs: jest.fn(),
+  query: jest.fn(),
+  where: jest.fn(),
+  orderBy: jest.fn(),
+  addDoc: jest.fn(),
+  updateDoc: jest.fn(),
+  deleteDoc: jest.fn(),
+  setDoc: jest.fn(),
+  Timestamp: {
+    now: () => ({ seconds: 1640995200, nanoseconds: 0 }),
+    fromDate: (date) => ({
+      seconds: Math.floor(date.getTime() / 1000),
+      nanoseconds: 0,
+      toDate: () => date,
+    }),
   },
 }));
 
@@ -30,17 +146,19 @@ jest.mock('expo-linking', () => ({
 }));
 
 jest.mock('react-native-safe-area-context', () => ({
-  SafeAreaView: ({ children, ...props }) => {
-    const { View } = require('react-native');
-    return <View {...props}>{children}</View>;
-  },
-  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  SafeAreaProvider: ({ children }) => children,
+  SafeAreaView: ({ children }) => children,
+  useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
 }));
 
 jest.mock('clsx', () => ({
   clsx: (...args) => args.filter(Boolean).join(' '),
 }));
 
+// Global test utilities
+global.__DEV__ = true;
+
+// Suppress console warnings in tests
 global.console = {
   ...console,
   warn: jest.fn(),
