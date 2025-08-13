@@ -88,6 +88,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
+    "@react-native/metro-config": "^0.80.2",
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "^13.2.2",
     "@types/jest": "^30.0.0",
@@ -114,6 +115,7 @@
     "react-native-svg-transformer": "^1.5.1",
     "react-test-renderer": "^19.0.0",
     "ts-jest": "^29.4.1",
+    "react-native-testing-library": "^6.0.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.3"
   },
