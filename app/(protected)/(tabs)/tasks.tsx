@@ -1,4 +1,4 @@
-import TaskScreen from '@/app/screens/Tasks/TaskScreen';
+import TaskScreen from '@/features/Tasks/TaskScreen';
 
 const TasksTab = () => <TaskScreen />;
 

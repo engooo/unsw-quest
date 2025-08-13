@@ -1,4 +1,4 @@
-import LoginScreen from './screens/Login/LoginScreen';
+import LoginScreen from '@/features/Login/LoginScreen';
 
 const LoginPage = () => <LoginScreen />;
 

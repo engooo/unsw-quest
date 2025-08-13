@@ -1,4 +1,4 @@
-import { firestore } from '../firebaseConfig';
+import { firestore } from '@/firebaseConfig';
 import { addDoc, collection } from 'firebase/firestore';
 
 // Question data for the QuestMate game

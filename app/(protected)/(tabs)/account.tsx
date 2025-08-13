@@ -1,4 +1,4 @@
-import { AccountScreen } from '@/app/screens/Account/AccountScreen';
+import { AccountScreen } from '@/features/Account/AccountScreen';
 
 const AccountTab = () => <AccountScreen />;
 

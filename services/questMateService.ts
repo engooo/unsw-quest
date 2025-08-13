@@ -33,7 +33,7 @@ export const saveFunFactAnswer = async (answer: string): Promise<void | null> =>
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
   await updateDoc(matchRef, {
-    'answer': answer
+    answer: answer,
   });
 };
 
@@ -50,7 +50,7 @@ export const fetchFunFactAnswer = async (): Promise<string | null> => {
 
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
-  const matchDoc = await getDoc(matchRef)
+  const matchDoc = await getDoc(matchRef);
   return matchDoc.data()?.answer || null;
 };
 
@@ -68,9 +68,9 @@ export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
 
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
-  const matchDoc = await getDoc(matchRef)
+  const matchDoc = await getDoc(matchRef);
   if (matchDoc.data()?.answer) {
-    return true
+    return true;
   }
   return false;
 };
@@ -136,10 +136,10 @@ export const fetchRandomQuestion = async (): Promise<string | null> => {
   const weekId = await getCurrentWeekId();
   const userDocRef = doc(firestore, 'users', user.uid);
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
-  const matchDoc = await getDoc(matchRef)
+  const matchDoc = await getDoc(matchRef);
   const question = matchDoc.data()?.question || null;
   if (question) {
-    return question
+    return question;
   }
 
   const questions = await fetchAllQuestions();
@@ -163,8 +163,8 @@ export const fetchRandomQuestion = async (): Promise<string | null> => {
   });
 
   await updateDoc(matchRef, {
-    'question': randomQuestion.text
-  })
+    question: randomQuestion.text,
+  });
 
   return randomQuestion.text;
 };
@@ -187,13 +187,12 @@ export const hasPhotoTakenToday = async (): Promise<boolean> => {
 
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
-  const matchDoc = await getDoc(matchRef)
+  const matchDoc = await getDoc(matchRef);
   if (matchDoc.data()?.photoUrl) {
-    return true
+    return true;
   } else {
-    return false
+    return false;
   }
-  
 };
 
 /**
@@ -209,8 +208,8 @@ export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  
-  const blob = await getBlobFromUri(uri)
+
+  const blob = await getBlobFromUri(uri);
   if (!blob) {
     throw new Error('Failed to convert image to Blob');
   }
@@ -220,12 +219,11 @@ export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
   await updateDoc(matchRef, {
-    'photoUrl': url
+    photoUrl: url,
   });
 
   return url;
 };
-
 
 /**
  * Fetches the URI of the photo the user took (if any).
@@ -241,8 +239,8 @@ export const fetchPhotoTaken = async (): Promise<string | null> => {
 
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
-  
-  const matchDoc = await getDoc(matchRef)
+
+  const matchDoc = await getDoc(matchRef);
   return matchDoc.data()?.photoUrl || null;
 };
 
@@ -347,7 +345,7 @@ export const getQuestMate = async () => {
  * @returns A promise that resolves once the opt-in flag is saved.
  */
 export const optInForWeek = async () => {
-  console.log('start of opt in week')
+  console.log('start of opt in week');
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
@@ -355,10 +353,14 @@ export const optInForWeek = async () => {
 
   const weekId = getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId);
-  await setDoc(matchRef, {
-    'waitingQueue': arrayUnion(user.uid)
-  }, { merge: true });
-  console.log('end of opt in week')
+  await setDoc(
+    matchRef,
+    {
+      waitingQueue: arrayUnion(user.uid),
+    },
+    { merge: true },
+  );
+  console.log('end of opt in week');
 };
 
 /**
@@ -386,7 +388,7 @@ export const hasOptedInForWeek = async (): Promise<boolean> => {
 
     const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
     const matchSnap = await getDoc(matchRef);
-    const isInMatches = matchSnap.exists()
+    const isInMatches = matchSnap.exists();
 
     console.log('isInQueue:', isInQueue, 'isInMatches:', isInMatches);
     return isInQueue || isInMatches;
@@ -409,8 +411,8 @@ export const markChallengeComplete = async (): Promise<void> => {
   const weekId = getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
   await updateDoc(matchRef, {
-    'completed': true
-  })
+    completed: true,
+  });
 };
 
 /**
@@ -428,18 +430,17 @@ export const hasCompletedChallenge = async (): Promise<boolean> => {
   const weekId = getCurrentWeekId();
   const userSnap = await getDoc(doc(firestore, 'questMateWeek', weekId, 'matches', user.uid));
 
-
   const data = userSnap.data()?.completed;
   if (data) {
-    return true
+    return true;
   } else {
-    return false
+    return false;
   }
 };
 
 /**
  * Retrieves the user's data from Firestore.
- * 
+ *
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves to the user's data.
  * @throws {Error} If the user does not exist in the database.
@@ -452,4 +453,4 @@ export const getUserData = async (userId: string) => {
   } else {
     throw new Error('User does not exist');
   }
-}
+};

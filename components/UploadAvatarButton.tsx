@@ -1,8 +1,9 @@
 import React, { ReactNode, useState } from 'react';
-import { ActivityIndicator, Alert } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { Button, ButtonText } from '@/components/ui/button';
+import { Button, ButtonText } from '@/components/library/ui/button';
 import { updateUserAvatar } from '@/services/userService';
+import { useAlerts } from '@/hooks/useAlerts';
 
 interface UploadAvatarButtonProps {
   /**
@@ -36,24 +37,45 @@ interface UploadAvatarButtonProps {
    * @default "bg-blue-200 rounded-md px-4 py-2"
    */
   className?: string;
+
+  /**
+   * Added functionality to ensure the avatar renders in upon an edit instantly.
+   */
+  onUploadComplete?: () => void;
+
+  /**
+   * Added functionality to ensure the avatar only gets updated when editing in Account page when user hits save.
+   * @default false
+   */
+  deferCommit?: boolean;
+
+  /**
+   * Callback to pass the selected image blob/uri back when deferCommit is true
+   */
+  onAvatarSelected?: (uri: string, blob: Blob) => void;
 }
 
-export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
+const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
   setAvatarUrl,
   label = 'Upload Avatar',
   uploadingIndicator,
   children,
   className = 'bg-blue-200 rounded-md px-4 py-2',
   textClassName = 'text-black ml-2',
+  onUploadComplete,
+  deferCommit = false,
+  onAvatarSelected,
   ...buttonProps
 }) => {
   const [uploading, setUploading] = useState(false);
+
+  const { showError } = useAlerts();
 
   const handlePickAndUpload = async () => {
     try {
       const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!permission.granted) {
-        Alert.alert('Permission denied', 'We need access to your photos.');
+        showError('Permission denied. Please allow access to your camera roll.');
         return;
       }
 
@@ -73,11 +95,19 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
 
       const resp = await fetch(uri);
       const blob = await resp.blob();
-      const url = await updateUserAvatar(blob);
-      if (setAvatarUrl) setAvatarUrl(url);
+
+      // For account page, we only want to change avatar if user saves changes
+      // in editing modal (EditProfileButton)
+      if (deferCommit && onAvatarSelected) {
+        onAvatarSelected(uri, blob);
+      } else {
+        const url = await updateUserAvatar(blob);
+        if (setAvatarUrl) setAvatarUrl(url);
+        onUploadComplete?.();
+      }
     } catch (err) {
       console.error(err);
-      Alert.alert('Error', 'Failed to upload avatar.');
+      showError('Failed to upload avatar.');
     } finally {
       setUploading(false);
     }
@@ -96,3 +126,5 @@ export const UploadAvatarButton: React.FC<UploadAvatarButtonProps> = ({
     </Button>
   );
 };
+
+export default UploadAvatarButton;

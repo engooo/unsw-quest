@@ -1,0 +1,518 @@
+[
+  {
+    "name": "Physics Lawn",
+    "description": "A large open grassy area often used for student events, studying, or simply relaxing. Has free BBQ for use in which many societies host BBQs here throughout the term",
+    "faculty": null,
+    "image": "physics_lawn"
+  },
+  {
+    "name": "Barker Street Carpark",
+    "description": "A multi-level car park located on Barker Street, providing convenient parking for students and staff. One of two parking stations on campus that allows all-day paid parking without a permit. It is located near the main entrance of the university, making it easily accessible. Entrance via gate 14.",
+    "faculty": null,
+    "image": "barker_street_carpark"
+  },
+  {
+    "name": "Botany Street Carpark",
+    "description": "A multi-level car park located on Botany Street, providing convenient parking for students and staff. One of two parking stations on campus that allows all-day paid parking without a permit. Entrance via gate 11.",
+    "faculty": null,
+    "image": "botany_street_carpark"
+  },
+  {
+    "name": "Law & Justice Building - F8",
+    "description": "A modern building housing all the School Offices for the Faculty of Law and Justice. The Law Building includes key facilities like Kingsford Legal Centre and several major lecture theatres on the ground floor. It also houses the Herbert Smith Freehills Law Library (open to all students), student lounges with amenities, bookable computer labs and study rooms, research centres, and postgraduate labs.",
+    "faculty": "Law & Justice",
+    "image": "law_justice_building_f8"
+  },
+  {
+    "name": "Blockhouse - G6",
+    "description": "A historic building that features Foundation Studies classrooms and the Institute of Languages, offering English and other language courses. It also includes Medibank, secondhand bookshops, and the student-run Thoughtful Foods a great spot for affordable, ethical groceries",
+    "faculty": "Institute of Languages",
+    "image": "blockhouse_g6"
+  },
+  {
+    "name": "Sam Cracknell Pavillion - H8",
+    "description": "A vibrant space for student events and gatherings.",
+    "faculty": "Student Services",
+    "image": "sam_cracknell_pavillion_h8"
+  },
+  {
+    "name": "Science Theatre - F13",
+    "description": "A theatre hall which functions as a lecture theatre throughout the academic year as well as a performance space for various productions such as the UNSW revues.",
+    "faculty": null,
+    "image": "science_theatre_f13"
+  },
+  {
+    "name": "Dalton - F12",
+    "description": "A dedicated space that has teaching and research laboratories on levels one, two and three of the Chemical Sciences Building and levels four and 10 of the Chemical Sciences tower. Offices of academic staff and most students are on levels one and two of the Dalton building.",
+    "faculty": "Chemistry",
+    "image": "dalton_f12"
+  },
+  {
+    "name": "Willis Annex - J18",
+    "description": "Houses a flight simulator, mechatronics research space, a refrigeration lab, solids labs, mechatronics lab, and aerodynamics laboratory with wind tunnels.",
+    "faculty": "Mechanical & Manufacturing Engineering",
+    "image": "willis_annex_j18"
+  },
+  {
+    "name": "UNSW Business School - E12",
+    "description": "A modern facility with CATS rooms, study spaces, study booths, lounges, and kitchenettes with microwaves.",
+    "faculty": "Banking and Finance (Level 3), Economics (Level 4), Management and Governance (Level 5), Risk and Actuarial (Level 5)",
+    "image": "unsw_business_school_e12"
+  },
+  {
+    "name": "Quadrangle - E15",
+    "description": "A central courtyard surrounded by key university buildings, student services and often used for outdoor events.",
+    "faculty": " Accounting, Auditing & Taxation (Level 3), Information Systems & Technology Management (Level 2), Marketing (Level 3)",
+    "image": "quadrangle_e15"
+  },
+  {
+    "name": "Electrical Engineering - F9",
+    "description": "A state-of-the-art facility for electrical engineering research and education.",
+    "faculty": "Electrical Engineering & Telecommunications",
+    "image": "electrical_engineering_f9"
+  },
+  {
+    "name": "Sir John Clancy Auditorium - C24",
+    "description": "A large auditorium used for lectures and events such as graduation. Seats up to 945 people and is the largest auditorium in the Eastern Suburbs.",
+    "faculty": null,
+    "image": "sir_john_clancy_auditorium_c24"
+  },
+  {
+    "name": "Lowy Cancer Research Centre - C25",
+    "description": "A leading research facility focused on cancer studies and treatment. Australia’s first facility bringing together researchers in childhood and adult cancer, and one of the country’s largest dedicated cancer research facilities, with 400 scientists from UNSW Faculty of Medicine and Children’s Cancer Institute Australia (CCIA).",
+    "faculty": "Medicine",
+    "image": "lowy_cancer_research_centre_c25"
+  },
+  {
+    "name": "Civil Engineering - H20",
+    "description": "Facility for civil engineering lectures and research centres. iCinema Centre for interactive cinema research on level 6.",
+    "faculty": "Civil & Environmental Engineering",
+    "image": "civil_engineering_h20"
+  },
+  {
+    "name": "Patricia O'Shane Building K-E19",
+    "description": "General purpose theatres on Catherine Harris Courtyard. Previously known as the Central Lecture Block (CLB), this building was renamed in 2020 to honour Patricia O'Shane, the first Aboriginal Australian to graduate from UNSW.",
+    "faculty": null,
+    "image": "patricia_o_shane_building_k_e19"
+  },
+  {
+    "name": "Merilyn Sleigh Lawn",
+    "description": "The Merilyn Sleigh Lawn (in front of the theatre next to main walkway) is a common area for society events. It used to be named the Science Lawn, but was renamed after Professor Merilyn Sleigh, UNSW’s first female Dean, when she was made Dean for the Faculty of Life Sciences in 1997.",
+    "faculty": null,
+    "image": "merilyn_sleigh_lawn"
+  },
+  {
+    "name": "Quadrangle Rest Area",
+    "description": "A designated area for students to relax and recharge right outside Quad Food Court.",
+    "faculty": null,
+    "image": "quadrangle_rest_area"
+  },
+  {
+    "name": "Robert Webster - G14",
+    "description": "A set of modern theatres used for lectures and presentations as well as CATS rooms. Also includes music performance units for instrumental practices.",
+    "faculty": "Arts & Media",
+    "image": "robert_webster_g14"
+  },
+  {
+    "name": "Webster Theatres - G15",
+    "description": "Theatres used for lectures and theatres within Robert Webster Building.",
+    "faculty": null,
+    "image": "webster_theatres_g15"
+  },
+  {
+    "name": "Anita B. Lawrence Centre (East & Centre Wing) - H13",
+    "description": "Facility with services like IT Hub, Mathematics Drop-in Centre and CATS rooms.",
+    "faculty": "Mathematics & Statistics (Level 3), Built Environment (Level 2)",
+    "image": "anita_b_lawrence_centre_h13"
+  },
+  {
+    "name": "Anita B. Lawrence Centre (West Wing) - H13",
+    "description": "Facility with services like IT Hub, Mathematics Drop-in Centre and CATS rooms.",
+    "faculty": "Mathematics & Statistics (Level 3), Built Environment (Level 2)",
+    "image": "anita_b_lawrence_centre_west_wing_h13"
+  },
+  {
+    "name": "Newton - J12",
+    "description": "Australian Research Council Centre of Excellence for Quantum Computation and Communication Technology (CQC2T) (Offices Level 2, Labs Ground Floor): A multi university research collaboration on the fundamental physics and technology of building a solid state quantum computer.",
+    "faculty": "Physics",
+    "image": "newton_j12"
+  },
+  {
+    "name": "Keith Burrows Theatre - J14",
+    "description": "General use theatre, best accessed via Burrows Lane behind the Anita B. Lawrence Centre",
+    "faculty": null,
+    "image": "keith_burrows_theatre_j14"
+  },
+  {
+    "name": "Physics Theatre - K14",
+    "description": "Inside Old Main Building, general use lecture theatres, best accessed via Physics Lawn or Burrows Lane",
+    "faculty": null,
+    "image": "physics_theatre_k14"
+  },
+  {
+    "name": "John Lions Garden",
+    "description": "A tranquil garden space decorated in fairy lights which light up at night. Frequent place where societies hold free bbqs for students.",
+    "faculty": null,
+    "image": "john_lions_garden"
+  },
+  {
+    "name": "Old Main Building - K15",
+    "description": "The original building of the university, featuring historic architecture. Houses laboratories for physics students as well as computer labs.",
+    "faculty": "Physics (Ground Floor), Minerals & Energy Resources Engineering (Level 1), Aviation (Level 2)",
+    "image": "old_main_k15"
+  },
+  {
+    "name": "Naked Lady Lawn",
+    "description": "Also know as the Chancellor's Garden, this is a large open grassy area often used for student events, studying, or simply relaxing.",
+    "faculty": null,
+    "image": "naked_lady_lawn"
+  },
+  {
+    "name": "June Griffith Building - F10",
+    "description": "Previously known as the Chemical Sciences Building, it has been renamed after June Griffith, UNSW's first ever female graduate. It houses Food Science Laboratories, Chemical Engineering Laboratories, and Chemical Sciences Lecture Theatres.",
+    "faculty": "Chemical Sciences",
+    "image": "june_griffith_building_f10"
+  },
+  {
+    "name": "Matthews Theatres",
+    "description": "A set of modern theatres used for lectures and presentations.",
+    "faculty": null,
+    "image": "matthews_theatres"
+  },
+  {
+    "name": "Warrane College - M7",
+    "description": "A male-only residential college providing accommodation for students.",
+    "faculty": null,
+    "image": "warrane_college_m7"
+  },
+  {
+    "name": "New College Village - H3",
+    "description": "For undergraduate students, this college was founded on Christian faith and values. Despite this, it welcomes all faiths and philosophies.",
+    "faculty": null,
+    "image": "new_college_village_h3"
+  },
+  {
+    "name": "New College - L6",
+    "description": "For undergraduate students, this college was founded on Christian faith and values. Despite this, it welcomes all faiths and philosophies.",
+    "faculty": null,
+    "image": "new_college_l6"
+  },
+  {
+    "name": "Shalom College - N9",
+    "description": "A residential college just off Barker Street.",
+    "faculty": null,
+    "image": "shalom_college_n9"
+  },
+  {
+    "name": "Barker Street Apartments - N13",
+    "description": "A modern apartment complex offering student accommodation.",
+    "faculty": null,
+    "image": "barker_street_apartments_n13"
+  },
+  {
+    "name": "SDN House at Pooh Corner",
+    "description": "A unique residential facility for students.",
+    "faculty": null,
+    "image": "sdn_house_at_pooh_corner"
+  },
+  {
+    "name": "John Goodsell - F20",
+    "description": "A building focused on student services such as Career Coaching, Student Support Advisors, Learning Abroad & Exchange, Student Success and Equitable Learning Services.",
+    "faculty": "Student Services",
+    "image": "john_goodsell_f20"
+  },
+  {
+    "name": "Swimming Pool - B4",
+    "description": "A recreational facility featuring a swimming pool.",
+    "faculty": null,
+    "image": "swimming_pool_b4"
+  },
+  {
+    "name": "UNSW Fitness Centre",
+    "description": "A recreational facility featuring basketball stadium, squash courts, badminton courts, a gym and an aquatic centre! For $18 a week, students can have access to all the facilities including aqua and fitness classes for 12 months.",
+    "faculty": null,
+    "image": "gym_b5_b6_b7"
+  },
+  {
+    "name": "Helen Maguire Lawn",
+    "description": "A peaceful outdoor space for relaxation and study.",
+    "faculty": null,
+    "image": "helen_maguire_lawn"
+  },
+  {
+    "name": "Vallentine Annexe - H22",
+    "description": "A building housing UNSW Water Research Centre (WRC). This is mainly for PhD Civil and Environmental Engineering Students who focus on the study of the climate and water.",
+    "faculty": null,
+    "image": "vallentine_annexe_h22"
+  },
+  {
+    "name": "Solar Industrial Research Facility (SIRF) - G23",
+    "description": "Located between Botany Street Parking Station and Mathews Building, this facility showcases UNSW's solar photovoltaic research to the commercial world. Mainly used by PhD students and industrial partners for research.",
+    "faculty": null,
+    "image": "solar_industrial_research_facility_g23"
+  },
+  {
+    "name": "Tyree Energy Technologies Building - H6",
+    "description": "A modern building focused on research in clean energy, including photovoltaic technology, carbon capture and storage, and nanomaterials. Contains learning spaces, labs and cafes. The building has won multiple construction awards and boasts a 6 star energy rating and a roof covered in solar panels.",
+    "faculty": "Photovoltaic & Renewable Energy Engineering",
+    "image": "tyree_energy_technologies_building_h6"
+  },
+  {
+    "name": "Goldstein Dining Hall - D16",
+    "description": "Centre-piece of the three Kensington Colleges (Baxter, Basser and Goldstein). The Goldstein CATS rooms are underneath the Dining Hall Goldhall.",
+    "faculty": null,
+    "image": "goldstein_dining_hall_d16"
+  },
+  {
+    "name": "Australian Graduate School of Management - G27",
+    "description": "A prestigious business school offering a range of graduate programs.",
+    "faculty": "Master of Business & Technology (Level 1), Dean of Medicine (Level 2)",
+    "image": "australian_graduate_school_of_management_g27"
+  },
+  {
+    "name": "Fig Tree Theatre - B14d",
+    "description": "Opposite Goldstein and next to Philip Baxter College, this hall is a college for international students. It is alcohol-free and has gender segregated floors",
+    "faculty": null,
+    "image": "fig_tree_theatre_b14d"
+  },
+  {
+    "name": "University Regiment - H1",
+    "description": "A military training facility for students.",
+    "faculty": "",
+    "image": "university_regiment_h1"
+  },
+  {
+    "name": "J2",
+    "description": "A modern building providing additional study and collaboration spaces.",
+    "faculty": "",
+    "image": "j2"
+  },
+  {
+    "name": "UNSW Library",
+    "description": "The main library of the University, providing a wide range of resources and study spaces. Also hosts the Nucleus: Student Hub for all student enrolment needs. The levels are separated based on different study environments.",
+    "faculty": "Student Services",
+    "image": "unsw_library"
+  },
+  {
+    "name": "The White House - C15",
+    "description": "A historic building serving as a faculty and administrative space.",
+    "faculty": "",
+    "image": "the_white_house_c15"
+  },
+  {
+    "name": "Roundhouse - E6",
+    "description": "A vibrant venue home to many concerts and events. On the ground level you can find the UniBar, a great place to eat, relax and meet people. Roundhouse rooms available to hire are free for Arc members",
+    "faculty": null,
+    "image": "roundhouse_e6"
+  },
+  {
+    "name": "Michael Birt Gardens",
+    "description": "Next to High St Light Rail, it is a relaxing space to chill with seats and tables fitted with power points.",
+    "faculty": "",
+    "image": "michael_birt_gardens"
+  },
+  {
+    "name": "Chancellery Building - C25",
+    "description": "Contains Chancellor’s and Vice-Chancellor’s Units and a number of UNSW Management Offices and is essentially used for admin purposes.",
+    "faculty": "Co-Op & Scholarships",
+    "image": "chancellery_building_c25"
+  },
+  {
+    "name": "Squarehouse",
+    "description": "A building providing flexible study and design spaces. Holds the Religious Centre on level 3 which is used for prayers, meetings, bible studies, and spiritual counselling. Attended by Anglican to Buddhist to Islamic among many others.",
+    "faculty": "Built Environment Design Studios",
+    "image": "squarehouse"
+  },
+  {
+    "name": "Hilmer Building (E10)",
+    "description": "A modern building providing additional study spaces that can be booked online. On ground floor there is the Michael Crouch Innovation Centre (MCIC) for workshops & seminars. MCIC website a good way to stay up to date with their offerings.",
+    "faculty": "Material Science & Engineering",
+    "image": "hilmer_building_e10"
+  },
+  {
+    "name": "Rex Vowels Theatre",
+    "description": "A theatre space mainly for lectures. Known across campus as the hardest building to find.",
+    "faculty": "",
+    "image": "rex_vowels_theatre"
+  },
+  {
+    "name": "Samuels Building - F25",
+    "description": "A modern building providing additional study and collaboration spaces.",
+    "faculty": "Medicine & Health",
+    "image": "samuels_building_f25"
+  },
+  {
+    "name": "Mathews Building - F23",
+    "description": "A modern building providing additional study and collaboration spaces.",
+    "faculty": "Psychology",
+    "image": "mathews_building_f23"
+  },
+  {
+    "name": "Alumni Park",
+    "description": "A large lawn that is split into the East and West side. It is used for recreational purposes by students but also for activities run by UNSW and Arc. It was recently revamped and has hammocks that are cosier than they look and an outdoor gym!",
+    "faculty": "",
+    "image": "alumni_park"
+  },
+  {
+    "name": "Colombo House - B16",
+    "description": "A self-catered college which provides accommodation that is ideally suited to students who enjoy the benefits of an integrated community life and preparing their own meals.",
+    "faculty": "",
+    "image": "colombo_house_b16"
+  },
+  {
+    "name": "Goldstein College - D17",
+    "description": "One college of three that make up The Kensington Colleges (TKC), newly rebuilt in 2014. It is north of the Basser College and is the smallest of the 3 colleges.",
+    "faculty": "",
+    "image": "goldstein_college_d17"
+  },
+  {
+    "name": "Fig Tree Hall - B18",
+    "description": "A college for international students. It is alcohol-free and has gender segregated floors.",
+    "faculty": "",
+    "image": "fig_tree_hall_b18"
+  },
+  {
+    "name": "Philip Baxter College - D18",
+    "description": "One college of three that make up The Kensington Colleges (TKC), newly rebuilt in 2014. Also known as Baxter College, it houses the largest amount of occupants of the 3 colleges.",
+    "faculty": "",
+    "image": "philip_baxter_college_d18"
+  },
+  {
+    "name": "Basser College - D17",
+    "description": "One college of three that make up The Kensington Colleges (TKC), newly rebuilt in 2014.",
+    "faculty": "",
+    "image": "basser_college_d17"
+  },
+  {
+    "name": "Old Tote Building - B15",
+    "description": "A non functional theatre previously used by NIDA students.",
+    "faculty": "",
+    "image": "old_tote_building_b15"
+  },
+  {
+    "name": "Campus Village Cafe",
+    "description": "A popular cafe located in the Campus Village, offering a range of food and beverage options.",
+    "faculty": "",
+    "image": "campus_village_cafe"
+  },
+  {
+    "name": "C Block Lawn",
+    "description": "Area within Alumni Lawn.",
+    "faculty": "",
+    "image": "c_block_lawn"
+  },
+  {
+    "name": "Biological Sciences North",
+    "description": "The award-winning Biological Sciences on upper campus was designed to support current research and teaching needs while also providing infrastructure to support future technological advances in biology and medicine.",
+    "faculty": "Biological, Earth & Environmental Sciences, Biotechnology & Biomolecular Science",
+    "image": "biological_sciences_north"
+  },
+  {
+    "name": "Biological Sciences South",
+    "description": "The award-winning Biological Sciences on upper campus was designed to support current research and teaching needs while also providing infrastructure to support future technological advances in biology and medicine.",
+    "faculty": "Biological, Earth & Environmental Sciences, Biotechnology & Biomolecular Science",
+    "image": "biological_sciences_south"
+  },
+  {
+    "name": "Wallace Wurth",
+    "description": "This building is also known as the ‘Medical Sciences Building’ including theatres, medicine scenario rooms, computer labs and research labs.",
+    "faculty": "Health Sciences, Biomedical Sciences",
+    "image": "wallace_wurth"
+  },
+  {
+    "name": "Ainsworth Building J17",
+    "description": "Go to building for most CSE labs as well as Engineering Design Studios. Coffee on Campus located on ground floor for food and drinks.",
+    "faculty": "Mechanical & Manufacturing Engineering",
+    "image": "ainsworth_building_j17"
+  },
+  {
+    "name": "Building K17",
+    "description": "A modern building holding CSE labs that are named after instruments. Fun fact, UNSW Quest was made inside this building!",
+    "faculty": "Computer Science & Engineering",
+    "image": "building_k17"
+  },
+  {
+    "name": "Science and Engineering Building (E8)",
+    "description": "A modern building housing the Faculty of Science and Engineering.",
+    "faculty": "Science",
+    "image": "science_and_engineering_building_e8"
+  },
+  {
+    "name": "Esme Timbery Creative Studio (D8)",
+    "description": "A creative studio space for students as well as lessons, workshops and productions throughout the year. The steps on top of the studio are called the IO Meyers Steps.",
+    "faculty": "Arts & Media",
+    "image": "esme_timbery_creative_studio_d8"
+  },
+  {
+    "name": "Globe Lawn",
+    "description": "A spacious outdoor area for relaxation with a prominent globe sculpture. It was rumoured that the infamous structure of was originally located near Scientia, however, during an earthquake, rolled down the stairs to its current resting place.",
+    "faculty": "",
+    "image": "globe_lawn"
+  },
+  {
+    "name": "Village Green Precinct",
+    "description": "A vibrant outdoor space for community events and gatherings with foldable lawn chair place by Arc Sports during the day.",
+    "faculty": "",
+    "image": "village_green_precinct"
+  },
+  {
+    "name": "The Village Green",
+    "description": "Managed by Arc Sports, Village Green is a vibrant space home to many UNSW sport activities. Having been revamped in 2023, there is an impressive array of new facilities including running track, bouldering wall, outdoor gym, multipurpose courts and an all weather field.",
+    "faculty": null,
+    "image": "the_village_green"
+  },
+  {
+    "name": "Moya Dodd Grandstand",
+    "description": "Moya Dodd Grandstand provides elevated, covered seating for 500 spectators. It is set into an earth mound with dedicated seating overlooking the field, and grass slopes for relaxation and casual viewing of surrounding sports activities.",
+    "faculty": null,
+    "image": "moya_dodd_grandstand"
+  },
+  {
+    "name": "Sports Hub",
+    "description": "Run by Arc Sport to lend out sports equipment for the amenities within the Village Green. Remember to bring your ID to borrow these equipment.",
+    "faculty": "",
+    "image": "h11"
+  },
+  {
+    "name": "Rupert Myers Building",
+    "description": "Optometry Clinic (North Wing, Ground Floor) Run by qualified optometrists who supervise optometry students during session. Bulk billing available. Also has computer and research labs for students.",
+    "faculty": "Optometry & Vision Science",
+    "image": "rupert_myers_building"
+  },
+  {
+    "name": "International House",
+    "description": "It is a residential college housing predominantly postgraduate and senior undergraduate students. It is most suitable for students looking for quiet and mature environment.",
+    "faculty": "",
+    "image": "international_house"
+  },
+  {
+    "name": "Morven Brown - C20",
+    "description": "A modern building housing CATS rooms and vibrant study spaces. Confucius Institute on Level 2 promoting Chinese language and provides training to senior executives to compete and succeed in China",
+    "faculty": "Arts, Design and Architecture, Social Science (Level 1), Humanities and Languages (Level 2), Education (Ground Floor)",
+    "image": "morven_brown_c20"
+  },
+  {
+    "name": "UNSW Village",
+    "description": "Along High St it is an accommodation village for students housing over 1000 students, and managed by global students accommodation specialists Campus Living Villages",
+    "faculty": "",
+    "image": "unsw_village"
+  },
+  {
+    "name": "Library Lawn",
+    "description": "Located in front the UNSW Library, this lawn contains a clock that was submitted by Mechanical Engineering students to build an \"Unbreakable\" Clock. Never tell Mechanical Engineering students that something is unbreakable – a rope tied around the hands when they’re close together will apparently do the trick. ",
+    "faculty": null,
+    "image": "library_lawn"
+  },
+  {
+    "name": "Scientia Lawn",
+    "description": "Between Scientia and the library, fun fact the Scientia Lawn is the only named lawn on campus with only one tree",
+    "faculty": null,
+    "image": "scientia_lawn"
+  },
+  {
+    "name": "Scientia Building",
+    "description": "Located at the heart of the campus, at the top of the main walkway, the John Niland Scientia Building houses seminar rooms and large conference rooms that holds many of the universities final exams. The glass structure on top of Scientia represents the “Book of Knowledge” and the building has won awards for its design.",
+    "faculty": "",
+    "image": "scientia_building"
+  }
+]

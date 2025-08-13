@@ -1,4 +1,4 @@
-import LeaderboardScreen from '@/app/screens/Leaderboard/LeaderboardScreen';
+import LeaderboardScreen from '@/features/Leaderboard/LeaderboardScreen';
 
 const LeaderboardTab = () => <LeaderboardScreen />;
 

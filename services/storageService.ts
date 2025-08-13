@@ -24,7 +24,7 @@ export const uploadUserAvatar = async (file: Blob): Promise<string> => {
 
 /**
  *  Converts an image URI to a Blob object.
- * 
+ *
  * @param uri - The URI of the image to convert to a Blob.
  * @returns {Promise<Blob>} A promise that resolves to a Blob object representing the image.
  * @throws {Error} If the fetch operation fails.
@@ -35,11 +35,11 @@ export const getBlobFromUri = async (uri: string): Promise<Blob> => {
     throw new Error(`Failed to fetch image from ${uri}`);
   }
   return await response.blob();
-}
+};
 
 /**
  *  Uploads a Blob to Firebase Storage.
- * 
+ *
  * @param storagePath - The path in Firebase Storage where the blob will be uploaded.
  * @param blob - The Blob object to upload.
  * @throws {Error} If the upload fails.
@@ -52,4 +52,4 @@ export const uploadBlobToStorage = async (storagePath: string, blob: Blob): Prom
   await uploadBytes(storageRef, blob);
 
   return `https://firebasestorage.googleapis.com/v0/b/${storageRef.bucket}/o/${encodeURIComponent(storageRef.fullPath)}?alt=media`;
-}
+};
