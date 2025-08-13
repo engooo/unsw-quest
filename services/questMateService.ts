@@ -1,4 +1,4 @@
-import { firestore } from '@/firebaseConfig';
+import { auth, firestore } from '../firebaseConfig';
 import {
   doc,
   getDoc,
@@ -7,9 +7,11 @@ import {
   updateDoc,
   arrayUnion,
   runTransaction,
+  setDoc,
 } from 'firebase/firestore';
 
 import { format } from 'date-fns';
+import { getBlobFromUri, uploadBlobToStorage } from './storageService';
 
 // ======================================
 // Fun Fact Challenge Answer Management
@@ -18,36 +20,38 @@ import { format } from 'date-fns';
 /**
  * Saves a user's answer to the fun fact question in Firestore.
  *
- * @param userId - The unique identifier of the user.
  * @param answer - The answer provided by the user.
  * @returns A promise that resolves when the answer has been saved.
  * @throws Will throw an error if the user does not exist in Firestore.
  */
-export const saveFunFactAnswer = async (userId: string, answer: string): Promise<void> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const saveFunFactAnswer = async (answer: string): Promise<void | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  await updateDoc(userDocRef, {
-    'questmateInfo.answers.answer': answer,
-    'questmateInfo.answers.lastAnswerDate': new Date().toISOString(),
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  await updateDoc(matchRef, {
+    answer: answer,
   });
 };
 
 /**
  * Fetches the user's last submitted fun fact answer.
  *
- * @param userId - The user's ID.
  * @returns A string of the answer or null if not found.
  */
-export const fetchFunFactAnswer = async (userId: string): Promise<string | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const fetchFunFactAnswer = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  return userDoc.data()?.questmateInfo?.answers?.answer || null;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef);
+  return matchDoc.data()?.answer || null;
 };
 
 /**
@@ -57,16 +61,18 @@ export const fetchFunFactAnswer = async (userId: string): Promise<string | null>
  * @returns True if answered today, false otherwise.
  */
 export const hasAnsweredToday = async (userId: string): Promise<boolean> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  const lastAnswerDate = userDoc.data()?.questmateInfo?.answers?.lastAnswerDate;
-  if (!lastAnswerDate) return false;
-  const today = new Date().toISOString().split('T')[0];
-  const lastAnswerDateSplit = lastAnswerDate.split('T')[0];
-  return lastAnswerDateSplit === today;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef);
+  if (matchDoc.data()?.answer) {
+    return true;
+  }
+  return false;
 };
 
 // ======================================
@@ -115,59 +121,29 @@ export const fetchAllUsedQuestions = async (userId: string) => {
 };
 
 /**
- * Checks if the user has already generated a question today.
- *
- * @param userDoc - The user document data.
- * @returns True if a question was generated today, false otherwise.
- */
-const hasGeneratedQuestionToday = (userDoc: any): boolean => {
-  const today = new Date().toISOString().split('T')[0];
-  const lastGeneratedDate = userDoc.questmateInfo?.questions?.lastQuestionGeneratedDate;
-  if (!lastGeneratedDate) return false;
-  const lastGeneratedDateSplit = lastGeneratedDate.split('T')[0];
-  return lastGeneratedDateSplit === today;
-};
-
-/**
- * Gets the most recently generated question for the user.
- *
- * @param userDoc - The user document.
- * @returns The last generated question object.
- */
-const getLastQuestion = async (userDoc: any): Promise<{ id: string; text: string } | null> => {
-  const lastQuestionGeneratedId = userDoc.data()?.questmateInfo?.questions?.lastQuestionGeneratedId;
-  if (lastQuestionGeneratedId) {
-    const questionDoc = await getDoc(doc(firestore, 'questions', lastQuestionGeneratedId));
-    if (questionDoc.exists()) {
-      return { id: questionDoc.id, text: questionDoc.data().text };
-    } else {
-      console.error('Last generated question does not exist');
-      return null;
-    }
-  } else {
-    console.error('No last generated question ID found');
-    return null;
-  }
-};
-
-/**
  * Returns a random fun fact question for the user, avoiding repeats where possible.
  *
+ * If there user already has a fun fact of the week, that question will be returned instead
  * @param userId - The user's ID.
  * @returns A question object or null.
  */
-export const getRandomQuestion = async (
-  userId: string,
-): Promise<{ id: string; text: string } | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
+export const fetchRandomQuestion = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
+  }
 
-  if (hasGeneratedQuestionToday(userDoc.data())) {
-    return getLastQuestion(userDoc);
+  const weekId = await getCurrentWeekId();
+  const userDocRef = doc(firestore, 'users', user.uid);
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef);
+  const question = matchDoc.data()?.question || null;
+  if (question) {
+    return question;
   }
 
   const questions = await fetchAllQuestions();
-  const usedQuestionIds = await fetchAllUsedQuestions(userId);
+  const usedQuestionIds = await fetchAllUsedQuestions(user.uid);
   const unusedQuestionIds = questions.filter((q) => !usedQuestionIds.includes(q.id));
 
   const randomQuestion =
@@ -175,6 +151,7 @@ export const getRandomQuestion = async (
       ? unusedQuestionIds[Math.floor(Math.random() * unusedQuestionIds.length)]
       : questions[Math.floor(Math.random() * questions.length)];
 
+  // reset user's seen questions if all questions have been seen
   if (unusedQuestionIds.length === 0) {
     await updateDoc(userDocRef, {
       'questmateInfo.questions.usedQuestions': [],
@@ -183,11 +160,13 @@ export const getRandomQuestion = async (
 
   await updateDoc(userDocRef, {
     'questmateInfo.questions.usedQuestions': arrayUnion(randomQuestion.id),
-    'questmateInfo.questions.lastQuestionGeneratedId': randomQuestion.id,
-    'questmateInfo.questions.lastQuestionGeneratedDate': new Date().toISOString(),
   });
 
-  return randomQuestion;
+  await updateDoc(matchRef, {
+    question: randomQuestion.text,
+  });
+
+  return randomQuestion.text;
 };
 
 // ======================================
@@ -200,53 +179,67 @@ export const getRandomQuestion = async (
  * @returns A promise that resolves to true if the user has taken a photo today, otherwise false.
  * @throws If the user does not exist in the database.
  */
-export const hasPhotoTakenToday = async (userId: string): Promise<boolean> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const hasPhotoTakenToday = async (): Promise<boolean> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('No user is logged in');
   }
-  const lastPhotoDate = userDoc.data()?.questmateInfo?.photos?.lastPhotoDate;
-  if (!lastPhotoDate) return false;
-  const today = new Date().toISOString().split('T')[0];
-  const lastPhotoDateSplit = lastPhotoDate.split('T')[0];
-  return lastPhotoDateSplit === today;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  const matchDoc = await getDoc(matchRef);
+  if (matchDoc.data()?.photoUrl) {
+    return true;
+  } else {
+    return false;
+  }
 };
 
 /**
- * Saves the user's photo URI and the timestamp of when the photo was taken.
+ * Uploads a user's questmate photo to Firebase Storage.
  *
- * @param userId - The user's unique identifier.
- * @param photoUri - The URI of the photo to be saved.
- * @returns A promise that resolves when the photo data is successfully saved.
- * @throws If the user does not exist in the database.
+ * @param {Blob} file - The Blob object representing the questmate image to upload.
+ * @returns {Promise<string>} The URL of the uploaded avatar.
+ * @throws {Error} If the user is not authenticated or if the upload fails.
  */
-export const savePhotoTaken = async (userId: string, photoUri: string): Promise<void> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  await updateDoc(userDocRef, {
-    'questmateInfo.photos.photoUri': photoUri,
-    'questmateInfo.photos.lastPhotoDate': new Date().toISOString(),
+
+  const blob = await getBlobFromUri(uri);
+  if (!blob) {
+    throw new Error('Failed to convert image to Blob');
+  }
+
+  const url = await uploadBlobToStorage(`questmatePhotos/${user.uid}`, blob);
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  await updateDoc(matchRef, {
+    photoUrl: url,
   });
+
+  return url;
 };
 
 /**
  * Fetches the URI of the photo the user took (if any).
  *
- * @param userId - The user's unique identifier.
  * @returns A promise that resolves to the photo URI or null if not found.
  * @throws If the user does not exist in the database.
  */
-export const fetchPhotoTaken = async (userId: string): Promise<string | null> => {
-  const userDocRef = doc(firestore, 'users', userId);
-  const userDoc = await getDoc(userDocRef);
-  if (!userDoc.exists()) {
-    throw new Error('User does not exist');
+export const fetchPhotoTaken = async (): Promise<string | null> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
   }
-  return userDoc.data()?.questmateInfo?.photos?.photoUri || null;
+
+  const weekId = await getCurrentWeekId();
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+
+  const matchDoc = await getDoc(matchRef);
+  return matchDoc.data()?.photoUrl || null;
 };
 
 // ======================================
@@ -270,10 +263,14 @@ export const getCurrentWeekId = () => {
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves once matchmaking is complete or skipped.
  */
-export const tryMatchQuestMate = async (userId: string) => {
+export const tryMatchQuestMate = async () => {
   const weekId = format(new Date(), "yyyy-'W'II");
   const weekRef = doc(firestore, 'questMateWeek', weekId);
-  const userMatchRef = doc(firestore, 'questMateWeek', weekId, 'matches', userId);
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
+  const userMatchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
 
   const matchSnapshot = await getDoc(userMatchRef);
   if (matchSnapshot.exists()) return; // already matched this week
@@ -287,22 +284,35 @@ export const tryMatchQuestMate = async (userId: string) => {
     }
 
     if (queue.length > 0) {
-      const partnerId = queue[0];
-      const partnerRef = doc(firestore, 'questMateWeek', weekId, 'matches', partnerId);
+      // const partnerId = queue[0];
+      const partnerId: string | undefined = queue.find((id: string) => id !== user.uid);
 
-      transaction.set(userMatchRef, { partnerId });
-      transaction.set(partnerRef, { partnerId: userId });
+      if (partnerId) {
+        const partnerRef = doc(firestore, 'questMateWeek', weekId, 'matches', partnerId);
 
-      // Remove the matched partner from the queue
-      transaction.update(weekRef, {
-        waitingQueue: queue.slice(1),
-      });
+        transaction.set(userMatchRef, { partnerId });
+        transaction.set(partnerRef, { partnerId: user.uid });
+
+        // Remove the matched partner from the queue
+        transaction.update(weekRef, {
+          waitingQueue: queue.filter((id: string) => id !== partnerId && id !== user.uid),
+        });
+      } else {
+        // No valid partner found, add self to queue
+        transaction.set(
+          weekRef,
+          {
+            waitingQueue: arrayUnion(user.uid),
+          },
+          { merge: true },
+        );
+      }
     } else {
       // No one waiting, add self to queue
       transaction.set(
         weekRef,
         {
-          waitingQueue: arrayUnion(userId),
+          waitingQueue: arrayUnion(user.uid),
         },
         { merge: true },
       );
@@ -313,12 +323,15 @@ export const tryMatchQuestMate = async (userId: string) => {
 /**
  * Retrieves the user's matched QuestMate for the current week.
  *
- * @param userId - The user's unique identifier.
  * @returns A promise that resolves to the partner's userId if matched, or null if not.
  */
-export const getQuestMate = async (userId: string) => {
+export const getQuestMate = async () => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
   const weekId = await getCurrentWeekId();
-  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', userId);
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
   const matchSnap = await getDoc(matchRef);
   return matchSnap.exists() ? matchSnap.data().partnerId : null;
 };
@@ -329,14 +342,21 @@ export const getQuestMate = async (userId: string) => {
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves once the opt-in flag is saved.
  */
-export const optInForWeek = async (userId: string) => {
+export const optInForWeek = async () => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
+
   const weekId = getCurrentWeekId();
-
-  const userRef = doc(firestore, 'users', userId);
-
-  await updateDoc(userRef, {
-    'questMateStatus.optedInWeeks': arrayUnion(weekId),
-  });
+  const matchRef = doc(firestore, 'questMateWeek', weekId);
+  await setDoc(
+    matchRef,
+    {
+      waitingQueue: arrayUnion(user.uid),
+    },
+    { merge: true },
+  );
 };
 
 /**
@@ -345,11 +365,31 @@ export const optInForWeek = async (userId: string) => {
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves to true if the user is opted in, otherwise false.
  */
-export const hasOptedInForWeek = async (userId: string): Promise<boolean> => {
+export const hasOptedInForWeek = async (): Promise<boolean> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
+
   const weekId = getCurrentWeekId();
-  const userSnap = await getDoc(doc(firestore, 'users', userId));
-  const data = userSnap.data();
-  return data?.questMateStatus?.optedInWeeks?.includes(weekId) ?? false;
+  const weekDocRef = doc(firestore, 'questMateWeek', weekId);
+  const weekDocSnap = await getDoc(weekDocRef);
+
+  if (weekDocSnap.exists()) {
+    const data = weekDocSnap.data();
+    const queue = data.waitingQueue || [];
+    const isInQueue = queue.includes(user.uid);
+    // const matches = data.matches || [];
+    // const isInMatches = matches.includes(user.uid);
+
+    const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+    const matchSnap = await getDoc(matchRef);
+    const isInMatches = matchSnap.exists();
+
+    return isInQueue || isInMatches;
+  }
+
+  return false;
 };
 
 /**
@@ -358,12 +398,15 @@ export const hasOptedInForWeek = async (userId: string): Promise<boolean> => {
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves when the status is updated.
  */
-export const markChallengeComplete = async (userId: string): Promise<void> => {
+export const markChallengeComplete = async (): Promise<void> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
   const weekId = getCurrentWeekId();
-  const userRef = doc(firestore, 'users', userId);
-
-  await updateDoc(userRef, {
-    'questMateStatus.completedWeeks': arrayUnion(weekId),
+  const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
+  await updateDoc(matchRef, {
+    completed: true,
   });
 };
 
@@ -373,10 +416,36 @@ export const markChallengeComplete = async (userId: string): Promise<void> => {
  * @param userId - The user's unique identifier.
  * @returns A promise that resolves to true if completed, otherwise false.
  */
-export const hasCompletedChallenge = async (userId: string): Promise<boolean> => {
-  const weekId = getCurrentWeekId();
-  const userSnap = await getDoc(doc(firestore, 'users', userId));
+export const hasCompletedChallenge = async (): Promise<boolean> => {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Could not retrieve current user. User is not authenticated.');
+  }
 
-  const data = userSnap.data();
-  return data?.questMateStatus?.completedWeeks?.includes(weekId) ?? false;
+  const weekId = getCurrentWeekId();
+  const userSnap = await getDoc(doc(firestore, 'questMateWeek', weekId, 'matches', user.uid));
+
+  const data = userSnap.data()?.completed;
+  if (data) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+/**
+ * Retrieves the user's data from Firestore.
+ *
+ * @param userId - The user's unique identifier.
+ * @returns A promise that resolves to the user's data.
+ * @throws {Error} If the user does not exist in the database.
+ */
+export const getUserData = async (userId: string) => {
+  const userRef = doc(firestore, 'users', userId);
+  const userSnap = await getDoc(userRef);
+  if (userSnap.exists()) {
+    return userSnap.data();
+  } else {
+    throw new Error('User does not exist');
+  }
 };

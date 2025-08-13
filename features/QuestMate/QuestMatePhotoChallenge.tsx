@@ -1,46 +1,27 @@
+import { useState } from 'react';
+import { View, Text, TouchableOpacity, Image, Platform, ActivityIndicator } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/library/ui/button';
 import { useAlerts } from '@/hooks/useAlerts';
-import { fetchPhotoTaken, hasPhotoTakenToday, savePhotoTaken } from '@/services/questMateService';
-import { getUserId } from '@/services/userService';
-import { Ionicons } from '@expo/vector-icons';
-import * as Device from 'expo-device';
 import * as ImagePicker from 'expo-image-picker';
-import { useEffect, useState } from 'react';
-import { Image, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { uploadQuestmatePhoto } from '@/services/questMateService';
+import * as Device from 'expo-device';
 
 type QuestMatePhotoChallengeProps = {
   onPhotoSubmission: (uri: string) => void;
+  takenPhoto?: boolean;
+  photoUri?: string | null;
 };
 
-const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeProps) => {
-  const [photoTaken, setPhotoTaken] = useState(false);
-  const [photo, setPhoto] = useState<string | null>(null);
+const QuestMatePhotoChallenge = ({
+  onPhotoSubmission,
+  takenPhoto = false,
+  photoUri = null,
+}: QuestMatePhotoChallengeProps) => {
+  const [photo, setPhoto] = useState<string | null>(photoUri);
+  const [photoTaken, setPhotoTaken] = useState(takenPhoto);
   const isRealDevice = Device.isDevice && Platform.OS !== 'web';
-
   const { showError } = useAlerts();
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const userId = await getUserId();
-      if (!userId) {
-        console.error('User ID not found');
-        return;
-      }
-
-      // Check if the user has taken photo today
-      try {
-        const hasTakenPhoto = await hasPhotoTakenToday(userId);
-        if (hasTakenPhoto) {
-          const photoUri = await fetchPhotoTaken(userId);
-          setPhoto(photoUri);
-          setPhotoTaken(true);
-        }
-      } catch (error) {
-        console.error('Error checking if answered today:', error);
-      }
-    };
-    fetchData();
-  }, []);
 
   const takePhoto = async () => {
     console.log('Taking photo...');
@@ -50,31 +31,23 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
       return;
     }
 
-    let result;
-    if (isRealDevice) {
-      result = await ImagePicker.launchCameraAsync({
-        allowsEditing: true,
-        aspect: [4, 3],
-        quality: 1,
-      });
-    } else {
-      result = await ImagePicker.launchImageLibraryAsync({
-        allowsEditing: true,
-        aspect: [4, 3],
-        quality: 1,
-      });
-    }
+    const result = isRealDevice
+      ? await ImagePicker.launchCameraAsync({
+          allowsEditing: true,
+          aspect: [4, 3],
+          quality: 1,
+        })
+      : await ImagePicker.launchImageLibraryAsync({
+          allowsEditing: true,
+          aspect: [4, 3],
+          quality: 1,
+        });
 
     if (!result.canceled) {
-      setPhoto(result.assets[0].uri);
       setPhotoTaken(true);
-      onPhotoSubmission(result.assets[0].uri);
-      const userId = await getUserId();
-      if (!userId) {
-        console.error('User ID not found');
-        return;
-      }
-      await savePhotoTaken(userId, result.assets[0].uri);
+      const photoUrl = await uploadQuestmatePhoto(result.assets[0].uri);
+      setPhoto(photoUrl);
+      onPhotoSubmission(photoUrl);
     }
   };
 
@@ -88,12 +61,19 @@ const QuestMatePhotoChallenge = ({ onPhotoSubmission }: QuestMatePhotoChallengeP
         {photoTaken ? (
           <View className="gap-4">
             <View className="bg-purple-500 rounded-2xl border-2 border-white/30 p-5 items-center">
-              {photo && (
+              {photo ? (
                 <Image
                   source={{ uri: photo }}
                   className="w-full aspect-[4/3] rounded-2xl mb-4"
                   resizeMode="cover"
                 />
+              ) : (
+                <>
+                  <Text className="text-white text-center text-lg font-semibold mb-4">
+                    Uploading photo...
+                  </Text>
+                  <ActivityIndicator size="large" color="#ffffff" className="mb-4" />
+                </>
               )}
             </View>
             <View className="bg-green-500/20 rounded-2xl p-4 border border-green-400/30">

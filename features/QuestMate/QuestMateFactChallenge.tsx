@@ -3,79 +3,42 @@ import { Button } from '@/components/library/ui/button';
 import { Input, InputField } from '@/components/library/ui/input';
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import {
-  getRandomQuestion,
-  saveFunFactAnswer,
-  hasAnsweredToday,
-  fetchFunFactAnswer,
-} from '@/services/questMateService';
-import { getUserId } from '@/services/userService';
 
 type QuestMateFactChallengeProps = {
   onSubmitFact: (answer: string) => void;
+  fetchedQuestion?: string | null;
+  fetchedAnswer?: string;
+  fetchedSubmissionState?: boolean;
+  fetchedAnswerState?: boolean;
 };
 
-const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) => {
-  const [answer, setAnswer] = useState<string>('');
-  const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);
-  const [noAnswer, setNoAnswer] = useState<boolean>(false);
-  const [question, setQuestion] = useState<string | null>(null);
-
-  const fetchData = async () => {
-    const userId = await getUserId();
-    if (!userId) {
-      console.error('User ID not found');
-      return;
-    }
-
-    // Check if the user has answered today
-    try {
-      const hasAnswered = await hasAnsweredToday(userId);
-      if (hasAnswered) {
-        setHasSubmitted(true);
-        const answer = await fetchFunFactAnswer(userId);
-        setAnswer(answer || '');
-      } else {
-        setHasSubmitted(false);
-        setAnswer('');
-      }
-    } catch (error) {
-      console.error('Error checking if answered today:', error);
-      setHasSubmitted(false);
-      setAnswer('');
-    }
-
-    // Fetch the last question generated for the user
-    try {
-      const lastQuestionData = await getRandomQuestion(userId);
-      if (lastQuestionData) {
-        setQuestion(lastQuestionData.text);
-      } else {
-        setQuestion('No question available.');
-      }
-    } catch (error) {
-      console.error('Error fetching last question:', error);
-      setQuestion('Error fetching last question.');
-    }
-  };
+const QuestMateFactChallenge = ({
+  onSubmitFact,
+  fetchedQuestion = null,
+  fetchedAnswer = '',
+  fetchedSubmissionState = false,
+  fetchedAnswerState = false,
+}: QuestMateFactChallengeProps) => {
+  const [answer, setAnswer] = useState<string>(fetchedAnswer);
+  const [hasSubmitted, setHasSubmitted] = useState<boolean>(fetchedSubmissionState);
+  const [noAnswer, setNoAnswer] = useState<boolean>(fetchedAnswerState);
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    setHasSubmitted(fetchedSubmissionState);
+  }, [fetchedSubmissionState]);
+
+  useEffect(() => {
+    setNoAnswer(fetchedAnswerState);
+  }, [fetchedAnswerState]);
+
+  useEffect(() => {
+    if (fetchedAnswer) {
+      setAnswer(fetchedAnswer);
+    }
+  }, [fetchedAnswer]);
 
   const handleSubmit = async () => {
-    if (answer.trim().length > 0) {
-      setHasSubmitted(true);
-      onSubmitFact(answer);
-      const userId = await getUserId();
-      if (!userId) {
-        console.error('User ID not found');
-        return;
-      }
-      saveFunFactAnswer(userId, answer);
-    } else {
-      setNoAnswer(true);
-    }
+    onSubmitFact(answer);
   };
 
   return (
@@ -87,7 +50,7 @@ const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) =
         </View>
         <Text className="text-white opacity-90 mb-3">Ask your QuestMate:</Text>
         <Text className="text-white italic text-lg font-semibold mb-3">
-          {question ?? 'Loading...'}
+          {fetchedQuestion ?? 'Loading...'}
         </Text>
         <Input isDisabled={hasSubmitted} className="bg-white/10 rounded-2xl border border-white/20">
           <InputField
@@ -102,7 +65,7 @@ const QuestMateFactChallenge = ({ onSubmitFact }: QuestMateFactChallengeProps) =
         <Text className="text-white text-right text-sm opacity-60">
           {answer.length}/150 characters
         </Text>
-        {answer.length > 0 && hasSubmitted ? (
+        {answer.trim().length > 0 && hasSubmitted ? (
           <View className="bg-green-500/20 rounded-2xl p-4 border border-green-400/30">
             <Text className="text-white text-center text-lg font-semibold">
               Purrrtastic answer!

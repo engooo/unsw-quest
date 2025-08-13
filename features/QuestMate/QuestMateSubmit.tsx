@@ -36,7 +36,7 @@ const QuestMateSubmit = ({ hasPhotoTaken, hasAnswer, onSubmitChallenge }: QuestM
       }
 
       try {
-        const photoTakenToday = await hasPhotoTakenToday(userId);
+        const photoTakenToday = await hasPhotoTakenToday();
         if (photoTakenToday) {
           setIsPhotoTaken(true);
         } else {
