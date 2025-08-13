@@ -1,6 +1,7 @@
 // Task template for UNSW Quest
 
 import { Timestamp } from 'firebase/firestore';
+import { Badge } from './Badge';
 import { Tag } from './Tag';
 
 export interface Task {
@@ -9,7 +10,7 @@ export interface Task {
   description: string;
   dueDate: Timestamp;
   tags: Tag[];
-  badges?: string[];
+  badges?: Badge[];
   points?: number;
   complete?: boolean;
   completedDate?: Timestamp;
@@ -17,12 +18,3 @@ export interface Task {
   participants?: string[];
   ownerId?: string;
 }
-
-export const exampleTask: Task = {
-  id: 'example-task-1',
-  title: 'Example Task',
-  description: 'This is an example task description.',
-  dueDate: Timestamp.fromDate(new Date('2023-12-31')),
-  complete: false,
-  tags: ['Quest Challenge', 'O-Week'],
-};

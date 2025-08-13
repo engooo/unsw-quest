@@ -3,10 +3,10 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-import { Tag } from '@/types/Tag';
-
 const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
+
+export type Scheme = 'sunrise' | 'ocean';
 
 export const Colors = {
   light: {
@@ -27,7 +27,55 @@ export const Colors = {
   },
 };
 
-export const TagColors: Record<Tag, string> = {
-  'Quest Challenge': 'bg-yellow-200',
-  'O-Week': 'bg-yellow-300',
+// Color scheme palettes for backgrounds and gradients
+export const SCHEME_PALETTES: Record<Scheme, string[]> = {
+  sunrise: ['#FFFAF1', '#FFF1C9', '#FFE299'], // warm
+  ocean: ['#F5FAFF', '#E7F2FF', '#D6ECFF'], // cool (default)
+};
+
+export const SCHEME_COLORS: Record<
+  Scheme,
+  {
+    primary: string;
+    secondary: string;
+    accent: string;
+    alternate: string;
+    alternateLight: string;
+    text: string;
+    textSecondary: string;
+    overlay: string;
+    error: string;
+    errorBackground: string;
+    success: string;
+    successBackground: string;
+  }
+> = {
+  sunrise: {
+    primary: '#FFE299',
+    secondary: '#FFF1C9',
+    accent: '#FF8C42',
+    alternate: '#4F46E5',
+    alternateLight: '#EEF2FF',
+    text: '#5D4E37',
+    textSecondary: '#8B7355',
+    overlay: 'rgba(255, 249, 241, 0.9)',
+    error: '#DC2626',
+    errorBackground: '#FEE2E2',
+    success: '#059669',
+    successBackground: '#D1FAE5',
+  },
+  ocean: {
+    primary: '#D6ECFF',
+    secondary: '#E7F2FF',
+    accent: '#4A90E2',
+    alternate: '#4F46E5',
+    alternateLight: '#EEF2FF',
+    text: '#1F2937',
+    textSecondary: '#6B7280',
+    overlay: 'rgba(245, 250, 255, 0.9)',
+    error: '#DC2626',
+    errorBackground: '#FEE2E2',
+    success: '#059669',
+    successBackground: '#D1FAE5',
+  },
 };

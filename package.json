@@ -10,12 +10,15 @@
     "web": "DARK_MODE=media expo start --web",
     "lint": "eslint . --ext .ts,.tsx --ignore-pattern **/functions/**",
     "format": "prettier --write .",
-    "test": "jest"
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@expo/html-elements": "^0.4.2",
     "@expo/vector-icons": "^14.1.0",
     "@gluestack-ui/actionsheet": "^0.2.53",
+    "@gluestack-ui/alert": "^0.1.16",
     "@gluestack-ui/avatar": "^0.1.18",
     "@gluestack-ui/button": "^1.0.14",
     "@gluestack-ui/checkbox": "^0.1.39",
@@ -43,6 +46,7 @@
     "@turf/helpers": "^7.2.0",
     "@turf/turf": "^7.2.0",
     "babel-plugin-module-resolver": "^5.0.2",
+    "babel-preset-expo": "^13.2.3",
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.13",
     "dotenv": "^16.5.0",
@@ -79,6 +83,7 @@
     "react-native-svg": "15.11.2",
     "react-native-web": "~0.20.0",
     "react-native-webview": "13.13.5",
+    "react-test-renderer": "^19.0.0",
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
@@ -90,6 +95,7 @@
     "@types/react": "~19.0.10",
     "@typescript-eslint/eslint-plugin": "^8.38.0",
     "@typescript-eslint/parser": "^8.38.0",
+    "babel-core": "^7.0.0-bridge.0",
     "eslint": "^9.32.0",
     "eslint-config-expo": "~9.2.0",
     "eslint-config-prettier": "^10.1.8",
@@ -99,14 +105,24 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-unused-imports": "^4.1.4",
+    "husky": "^9.1.7",
     "jest": "^30.0.5",
-    "jest-expo": "^53.0.9",
+    "jest-environment-jsdom": "^30.0.5",
+    "jest-expo": "~53.0.9",
     "jscodeshift": "^0.15.2",
+    "lint-staged": "^16.1.4",
     "prettier": "^3.6.2",
     "react-native-svg-transformer": "^1.5.1",
+    "react-test-renderer": "^19.0.0",
+    "ts-jest": "^29.4.1",
     "react-native-testing-library": "^6.0.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.3"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run format"
+    }
   },
   "private": true
 }

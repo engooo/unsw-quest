@@ -59,6 +59,20 @@ module.exports = {
     '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-unused-vars': 'off', // use unused-imports instead
   },
+  overrides: [
+    {
+      files: [
+        '**/*.{test,spec}.{ts,tsx,js,jsx}',
+        'jest.setup.{js,ts}',
+        '__mocks__/**/*.{js,ts,tsx}',
+      ],
+      env: { jest: true },
+      rules: {
+        '@typescript-eslint/no-require-imports': 'off',
+        '@typescript-eslint/no-var-requires': 'off',
+      },
+    },
+  ],
   settings: {
     react: {
       version: 'detect',

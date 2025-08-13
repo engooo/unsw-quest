@@ -1,4 +1,8 @@
-import { ResourceCategory, selectResourceCategory, exampleResourceCard } from '../types/ResourceCardProps';
+import {
+  ResourceCategory,
+  selectResourceCategory,
+  exampleResourceCard,
+} from '../types/ResourceCardProps';
 
 describe('ResourceCardProps', () => {
   describe('ResourceCategory enum', () => {
@@ -85,8 +89,8 @@ describe('ResourceCardProps', () => {
   describe('ResourceCardProps interface compliance', () => {
     it('exampleResourceCard matches ResourceCardProps interface', () => {
       const requiredProperties = ['title', 'description', 'link', 'phone', 'category'];
-      
-      requiredProperties.forEach(prop => {
+
+      requiredProperties.forEach((prop) => {
         expect(exampleResourceCard).toHaveProperty(prop);
       });
     });
@@ -108,8 +112,8 @@ describe('ResourceCardProps', () => {
   describe('Category color mapping consistency', () => {
     it('all categories have corresponding color classes', () => {
       const categories = Object.values(ResourceCategory);
-      
-      categories.forEach(category => {
+
+      categories.forEach((category) => {
         const colorClass = selectResourceCategory(category);
         expect(colorClass).toBeTruthy();
         expect(colorClass).toMatch(/^bg-\w+-\d+$/);

@@ -10,15 +10,17 @@ Feature branches should be named `[JIRA ticket]-[summary]`. These should be merg
 
 ## Directroy Structure
 
-`app/(protected)/(tabs)` is routing for different pages/tabs in the app.
+`app/` is routing for different pages/tabs in the app.
 
-`app/components` are components shared across different pages and created by us.
+`components/` are components shared across different pages and created by us.
 
-`app/screens/` includes directories for each page in the app. Each directory then contains components and layouts only relevant for that page.
+`components/library/` are library components that are apart of gluestack.
 
-`components/` are library components that are apart of gluestack.
+`config/` are the config files for altering parameters of UNSW Quest.
 
 `constants/` contains different constants used across the codebase.
+
+`features/` includes directories for each page in the app. Each directory then contains components and layouts only relevant for that page.
 
 `functions/` is a seperate NodeJS codebase that contains severside functions run on firebase.
 
