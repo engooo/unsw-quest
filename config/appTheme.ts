@@ -8,7 +8,7 @@
  * - 'ocean': Cool blue tones
  */
 
-import { Scheme } from './Colors';
+import { Scheme } from '@/constants/Colors';
 
 export const APP_THEME: Scheme = 'sunrise';
 

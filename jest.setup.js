@@ -1,6 +1,20 @@
 import { jest } from '@jest/globals';
 import 'react-native-gesture-handler/jestSetup';
 
+// Prevent Expo's winter runtime from throwing in Jest
+// (define before anything imports `expo`)
+Object.defineProperty(globalThis, '__ExpoImportMetaRegistry', {
+  value: { getValue: () => undefined },
+  writable: true,
+});
+
+// Stub out expo + modules (keeps deps from pulling in the winter runtime)
+jest.mock('expo', () => ({}));
+jest.mock('expo-modules-core', () => ({
+  NativeModulesProxy: {},
+  EventEmitter: function () {},
+}));
+
 // Mock @gluestack-ui components with simple React elements
 jest.mock('@gluestack-ui/pressable', () => ({
   Pressable: 'Pressable',
@@ -152,21 +166,30 @@ jest.mock('@/hooks/useThemeScheme', () => ({
   }),
 }));
 
-// Mock utility functions
-jest.mock('@/utils/formatDueDate', () => ({
-  __esModule: true,
-  default: jest.fn((date) => {
-    const now = new Date();
-    const diffTime = date.getTime() - now.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Due today';
-    if (diffDays === 1) return 'Due tomorrow';
-    if (diffDays > 1) return `Due in ${diffDays} days`;
-    if (diffDays === -1) return 'Due yesterday';
-    return `Overdue by ${Math.abs(diffDays)} days`;
-  }),
-}));
+// Mock utility functions (date utils)
+jest.mock('@/utils/dateUtils', () => {
+  const actual = jest.requireActual('@/utils/dateUtils');
+  return {
+    ...actual,
+    // Override only relative due date logic for deterministic wording
+    formatRelativeDueDate: jest.fn((dueDate) => {
+      const now = new Date();
+      const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diffMs = startOf(dueDate).getTime() - startOf(now).getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return 'Today • 12:00AM'; // simplified stable output
+      if (diffDays === 1) return 'Tomorrow • 12:00AM';
+      if (diffDays === -1) return 'Yesterday • 12:00AM';
+      if (diffDays > 1)
+        return `${String(dueDate.getDate()).padStart(2, '0')}/${String(
+          dueDate.getMonth() + 1,
+        ).padStart(2, '0')}/${dueDate.getFullYear()} • 12:00AM`;
+      return `${String(dueDate.getDate()).padStart(2, '0')}/${String(
+        dueDate.getMonth() + 1,
+      ).padStart(2, '0')}/${dueDate.getFullYear()} • 12:00AM`;
+    }),
+  };
+});
 
 // Mock React Native components that might cause issues
 jest.mock('react-native', () => {
@@ -179,10 +202,26 @@ jest.mock('react-native', () => {
 });
 
 // Mock safe area context
+jest.mock('expo-constants', () => ({
+  default: {
+    expoConfig: {
+      extra: {},
+    },
+  },
+}));
+
+jest.mock('expo-linking', () => ({
+  createURL: jest.fn(),
+}));
+
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaProvider: ({ children }) => children,
   SafeAreaView: ({ children }) => children,
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+}));
+
+jest.mock('clsx', () => ({
+  clsx: (...args) => args.filter(Boolean).join(' '),
 }));
 
 // Global test utilities

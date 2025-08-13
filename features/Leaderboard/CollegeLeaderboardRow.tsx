@@ -1,6 +1,7 @@
 import { HStack } from '@/components/library/ui/hstack';
 import { Text } from '@/components/library/ui/text';
 import { VStack } from '@/components/library/ui/vstack';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import { getCurrentUserCollege } from '@/services/userService';
 import { CollegeLeaderboard } from '@/types/CollegeLeaderboard';
 import { useFocusEffect } from 'expo-router';
@@ -11,6 +12,7 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard; rank: numbe
   rank,
 }) => {
   const [userCollege, setUserCollege] = useState<string>('');
+  const { colors } = useThemeScheme();
 
   const refreshUserCollege = useCallback(async () => {
     try {
@@ -28,9 +30,8 @@ const CollegeLeaderboardRow: React.FC<{ college: CollegeLeaderboard; rank: numbe
 
   return (
     <HStack
-      className={`bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between ${
-        college.name === userCollege ? 'border-2 border-blue-500' : ''
-      }`}
+      className="bg-white rounded-2xl p-4 mb-4 shadow-sm items-center justify-between"
+      style={college.name === userCollege ? { borderWidth: 2, borderColor: colors.accent } : {}}
     >
       <HStack className="items-center">
         <Text className="text-lg font-semibold w-6 text-right mr-3">{rank}</Text>

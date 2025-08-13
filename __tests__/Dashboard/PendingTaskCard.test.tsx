@@ -11,14 +11,15 @@ jest.mock('expo-router', () => ({
   }),
 }));
 
-// Mock the formatDueDate utility
-jest.mock('@/utils/formatDueDate', () => ({
+// Correctly mock date utils (formatRelativeDueDate) used by the component
+jest.mock('@/utils/dateUtils', () => ({
   __esModule: true,
-  default: jest.fn((date) => {
+  formatRelativeDueDate: jest.fn((date: Date) => {
     const now = new Date();
-    const diffTime = date.getTime() - now.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
+    // Normalize to midnight for consistent day diff
+    const startOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const diffMs = startOf(date).getTime() - startOf(now).getTime();
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
     if (diffDays === 0) return 'Due today';
     if (diffDays === 1) return 'Due tomorrow';
     if (diffDays > 1) return `Due in ${diffDays} days`;

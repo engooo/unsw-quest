@@ -1,7 +1,7 @@
 import { calculateStreakPoints, getMilestoneForStreak } from '@/config/streakRewards';
 import { auth, firestore } from '@/firebaseConfig';
 import { Badge } from '@/types/Badge';
-import { areConsecutiveDays, isSameDay } from '@/utils/dateHelpers';
+import { areConsecutiveDays, isSameDay } from '@/utils/dateUtils';
 import { doc, getDoc, Timestamp, updateDoc } from 'firebase/firestore';
 import { addCurrentUserBadges, addCurrentUserPoints, getCurrentUserAllTasks } from './userService';
 

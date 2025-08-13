@@ -1,6 +1,7 @@
 import { Box } from '@/components/library/ui/box';
 import { Pressable } from '@/components/library/ui/pressable';
 import { Text } from '@/components/library/ui/text';
+import { useThemeScheme } from '@/hooks/useThemeScheme';
 import React, { useState } from 'react';
 
 export interface Tab {
@@ -23,6 +24,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab, onTabChange, showCounts =
     }
     return tabs.length > 0 ? tabs[0].title : '';
   });
+  const { colors } = useThemeScheme();
 
   const handleTabChange = (tabTitle: string) => {
     setActiveTab(tabTitle);
@@ -38,10 +40,16 @@ const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab, onTabChange, showCounts =
           <Pressable
             key={tab.title}
             onPress={() => handleTabChange(tab.title)}
-            className={`flex-1 p-2 items-center border-b-2 ${activeTab === tab.title ? 'border-blue-500' : 'border-transparent'}`}
+            className="flex-1 p-2 items-center border-b-2"
+            style={{
+              borderBottomColor: activeTab === tab.title ? colors.accent : 'transparent',
+            }}
           >
             <Text
-              className={`${activeTab === tab.title ? 'text-blue-500' : 'text-gray-500'} font-semibold text-sm text-center`}
+              className="font-semibold text-sm text-center"
+              style={{
+                color: activeTab === tab.title ? colors.accent : '#6B7280', // text-gray-500 equivalent
+              }}
               numberOfLines={1}
               adjustsFontSizeToFit={true}
             >
