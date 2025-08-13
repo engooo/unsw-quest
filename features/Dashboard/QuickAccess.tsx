@@ -9,7 +9,7 @@ export interface QuickAccessItem {
   route: string;
 }
 
-type QuickCardProps = QuickAccessItem & { onPress: () => void };
+export type QuickCardProps = Omit<QuickAccessItem, 'route'> & { onPress: () => void };
 
 const QuickAccessCard: React.FC<QuickCardProps> = ({ label, description, icon, onPress }) => (
   <Pressable
