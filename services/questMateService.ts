@@ -203,7 +203,6 @@ export const hasPhotoTakenToday = async (): Promise<boolean> => {
  * @throws {Error} If the user is not authenticated or if the upload fails.
  */
 export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
-  console.log('Uploading photo:', uri);
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
@@ -215,7 +214,6 @@ export const uploadQuestmatePhoto = async (uri: string): Promise<string> => {
   }
 
   const url = await uploadBlobToStorage(`questmatePhotos/${user.uid}`, blob);
-  console.log('Photo uploaded successfully:', url);
   const weekId = await getCurrentWeekId();
   const matchRef = doc(firestore, 'questMateWeek', weekId, 'matches', user.uid);
   await updateDoc(matchRef, {
@@ -345,7 +343,6 @@ export const getQuestMate = async () => {
  * @returns A promise that resolves once the opt-in flag is saved.
  */
 export const optInForWeek = async () => {
-  console.log('start of opt in week');
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Could not retrieve current user. User is not authenticated.');
@@ -360,7 +357,6 @@ export const optInForWeek = async () => {
     },
     { merge: true },
   );
-  console.log('end of opt in week');
 };
 
 /**
@@ -390,7 +386,6 @@ export const hasOptedInForWeek = async (): Promise<boolean> => {
     const matchSnap = await getDoc(matchRef);
     const isInMatches = matchSnap.exists();
 
-    console.log('isInQueue:', isInQueue, 'isInMatches:', isInMatches);
     return isInQueue || isInMatches;
   }
 
