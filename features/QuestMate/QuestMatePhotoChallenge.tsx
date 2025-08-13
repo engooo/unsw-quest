@@ -24,7 +24,6 @@ const QuestMatePhotoChallenge = ({
   const { showError } = useAlerts();
 
   const takePhoto = async () => {
-    console.log('Taking photo...');
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (!permissionResult.granted) {
       showError('Permission to access camera is required!');
