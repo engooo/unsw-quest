@@ -1,4 +1,4 @@
-import { DashboardScreen } from '@/features/Dashboard/DashboardScreen';
+import DashboardScreen from '@/features/Dashboard/DashboardScreen';
 
 const DashboardTab = () => <DashboardScreen />;
 

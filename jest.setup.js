@@ -28,6 +28,7 @@ jest.mock('react-native-reanimated', () => {
   return Reanimated;
 });
 
+// Mock Expo modules
 jest.mock('expo-router', () => ({
   useRouter: () => ({
     push: jest.fn(),
@@ -71,6 +72,10 @@ jest.mock('@gluestack-ui/nativewind-utils', () => ({
 }));
 
 jest.mock('nativewind', () => ({
+  cssInterop: jest.fn(),
+}));
+
+jest.mock('react-native-css-interop', () => ({
   cssInterop: jest.fn(),
 }));
 
@@ -133,6 +138,70 @@ jest.mock('firebase/firestore', () => ({
   },
 }));
 
+// Mock Firebase services
+jest.mock('@/services/eventService', () => ({
+  getUpcomingEvents: jest.fn(),
+  getAllEvents: jest.fn(),
+  getEventById: jest.fn(),
+}));
+
+jest.mock('@/services/userService', () => ({
+  getCurrentUserAllTasks: jest.fn(),
+  getCurrentUserQuestPoints: jest.fn(),
+  getCurrentUserName: jest.fn(),
+  getUserId: jest.fn(),
+}));
+
+// Mock theme hook
+jest.mock('@/hooks/useThemeScheme', () => ({
+  useThemeScheme: () => ({
+    colors: {
+      primary: '#007AFF',
+      secondary: '#F2F2F7',
+      background: '#FFFFFF',
+      text: '#000000',
+      textSecondary: '#666666',
+      border: '#E5E5EA',
+    },
+  }),
+}));
+
+// Mock utility functions (date utils)
+jest.mock('@/utils/dateUtils', () => {
+  const actual = jest.requireActual('@/utils/dateUtils');
+  return {
+    ...actual,
+    // Override only relative due date logic for deterministic wording
+    formatRelativeDueDate: jest.fn((dueDate) => {
+      const now = new Date();
+      const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diffMs = startOf(dueDate).getTime() - startOf(now).getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return 'Today • 12:00AM'; // simplified stable output
+      if (diffDays === 1) return 'Tomorrow • 12:00AM';
+      if (diffDays === -1) return 'Yesterday • 12:00AM';
+      if (diffDays > 1)
+        return `${String(dueDate.getDate()).padStart(2, '0')}/${String(
+          dueDate.getMonth() + 1,
+        ).padStart(2, '0')}/${dueDate.getFullYear()} • 12:00AM`;
+      return `${String(dueDate.getDate()).padStart(2, '0')}/${String(
+        dueDate.getMonth() + 1,
+      ).padStart(2, '0')}/${dueDate.getFullYear()} • 12:00AM`;
+    }),
+  };
+});
+
+// Mock React Native components that might cause issues
+jest.mock('react-native', () => {
+  const RN = jest.requireActual('react-native');
+  RN.NativeModules.StatusBarManager = {
+    HEIGHT: 20,
+    getHeight: jest.fn((cb) => cb(20)),
+  };
+  return RN;
+});
+
+// Mock safe area context
 jest.mock('expo-constants', () => ({
   default: {
     expoConfig: {

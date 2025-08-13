@@ -18,9 +18,9 @@ import PendingTaskCard from './PendingTaskCard';
 import QuickAccessCard, { QuickAccessItem } from './QuickAccess';
 import StatCard from './StatCard';
 
-export const DashboardScreen: React.FC = () => {
+const DashboardScreen: React.FC = () => {
   const router = useRouter();
-  const { colors } = useThemeScheme(); // Add theme scheme hook
+  const { colors } = useThemeScheme();
   const [upcomingEventsCount, setUpcomingEventsCount] = useState<number>(0);
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
   const [pendingTasksCount, setPendingTasksCount] = useState<number>(0);
