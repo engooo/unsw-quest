@@ -31,6 +31,12 @@ const QuestMateFactChallenge = ({
     setNoAnswer(fetchedAnswerState);
   }, [fetchedAnswerState]);
 
+  useEffect(() => {
+    if (fetchedAnswer) {
+      setAnswer(fetchedAnswer);
+    }
+  }, [fetchedAnswer]);
+
   const handleSubmit = async () => {
     onSubmitFact(answer);
   };
