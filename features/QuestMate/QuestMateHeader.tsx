@@ -11,7 +11,11 @@ const QuestMateHeader = () => {
     <>
       <View className="flex-row justify-between items-center mb-6">
         <View className="flex-row items-center gap-4">
-          <TouchableOpacity onPress={handleClose}>
+          <TouchableOpacity
+            onPress={handleClose}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+          >
             <View className="bg-white/20 rounded-full p-2">
               <Ionicons name="chevron-back-outline" size={24} color="white" />
             </View>
