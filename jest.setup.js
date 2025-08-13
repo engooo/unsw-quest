@@ -75,10 +75,6 @@ jest.mock('nativewind', () => ({
   cssInterop: jest.fn(),
 }));
 
-jest.mock('react-native-css-interop', () => ({
-  cssInterop: jest.fn(),
-}));
-
 // Mock PageLayout component
 jest.mock('@/components/PageLayout', () => ({
   PageLayout: 'View',
